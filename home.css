@@ -1,0 +1,276 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Navigation */
+nav {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.nav-container img {
+    width: 225px;
+}
+
+/* Hero Section */
+.hero-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: #ffffff;
+    flex-wrap: wrap;
+    height: 580px;
+}
+
+.intro-section {
+    flex: 1;
+    padding: 40px 50px;
+}
+
+.intro-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.intro-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 400px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Login Cards */
+.user-login {
+    background-color: #000000;
+    padding: 40px;
+    text-align: center;
+}
+
+.user-login h3 {
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #fff;
+}
+
+.login-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.login-card {
+    background-color: #000000;
+    padding: 30px 20px;
+    border: 2px solid #fff;
+    border-radius: 12px;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: #fff;
+}
+
+.login-card:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.login-card i {
+    font-size: 70px;
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
+}
+
+.login-card button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-card:hover i {
+    color: #000;
+}
+
+/* Footer */
+footer {
+    color: #000000;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-banner {
+        flex-direction: column;
+        padding: 100px 20px;
+        height: auto;
+    }
+
+    .intro-section {
+        padding: 40px 20px;
+        text-align: left;
+    }
+
+    .hero-image {
+        display: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* .nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.nav-links button:hover {
+    background-color: #000000;
+    color: #ffffff;
+} */
+
+/* .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    position: absolute;
+    top: 38px;
+    right: 30px;
+    z-index: 1002;
+}
+
+.burger span {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    border-radius: 2px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    padding: 70px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: right 0.3s ease-in-out;
+    z-index: 1001;
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+.sidebar button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.sidebar button:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+} */
