@@ -18,7 +18,6 @@
                 <img src="/images/ctrlroom l.png" alt="logo" class="logo">
                 <ul>
                     <li>Dashboard</li>
-                    <li>Properties</li>
                     <li>Tenants</li>
                     <li>Payments</li>
                     <li>Reports</li>
