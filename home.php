@@ -52,14 +52,19 @@
         <section class="user-login">
             <h3>Start Your Dorm Management Here!</h3>
             <div class="login-cards">
-                <div class="login-card">
-                    <i class="fa-solid fa-user-tie"></i>
-                    <button>Landlord</button>
-                </div>
-                <div class="login-card">
-                    <i class="fa-solid fa-users"></i>
-                    <button>Student</button>
-                </div>
+                <form action="landlord/lnldlogin.php" method="post">
+                    <button type="submit" class="login-card">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Landlord</span>
+                    </button>
+                </form>
+
+                <form action="student/stulogin.php" method="post">
+                    <button type="submit" class="login-card">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Student</span>
+                    </button>
+                </form>
             </div>
         </section>
 
