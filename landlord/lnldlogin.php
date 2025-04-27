@@ -1,31 +1,36 @@
 <?php
-$defaultUsername = "Landlord123";
-$defaultPassword = "SecretPass";
+$defaultId = "landlord123";
+$defaultPassword = "admin";
 
-$escapedUsername = htmlspecialchars($defaultUsername);
-$escapedPassword = htmlspecialchars($defaultPassword);
-
-$usernameError = '';
+$idError = '';
 $passwordError = '';
+$showErrors = false;
+
+$inputId = '';
+$inputPassword = '';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $inputUsername = isset($_POST['username']) ? $_POST['username'] : '';
-    $inputPassword = isset($_POST['password']) ? $_POST['password'] : '';
+    $inputId = isset($_POST['id']) ? trim($_POST['id']) : '';
+    $inputPassword = isset($_POST['password']) ? trim($_POST['password']) : '';
 
-    if ($inputUsername !== $defaultUsername) {
-        $usernameError = "Invalid Landlord ID.";
-    }
-
-    if ($inputPassword !== $defaultPassword) {
-        $passwordError = "Invalid Password.";
-    }
-
-    if (empty($usernameError) && empty($passwordError)) {
+    if ($inputId === $defaultId && $inputPassword === $defaultPassword) {
         header("Location: dashboard.php");
         exit();
+    } else {
+        $showErrors = true;
+
+        if ($inputId !== $defaultId) {
+            $idError = "Invalid Landlord ID.";
+        }
+
+        if ($inputPassword !== $defaultPassword) {
+            $passwordError = "Invalid Password.";
+        }
     }
-} else {
-    $inputUsername = '';
+}
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    $inputId = '';
     $inputPassword = '';
 }
 ?>
@@ -47,15 +52,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <form action="" method="post">
         <div class="input-group">
-            <input type="text" id="username" name="username" placeholder="Landlord ID" value="<?= htmlspecialchars($inputUsername) ?>">
-            <?php if ($usernameError): ?>
-                <p class="error-message"><?= htmlspecialchars($usernameError) ?></p>
+            <input type="text" id="id" name="id" placeholder="Landlord ID" value="<?= htmlspecialchars($inputId) ?>">
+            <?php if ($showErrors && $idError): ?>
+                <p class="error-message"><?= htmlspecialchars($idError) ?></p>
             <?php endif; ?>
         </div>
 
         <div class="input-group">
-            <input type="password" id="password" name="password" placeholder="Password" value="<?= htmlspecialchars($inputPassword) ?>">
-            <?php if ($passwordError): ?>
+            <input type="password" id="password" name="password" placeholder="Password">
+            <?php if ($showErrors && $passwordError): ?>
                 <p class="error-message"><?= htmlspecialchars($passwordError) ?></p>
             <?php endif; ?>
         </div>

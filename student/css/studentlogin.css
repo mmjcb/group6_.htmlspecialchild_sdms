@@ -35,19 +35,20 @@ body {
     margin: 0 auto 20px;
 }
 
-.login-container label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    color: #000000;
-    font-weight: 500;
+form {
+    display: flex;
+    flex-direction: column;
 }
 
-input[type="text"],
-input[type="password"] {
+.input-group {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"] {
     width: 100%;
     padding: 14px 16px;
-    margin-bottom: 5px;
     border: 1px solid #d1d1d1;
     border-radius: 12px;
     box-sizing: border-box;
@@ -57,11 +58,17 @@ input[type="password"] {
     transition: border 0.3s ease;
 }
 
-input[type="text"]:focus,
-input[type="password"]:focus {
+.input-group input[type="text"]:focus,
+.input-group input[type="password"]:focus {
     outline: none;
     border-color: #000000;
     background-color: #fff;
+}
+
+.error-message {
+    color: red;
+    font-size: 12px;
+    margin: 4px 0 0 4px; /* small margin above, aligned slightly to the left */
 }
 
 .options-row {
