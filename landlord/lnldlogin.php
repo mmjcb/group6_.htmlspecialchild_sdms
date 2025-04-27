@@ -3,7 +3,7 @@
 $defaultUsername = "Landlord123";
 $defaultPassword = "SecretPass";
 
-// Escape values for output
+// Escape values for output (to prevent XSS vulnerabilities)
 $escapedUsername = htmlspecialchars($defaultUsername);
 $escapedPassword = htmlspecialchars($defaultPassword);
 
@@ -20,6 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($inputUsername !== $defaultUsername) {
         $usernameError = "Invalid Landlord ID.";
     }
+
     if ($inputPassword !== $defaultPassword) {
         $passwordError = "Invalid Password.";
     }
@@ -29,6 +30,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         header("Location: dashboard.php");
         exit(); // Always call exit after header redirect
     }
+
+} else {
+    // Set input values to empty strings if the form hasn't been submitted
+    $inputUsername = '';
+    $inputPassword = '';
 }
 ?>
 
@@ -48,12 +54,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <h2>Landlord Login</h2>
 
     <form action="" method="post">
-        <input type="text" id="username" name="username" placeholder="Landlord ID" value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : $escapedUsername ?>"><br><br>
+        <input type="text" id="username" name="username" placeholder="Landlord ID" value="<?= $inputUsername ?>"><br><br>
         <?php if ($usernameError): ?>
             <p style="color: red;"><?= htmlspecialchars($usernameError) ?></p>
         <?php endif; ?>
 
-        <input type="password" id="password" name="password" placeholder="Password" value="<?= isset($_POST['password']) ? htmlspecialchars($_POST['password']) : $escapedPassword ?>"><br><br>
+        <input type="password" id="password" name="password" placeholder="Password" value="<?= $inputPassword ?>"><br><br>
         <?php if ($passwordError): ?>
             <p style="color: red;"><?= htmlspecialchars($passwordError) ?></p>
         <?php endif; ?>
