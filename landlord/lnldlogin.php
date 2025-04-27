@@ -18,7 +18,7 @@
         <h2>Landlord Login</h2>
         <form action="" method="post">
             <input type="text" id="username" name="username" placeholder="Landlord ID"><br><br>
-            <input type="password" id="password" name="password" placeholder="Passwword"><br><br>
+            <input type="password" id="password" name="password" placeholder="Password"><br><br>
             
             <div class="options-row">
                 <label><input type="checkbox" name="remember"> Remember Me</label>

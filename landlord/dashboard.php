@@ -19,8 +19,8 @@
                 <ul>
                     <li>Dashboard</li>
                     <li>Tenants</li>
+                    <li>Room</li>
                     <li>Payments</li>
-                    <li>Reports</li>
                     <li>Settings</li>
                     <li>Logout</li>
                 </ul>
