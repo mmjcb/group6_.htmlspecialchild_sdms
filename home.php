@@ -34,7 +34,7 @@
             <button>Student</button>
         </div> -->
 
-        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <!-- <div class="sidebar-overlay" id="sidebar-overlay"></div> -->
 
         <div class="hero-banner">
             <div class="intro-section">
