@@ -1,6 +1,6 @@
 <?php
-$defaultId = " ";
-$defaultPassword = " ";
+$defaultId = "student123";
+$defaultPassword = "student";
 
 $idError = '';
 $passwordError = '';
@@ -9,9 +9,9 @@ $showErrors = false;
 $inputId = '';
 $inputPassword = '';
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $inputId = isset($_POST['id']) ? trim($_POST['id']) : '';
-    $inputPassword = isset($_POST['password']) ? trim($_POST['password']) : '';
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['id']) && isset($_POST['password'])) {
+    $inputId = trim($_POST['id']);
+    $inputPassword = trim($_POST['password']);
 
     if ($inputId === $defaultId && $inputPassword === $defaultPassword) {
         header("Location: dashboard.php");
@@ -28,12 +28,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    $inputId = '';
-    $inputPassword = '';
-}
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">

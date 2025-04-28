@@ -68,7 +68,7 @@ form {
 .error-message {
     color: red;
     font-size: 12px;
-    margin: 4px 0 0 4px; /* small margin above, aligned slightly to the left */
+    margin: 4px 0 0 4px;
 }
 
 .options-row {
