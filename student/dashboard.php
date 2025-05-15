@@ -7,11 +7,67 @@
     <head>
         <meta charset="UTF-8">
         <title>CTRL+Room</title>
-        <link rel="stylesheet" href="css/home.css">
+        <link rel="stylesheet" href="css/dashboard.css">
         <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     </head>
         
     <body>
+        <div class="layout">
+            <div class="sidebar">
+                <img src="/images/ctrlroom l.png" alt="logo" class="logo">
+                <ul>
+                    <li>Dashboard</li>
+                    <li>Payments</li>
+                    <li>Settings</li>
+                    <li>Logout</li>
+                </ul>
+            </div>
 
+            <div class="main-content">
+
+                <div class="div2">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
+                    <h2>Welcome, Pare!</h2>
+                </div>
+
+                <div class="div3">
+                    <div class="card-header">
+                        <h4>Total Payment</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1>Php 12,000</h1>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#">View History</a>
+                    </div>
+                </div>
+
+                <div class="div4">
+                    <div class="card-header">
+                        <h4>Balance</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1>Php 2,500</h1>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#">View</a>
+                    </div>
+                </div>
+
+                <div class="div6">
+                    <h4>Notifications</h4>
+
+                    <div class="notification-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
+                        <div class="notification-text">
+                            <h5>Payment Due Date Approaching!</h5>
+                            <p>Payment is due on Monday, May 19,2025.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
     </body>
 </html>
