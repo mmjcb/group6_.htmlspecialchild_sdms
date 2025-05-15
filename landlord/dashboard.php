@@ -17,12 +17,12 @@
         <div class="sidebar">
             <img src="/images/ctrlroom l.png" alt="logo" class="logo">
             <ul>
-                <li>Dashboard</li>
-                <li>Tenants</li>
-                <li>Room</li>
-                <li>Payments</li>
-                <li>Settings</li>
-                <li>Logout</li>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="student_inventory.php">Students</a></li>
+                <li><a href="#">Room</a></li>
+                <li><a href="#">Payments</a></li>
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Logout</a></li>
             </ul>
         </div>
 
