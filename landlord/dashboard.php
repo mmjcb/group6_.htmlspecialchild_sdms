@@ -35,7 +35,7 @@
 
             <div class="div3">
                 <div class="card-header">
-                    <h4>Number of Students On-Board</h4>
+                    <h4>Number of Student Boarders</h4>
                 </div>
                 <div class="card-body">
                     <h1>54 Students</h1>
@@ -73,6 +73,13 @@
             <div class="div6">
                 <h4>Notifications</h4>
 
+                <div class="notification-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
+                    <div class="notification-text">
+                        <h5>STU233 - Jelliane</h5>
+                        <p>Tenant Name has paid <strong>Php 950.00</strong> the rent for this month.</p>
+                    </div>
+                </div>
                 <div class="notification-card">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
                     <div class="notification-text">
