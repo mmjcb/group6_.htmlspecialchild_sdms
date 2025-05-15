@@ -7,7 +7,7 @@
     <head>
         <meta charset="UTF-8">
         <title>CTRL+Room</title>
-        <link rel="stylesheet" href="css/home.css">
+        <link rel="stylesheet" href="css/dashboard.css">
         <link rel="icon" type="image/x-icon" href="/images/favicon.png">
     </head>
         
@@ -54,27 +54,14 @@
                     </div>
                 </div>
 
-                <div class="div5">
-                    <div class="card-header">
-                        <h4>Payments</h4>
-                        <p>As of April 28, 2025</p>
-                    </div>
-                    <div class="card-body">
-                        <h1>Php 33,500.00</h1>
-                    </div>
-                    <div class="card-footer">
-                        <a href="#">View List</a>
-                    </div>
-                </div>
-
                 <div class="div6">
                     <h4>Notifications</h4>
 
                     <div class="notification-card">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
                         <div class="notification-text">
-                            <h5>Payment Due Date Incoming!</h5>
-                            <p>Payment is due on Monday, MAy 19,2025.</p>
+                            <h5>Payment Due Date Approaching!</h5>
+                            <p>Payment is due on Monday, May 19,2025.</p>
                         </div>
                     </div>
 
