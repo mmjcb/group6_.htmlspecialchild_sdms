@@ -6,6 +6,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CTRL+Room</title>
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
@@ -17,12 +18,12 @@
         <div class="sidebar">
             <img src="/images/ctrlroom l.png" alt="logo" class="logo">
             <ul>
-                <li><a href="#">Dashboard</a></li>
+                <li><a href="dashboard.php">Dashboard</a></li>
                 <li><a href="student_inventory.php">Students</a></li>
-                <li><a href="#">Room</a></li>
-                <li><a href="#">Payments</a></li>
-                <li><a href="#">Settings</a></li>
-                <li><a href="#">Logout</a></li>
+                <li><a href="room_inventory.php">Room</a></li>
+                <li><a href="payments.php">Payments</a></li>
+                <li><a href="settings.php">Settings</a></li>
+                <li><a href="logout.php">Logout</a></li>
             </ul>
         </div>
 
