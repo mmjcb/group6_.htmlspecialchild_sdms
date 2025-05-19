@@ -1,9 +1,10 @@
-/* Layout base */
+/* ===== Base & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     height: 100%;
+    background-color: #f5f7fa;
 }
 
 .layout {
@@ -11,7 +12,7 @@ body, html {
     height: 100vh;
 }
 
-/* Sidebar styling */
+/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
     background-color: #ffffff;
@@ -23,6 +24,8 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
 }
 
 .sidebar .logo {
@@ -34,13 +37,16 @@ body, html {
     list-style-type: none;
     padding: 0;
     width: 100%;
+    margin: 0;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
     cursor: pointer;
     border-radius: 6px;
-    transition: background 0.3s;
+    transition: background 0.3s, font-weight 0.3s;
+    font-size: 16px;
+    font-weight: 500;
 }
 
 .sidebar ul li:hover {
@@ -49,12 +55,19 @@ body, html {
 
 .sidebar ul li a {
     text-decoration: none;
-    color: inherit;
+    color: #000;
     display: block;
+    width: 100%;
 }
 
+/* Active link highlight */
+.sidebar ul li.active,
+.sidebar ul li a.active {
+    background-color: #d3d3d3;
+    font-weight: 700;
+}
 
-/* Main Content */
+/* ===== Main Content ===== */
 .main-content {
     flex: 1;
     display: grid;
@@ -65,6 +78,7 @@ body, html {
     background-color: #f5f7fa;
 }
 
+/* ===== Welcome Section (div2) ===== */
 .div2 {
     display: flex;
     align-items: center;
@@ -83,7 +97,13 @@ body, html {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* Cards div3, div4, div5 */
+/* Links */
+a {
+    text-decoration: none;
+    color: black;
+}
+
+/* ===== Cards (div3, div4, div5) ===== */
 .div3, .div4, .div5 {
     background: #ffffff;
     border-radius: 8px;
@@ -96,7 +116,6 @@ body, html {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Hover effect for cards */
 .div3:hover, .div4:hover, .div5:hover {
     transform: translateY(-5px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -148,7 +167,7 @@ body, html {
     grid-row: 2 / 4;
 }
 
-/* Notifications (div6) */
+/* ===== Notifications (div6) ===== */
 .div6 {
     grid-column: 1 / 7;
     grid-row: 4 / 7;
@@ -202,7 +221,7 @@ body, html {
     color: #000;
 }
 
-/* General */
+/* ===== General Headers ===== */
 h4 {
     margin-bottom: 20px;
     margin-top: 0;
