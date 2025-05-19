@@ -47,6 +47,13 @@ body, html {
     background-color: #e3e3e3;
 }
 
+.sidebar ul li a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+
 /* Main Content */
 .main-content {
     flex: 1;

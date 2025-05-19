@@ -4,7 +4,7 @@ function connectToDatabase($port) {
     $host = '127.0.0.1';
     $username = "root";
     $password = "";
-    $database = "sdms_databse";
+    $database = "sdms_database";
 
     $dsn = "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4";
 
@@ -18,7 +18,7 @@ function connectToDatabase($port) {
     }
 }
 
-// $master_conn = connectToDatabase(3306);
-// $slave_conn = connectToDatabase(3308);
+$master_conn = connectToDatabase(3306);
+$slave_conn = connectToDatabase(3307);
 
 ?>

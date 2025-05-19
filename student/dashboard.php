@@ -17,10 +17,10 @@
             <div class="sidebar">
                 <img src="/images/ctrlroom l.png" alt="logo" class="logo">
                 <ul>
-                    <li>Dashboard</li>
-                    <li>Payments</li>
-                    <li>Settings</li>
-                    <li>Logout</li>
+                    <li><a href="dashboard.php">Dashboard</a></li>
+                    <li><a href="payments.php">Payments</a></li>
+                    <li><a href="settings.php">Settings</a></li>
+                    <li><a href="logout.php">Logout</a></li>
                 </ul>
             </div>
 
@@ -39,7 +39,7 @@
                         <h1>Php 12,000</h1>
                     </div>
                     <div class="card-footer">
-                        <a href="#">View History</a>
+                        <a href="payments.php">View History</a>
                     </div>
                 </div>
 
