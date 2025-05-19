@@ -6,7 +6,7 @@ function connectToDatabase($port) {
     $password = "";
     $database = "sdms_databse";
 
-    $dsn = "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4";
+//    $dsn = "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4";
 
     try {
         $pdo = new PDO($dsn, $username, $password);
