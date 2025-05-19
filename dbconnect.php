@@ -6,14 +6,16 @@ function connectToDatabase($port) {
     $password = "";
     $database = "sdms_databse";
 
-    $conn = new mysqli($host, $username, $password, $database, $port);
+    $dsn = "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4";
 
-    if ($conn->connect_error) {
-        die("Connection error: " . $conn->connect_error);
-    } 
-
-    echo "Connected to port $port<br>";
-    return $conn;
+    try {
+        $pdo = new PDO($dsn, $username, $password);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        echo "Connected to port $port<br>";
+        return $pdo;
+    } catch (PDOException $e) {
+        die("Connection error: " . $e->getMessage());
+    }
 }
 
 // $master_conn = connectToDatabase(3306);
