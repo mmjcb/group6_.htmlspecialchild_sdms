@@ -61,7 +61,7 @@
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
                         <div class="notification-text">
                             <h5>Payment Due Date Approaching!</h5>
-                            <p>Payment is due on Monday, May 19,2025.</p>
+                            <p>Payment is due on Monday, May 19,  2025.</p>
                         </div>
                     </div>
 
