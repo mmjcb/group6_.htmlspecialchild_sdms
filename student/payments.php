@@ -1,6 +1,35 @@
-<?php 
-// You can add PHP logic here later
+<?php
+
+include 'dbconn.php';
+
+$stmt = conn->prepare("SELECT * FROM sdms_database");
+$stmt->execute();
+$result = $stmt->fetchAll();
 ?>
+
+<script>
+    function search(input){
+        var table = document.getElementById('');
+
+        if(input.length === 0) {
+            document.getElementById('results').innerHTML = "";
+            table.style.display = 'table';
+            return;
+        }
+
+        table.style.display = 'none';
+
+        var xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function() {
+            if(this.readyState==4 && this.status==200){
+                document.getElementById('results').innerHTML =
+                    this.responseText;
+            }
+        }
+        xhr.open('GET','../Lab 5/search.php?keyword='+input,true);
+        xhr.send();
+    }
+</script>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -51,19 +80,29 @@
                     <th>Date of Payment</th>
                     <th>Payment Amount</th>
                     <th>Payment Method</th>
-                    <th>Reference Number</th>
+<!--                    <th>Reference Number</th>-->
                 </tr>
                 </thead>
 
                 <tbody>
-                <tr>
-                    <td>PMT001</td>
-                    <td>05/20/2025</td>
-                    <td>Php 2,500.00</td>
-                    <td>Cash</td>
-                    <td>N/A</td>
-                </tr>
-                <!-- More rows here -->
+                    <tr>
+                        <td>PMT001</td>
+                        <td>05/20/2025</td>
+                        <td>Php 2,500.00</td>
+                        <td>Cash</td>
+                        <td>N/A</td>
+                    </tr>
+
+                    <?php foreach ($result as $data) { ?>
+                        <tr>
+                            <td><?=htmlspecialchars($data['payment_id'])?></td>
+                            <td><?=htmlspecialchars($data['payment_dueDate'])?></td>
+                            <td><?=htmlspecialchars($data['payment_amount'])?></td>
+                            <td><?=htmlspecialchars($data['payment_method'])?></td>
+<!--                            <td>--><?php //=htmlspecialchars($data['payment_refNum'])?><!--</td>-->
+                        </tr>
+                    <?php } ?>
+
                 </tbody>
             </table>
         </div>
