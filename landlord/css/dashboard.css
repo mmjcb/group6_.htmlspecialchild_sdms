@@ -24,8 +24,6 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
-    position: relative;
-    z-index: 1;
 }
 
 .sidebar .logo {
@@ -37,16 +35,15 @@ body, html {
     list-style-type: none;
     padding: 0;
     width: 100%;
-    margin: 0;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
     cursor: pointer;
     border-radius: 6px;
-    transition: background 0.3s, font-weight 0.3s;
-    font-size: 16px;
+    transition: background 0.3s;
     font-weight: 500;
+    font-size: 16px;
 }
 
 .sidebar ul li:hover {
@@ -57,10 +54,9 @@ body, html {
     text-decoration: none;
     color: #000;
     display: block;
-    width: 100%;
 }
 
-/* Active link highlight */
+/* Optional: highlight active link */
 .sidebar ul li.active,
 .sidebar ul li a.active {
     background-color: #d3d3d3;

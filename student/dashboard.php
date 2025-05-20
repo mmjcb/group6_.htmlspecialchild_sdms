@@ -55,6 +55,19 @@
                     </div>
                 </div>
 
+                <div class="div5">
+                    <div class="card-header">
+                        <h4>Payments</h4>
+                        <p>As of April 28, 2025</p>
+                    </div>
+                    <div class="card-body">
+                        <h1>Php 33,500.00</h1>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#">View List</a>
+                    </div>
+                </div>
+
                 <div class="div6">
                     <h4>Notifications</h4>
 
