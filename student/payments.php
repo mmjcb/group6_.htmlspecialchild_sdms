@@ -1,16 +1,16 @@
 <?php 
-// You can add PHP logic here later
+$show_success_modal = false;
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $payment_amount = $_POST['payment_amount'];
     $payment_date = $_POST['payment_date'];
     $payment_method = $_POST['payment_method'];
 
-    echo "<h2>Payment Received</h2>";
-    echo "Amount: ₱" . htmlspecialchars($payment_amount) . "<br>";
-    echo "Date: " . htmlspecialchars($payment_date) . "<br>";
-    echo "Method: " . htmlspecialchars($payment_method);
-} 
-// No else needed to echo empty string
+    // You would typically insert the data into the database here
+
+    // Set flag to show success modal
+    $show_success_modal = true;
+}
 ?>
 
 <!DOCTYPE html>
@@ -22,7 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="css/studentpayments.css" />
     <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
 </head>
 
 <body>
@@ -45,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="header-bar">
                 <form
-                    action="actions_payments/search.php"
+                    action=""
                     method="GET"
                     class="search-bar"
                     style="display: flex; gap: 8px; align-items: center;"
@@ -90,12 +89,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
     </div>
 
-    <!-- Modal Structure -->
+    <!-- Payment Form Modal -->
     <div id="paymentModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
             <h3>Make Payment</h3>
-            <form action="process_payment.php" method="POST">
+            <form action="" method="POST">
                 <label for="payment_amount">Amount</label>
                 <input type="number" step="0.01" id="payment_amount" name="payment_amount" required />
 
@@ -113,6 +112,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
     </div>
 
+    <div id="successModal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close" onclick="closeSuccessModal()">&times;</span>
+            <i class="fa-solid fa-calendar-check" style="font-size: 90px; color: #28a745; margin-bottom: 10px;"></i>
+            <h3>Payment Successful!</h3>
+            <p>
+                Your payment of <strong>₱<?= htmlspecialchars($payment_amount ?? '') ?></strong> on <strong><?= htmlspecialchars($payment_date ?? '') ?></strong><br>
+                via <strong><?= htmlspecialchars($payment_method ?? '') ?></strong> has been recorded.
+            </p>
+        </div>
+    </div>
+
+
     <script>
         function openModal() {
             document.getElementById("paymentModal").style.display = "block";
@@ -122,12 +134,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             document.getElementById("paymentModal").style.display = "none";
         }
 
+        function closeSuccessModal() {
+            document.getElementById("successModal").style.display = "none";
+        }
+
         window.onclick = function (event) {
-            const modal = document.getElementById("paymentModal");
-            if (event.target === modal) {
-                modal.style.display = "none";
+            const paymentModal = document.getElementById("paymentModal");
+            const successModal = document.getElementById("successModal");
+            if (event.target === paymentModal) {
+                paymentModal.style.display = "none";
+            }
+            if (event.target === successModal) {
+                successModal.style.display = "none";
             }
         };
+
+        <?php if ($show_success_modal): ?>
+            // Show success modal after form submission
+            window.onload = function () {
+                document.getElementById("successModal").style.display = "block";
+            };
+        <?php endif; ?>
     </script>
 </body>
 </html>
