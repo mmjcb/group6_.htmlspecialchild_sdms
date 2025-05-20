@@ -22,10 +22,14 @@
 
             <div class="main-content">
 
-                <div class="div2">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
-                    <h2>Welcome, Pare!</h2>
-                </div>
+            <div class="div2">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
+                <h2>Welcome, Pare!</h2>
+                <button id="burger-btn" class="burger-btn">&#9776;</button>
+            </div>
+            
+            <!-- Sidebar Overlay -->
+            <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
                 <div class="div3">
                     <div class="card-header">
@@ -74,8 +78,26 @@
                             <p>Payment is due on Monday, May 19,  2025.</p>
                         </div>
                     </div>
+
                 </div>
+
             </div>
         </div>
     </body>
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        burgerBtn.addEventListener('click', () => {
+            sidebar.classList.add('show');
+            overlay.classList.add('show');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('show');
+            overlay.classList.remove('show');
+        });
+    </script>
+
 </html>

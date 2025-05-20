@@ -1,7 +1,6 @@
 <?php
     // include '../dbconn.php';
-
-    // $show_success_modal = false;
+    $show_success_modal = false;
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $payment_amount = $_POST['payment_amount'];
@@ -12,11 +11,13 @@
         // $stmtInsert->execute([$payment_date, $payment_amount, $payment_method]);
 
         $show_success_modal = true;
-        }
+    }
 
-        // $stmt = $GLOBALS['conn']->prepare("SELECT * FROM payment");
-        // $stmt->execute();
-        // $result = $stmt->fetchAll();
+    // Placeholder dummy result for demo (replace with actual DB call)
+    $result = [
+        ['payment_id' => 'PMT001', 'payment_date' => '2025-05-20', 'payment_amount' => '2500.00', 'payment_method' => 'Cash'],
+        // Add more dummy or fetched data here
+    ];
 ?>
 
 <!DOCTYPE html>
@@ -27,10 +28,11 @@
         <title>CTRL+Room</title>
         <link rel="stylesheet" href="css/studentpayments.css" />
         <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
     </head>
 
     <body>
+        <div id="sidebarOverlay"></div>
         <div class="layout">
             <div class="sidebar">
                 <img src="/images/ctrlroom l.png" alt="logo" class="logo" />
@@ -46,10 +48,12 @@
                 <div class="div2">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="student profile" />
                     <h2>Payment History</h2>
+                    <button id="burgerBtn" aria-label="Toggle sidebar">☰</button>
                 </div>
 
+
                 <div class="header-bar">
-                    <form action="" method="GET" class="search-bar" style="display: flex; gap: 8px; align-items: center;">
+                    <form action="" method="GET" class="search-bar">
                         <input
                             type="text"
                             name="search"
@@ -57,45 +61,38 @@
                             onkeyup="search(this.value)"
                             value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
                         />
-                        <button type="submit">Search</button>
                     </form>
-                        <button type="button" onclick="openModal()" class="add-btn">
-                            <i class="fa-solid fa-money-check"></i> Make Payment
-                        </button>
-
+                    <button type="button" onclick="openModal()" class="add-btn">
+                        <i class="fa-solid fa-money-check"></i> Make Payment
+                    </button>
                 </div>
 
                 <table id="paymentHistory">
                     <thead>
-                    <tr>
-                        <th>Payment ID</th>
-                        <th>Date of Payment</th>
-                        <th>Payment Amount</th>
-                        <th>Payment Method</th>
-                    </tr>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Date of Payment</th>
+                            <th>Payment Amount</th>
+                            <th>Payment Method</th>
+                        </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td>PMT001</td>
-                        <td>05/20/2025</td>
-                        <td>Php 2,500.00</td>
-                        <td>Cash</td>
-                    </tr>
-
-                    <!-- <?php foreach ($result as $data) { ?> -->
-                        <tr>
-                            <td><?= htmlspecialchars($data['payment_id']) ?></td>
-                            <td><?= htmlspecialchars($data['payment_date']) ?></td>
-                            <td><?= htmlspecialchars($data['payment_amount']) ?></td>
-                            <td><?= htmlspecialchars($data['payment_method']) ?></td>
-                        </tr>
-                    <?php } ?>
+                        <?php foreach ($result as $data): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($data['payment_id']) ?></td>
+                                <td><?= htmlspecialchars($data['payment_date']) ?></td>
+                                <td>₱<?= htmlspecialchars($data['payment_amount']) ?></td>
+                                <td><?= htmlspecialchars($data['payment_method']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
+
+                <div id="results"></div>
             </div>
         </div>
 
-        <!-- Payment Form Modal -->
+        <!-- Payment Modal -->
         <div id="paymentModal" class="modal">
             <div class="modal-content">
                 <span class="close" onclick="closeModal()">&times;</span>
@@ -162,7 +159,7 @@
             };
             <?php endif; ?>
 
-                function search(input) {
+            function search(input) {
                 var table = document.getElementById('paymentHistory');
 
                 if (input.length === 0) {
@@ -179,10 +176,25 @@
                         document.getElementById('results').innerHTML = this.responseText;
                     }
                 }
-                xhr.open('GET', 'actions_payments/search.php?keyword=' + input, true);
+                xhr.open('GET', 'actions_payments/search.php?keyword=' + encodeURIComponent(input), true);
                 xhr.send();
             }
-            
+
+
+            const burgerBtn = document.getElementById('burgerBtn');
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+            burgerBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+                sidebarOverlay.classList.toggle('active');
+            });
+
+            sidebarOverlay.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            });
+
         </script>
     </body>
 </html>

@@ -9,6 +9,7 @@ body, html {
 .layout {
     display: flex;
     height: 100vh;
+    flex-direction: row;
 }
 
 .sidebar {
@@ -22,6 +23,9 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    position: relative; /* normal flow */
+    order: 0;
 }
 
 .sidebar .logo {
@@ -92,11 +96,6 @@ body, html {
     align-items: center;
 }
 
-.search-bar {
-    display: flex;
-    align-items: center;
-}
-
 .search-bar input[type="text"] {
     padding: 8px 12px;
     margin-right: 10px;
@@ -104,11 +103,6 @@ body, html {
     border-radius: 4px;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.3s;
-}
-
-.search-bar input[type="text"]:focus {
-    border-color: #007bff;
 }
 
 .search-bar button {
@@ -119,10 +113,10 @@ body, html {
     cursor: pointer;
     border-radius: 4px;
     font-weight: 600;
-    transition: background-color 0.3s, color 0.3s;
 }
 
-.search-bar button:hover {
+.search-bar button:hover,
+.add-btn:hover {
     background-color: #007bff;
     color: white;
 }
@@ -135,16 +129,10 @@ body, html {
     cursor: pointer;
     border-radius: 4px;
     font-weight: 600;
-    transition: background-color 0.3s, color 0.3s;
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
-}
-
-.add-btn:hover {
-    background-color: #007bff;
-    color: white;
 }
 
 table {
@@ -153,7 +141,7 @@ table {
     background: #fff;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 th, td {
@@ -208,40 +196,18 @@ tbody tr:hover {
     right: 15px;
 }
 
-.close:hover,
-.close:focus {
-    color: black;
-}
-
 .modal-content form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.modal-content label {
-    font-weight: 600;
-    font-size: 14px;
-    color: #222;
-}
-
-.modal-content input[type="text"],
-.modal-content input[type="number"],
-.modal-content input[type="date"],
+.modal-content input,
 .modal-content select {
     padding: 8px 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 14px;
-    outline: none;
-    transition: border-color 0.3s;
-}
-
-.modal-content input[type="text"]:focus,
-.modal-content input[type="number"]:focus,
-.modal-content input[type="date"]:focus,
-.modal-content select:focus {
-    border-color: #007bff;
 }
 
 .modal-content button[type="submit"] {
@@ -253,9 +219,73 @@ tbody tr:hover {
     cursor: pointer;
     font-weight: 600;
     font-size: 16px;
-    transition: background-color 0.3s;
 }
 
-.modal-content button[type="submit"]:hover {
-    background-color: #0056b3;
+
+#burgerBtn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: auto;
+    color: #333;
+    display: none;
+}
+
+/* Overlay hidden by default */
+#sidebarOverlay {
+    display: none;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    /* Sidebar slides in from right */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 220px;
+        border-radius: 0;
+        box-shadow: -6px 0 18px rgba(0, 0, 0, 0.1);
+        background: #fff;
+        transform: translateX(100%);
+        z-index: 10001;
+        order: 1; /* after main content */
+    }
+
+    /* When sidebar active, slide in */
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    /* Main content padding smaller on mobile */
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    /* Show burger button */
+    #burgerBtn {
+        display: block;
+    }
+
+    /* Overlay styles */
+    #sidebarOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.3);
+        z-index: 10000;
+        display: none;
+    }
+
+    #sidebarOverlay.active {
+        display: block;
+    }
 }
