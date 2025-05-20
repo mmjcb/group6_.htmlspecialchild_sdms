@@ -1,15 +1,16 @@
 <?php
 
-include 'dbconn.php';
+include '../dbconn.php';
 
-$stmt = conn->prepare("SELECT * FROM sdms_database");
+$stmt = $GLOBALS['conn']->prepare("SELECT * FROM payment");
 $stmt->execute();
 $result = $stmt->fetchAll();
+
 ?>
 
 <script>
     function search(input){
-        var table = document.getElementById('');
+        var table = document.getElementById('paymentHistory');
 
         if(input.length === 0) {
             document.getElementById('results').innerHTML = "";
@@ -66,14 +67,14 @@ $result = $stmt->fetchAll();
                             type="text"
                             name="search"
                             placeholder="Search by date..."
+                            onkeyup="search(this.value)"
                             value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
-                            aria-label="Search payment"
-                    />
+<!--                            aria-label="Search payment"-->
                     <button type="submit">Search</button>
                 </form>
             </div>
 
-            <table>
+            <table id="paymentHistory">
                 <thead>
                 <tr>
                     <th>Payment ID</th>
@@ -90,13 +91,13 @@ $result = $stmt->fetchAll();
                         <td>05/20/2025</td>
                         <td>Php 2,500.00</td>
                         <td>Cash</td>
-                        <td>N/A</td>
+<!--                        <td>N/A</td>-->
                     </tr>
 
                     <?php foreach ($result as $data) { ?>
                         <tr>
                             <td><?=htmlspecialchars($data['payment_id'])?></td>
-                            <td><?=htmlspecialchars($data['payment_dueDate'])?></td>
+                            <td><?=htmlspecialchars($data['payment_date'])?></td>
                             <td><?=htmlspecialchars($data['payment_amount'])?></td>
                             <td><?=htmlspecialchars($data['payment_method'])?></td>
 <!--                            <td>--><?php //=htmlspecialchars($data['payment_refNum'])?><!--</td>-->

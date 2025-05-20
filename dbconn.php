@@ -7,7 +7,7 @@ $dbname = "sdms_database";
 
 try {
     $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-//    $GLOBALS['conn'] = $conn;
+    $GLOBALS['conn'] = $conn;
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 } catch (PDOException $e) {
