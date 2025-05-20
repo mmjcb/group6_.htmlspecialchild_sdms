@@ -33,43 +33,41 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['id']) && isset($_POST
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CTRL+Room | Landlord Log In</title>
-    <link rel="stylesheet" href="css/landlordlogin.css">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CTRL+Room | Landlord Log In</title>
+        <link rel="stylesheet" href="css/landlordlogin.css">
+        <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+    </head>
 
-<body>
+    <body>
+        <div class="login-container">
+            <img src="/images/ctrlroom l.png" alt="CTRL+Room Logo">
+            <h2>Landlord Login</h2>
 
-<div class="login-container">
-    <img src="/images/ctrlroom l.png" alt="CTRL+Room Logo">
-    <h2>Landlord Login</h2>
+            <form action="" method="post">
+                <div class="input-group">
+                    <input type="text" id="id" name="id" placeholder="Landlord ID" value="<?= htmlspecialchars($inputId) ?>">
+                    <?php if ($showErrors && $idError): ?>
+                        <p class="error-message"><?= htmlspecialchars($idError) ?></p>
+                    <?php endif; ?>
+                </div>
 
-    <form action="" method="post">
-        <div class="input-group">
-            <input type="text" id="id" name="id" placeholder="Landlord ID" value="<?= htmlspecialchars($inputId) ?>">
-            <?php if ($showErrors && $idError): ?>
-                <p class="error-message"><?= htmlspecialchars($idError) ?></p>
-            <?php endif; ?>
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="Password">
+                    <?php if ($showErrors && $passwordError): ?>
+                        <p class="error-message"><?= htmlspecialchars($passwordError) ?></p>
+                    <?php endif; ?>
+                </div>
+
+                <div class="options-row">
+                    <label><input type="checkbox" name="remember"> Remember Me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <input type="submit" value="Log In">
+            </form>
         </div>
-
-        <div class="input-group">
-            <input type="password" id="password" name="password" placeholder="Password">
-            <?php if ($showErrors && $passwordError): ?>
-                <p class="error-message"><?= htmlspecialchars($passwordError) ?></p>
-            <?php endif; ?>
-        </div>
-
-        <div class="options-row">
-            <label><input type="checkbox" name="remember"> Remember Me</label>
-            <a href="#">Forgot Password?</a>
-        </div>
-
-        <input type="submit" value="Log In">
-    </form>
-</div>
-
-</body>
+    </body>
 </html>

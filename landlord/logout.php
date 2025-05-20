@@ -1,9 +1,9 @@
 <?php
-session_start();
+    session_start();
 
-$_SESSION = array();
-session_destroy();
+    $_SESSION = array();
+    session_destroy();
 
-header("Location: lnldlogin.php");
-exit;
+    header("Location: lnldlogin.php");
+    exit;
 ?>

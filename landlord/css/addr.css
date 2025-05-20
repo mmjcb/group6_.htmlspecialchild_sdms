@@ -1,19 +1,17 @@
-/* ===== Base & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     height: 100%;
-    background-color: #e9ecf1; /* Slightly darker than sidebar */
+    background-color: #e9ecf1;
 }
 
 .layout {
     display: flex;
     height: 100vh;
-    background-color: transparent; /* Ensures sidebar shadow shows */
+    background-color: transparent;
 }
 
-/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
     background-color: #ffffff;
@@ -24,8 +22,8 @@ body, html {
     align-items: center;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
-    box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15); /* Stronger shadow */
-    z-index: 10; /* Ensure it's above the content if overlapping */
+    box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 10;
 }
 
 .sidebar .logo {
@@ -58,7 +56,6 @@ body, html {
     display: block;
 }
 
-/* Optional: highlight active link */
 .sidebar ul li.active, 
 .sidebar ul li a.active {
     background-color: #d3d3d3;

@@ -74,9 +74,7 @@
                             <p>Payment is due on Monday, May 19,  2025.</p>
                         </div>
                     </div>
-
                 </div>
-
             </div>
         </div>
     </body>

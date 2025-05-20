@@ -6,4 +6,4 @@ session_destroy();
 
 header("Location: stulogin.php");
 exit;
-
+?>
