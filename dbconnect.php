@@ -1,25 +1,17 @@
-<?php 
+<?php
 
-function connectToDatabase($port = 3306) {
-    $host = '127.0.0.1';
-    $username = "root";
-    $password = "";
-    $database = "sdms_database";
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "patients_database";
 
-    $dsn = "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4";
+try {
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+//    $GLOBALS['conn'] = $conn;
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    try {
-        $pdo = new PDO($dsn, $username, $password);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        // Optional: comment out echo for cleaner includes
-        // echo "Connected to port $port<br>";
-        return $pdo;
-    } catch (PDOException $e) {
-        die("Connection error: " . $e->getMessage());
-    }
+} catch (PDOException $e) {
+    echo "Connection failed: " . $e->getMessage();
 }
-
-// $master_conn = connectToDatabase(3306);
-// $slave_conn = connectToDatabase(3307);
 
 ?>
