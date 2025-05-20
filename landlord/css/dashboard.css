@@ -10,6 +10,7 @@ body, html {
 .layout {
     display: flex;
     height: 100vh;
+    gap: 0px; /* Ensure sidebar shadow is visible */
 }
 
 /* ===== Sidebar ===== */
@@ -24,6 +25,8 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    position: relative; /* Enables z-index to apply */
+    z-index: 10;
 }
 
 .sidebar .logo {

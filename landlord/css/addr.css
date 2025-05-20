@@ -1,0 +1,66 @@
+/* ===== Base & Layout ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100%;
+    background-color: #e9ecf1; /* Slightly darker than sidebar */
+}
+
+.layout {
+    display: flex;
+    height: 100vh;
+    background-color: transparent; /* Ensures sidebar shadow shows */
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 220px;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+    z-index: 10; /* Ensure it's above the content if overlapping */
+}
+
+.sidebar .logo {
+    width: 180px;
+    margin: 30px 0;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+}
+
+.sidebar ul li {
+    padding: 16px 19px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.3s;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.sidebar ul li:hover {
+    background-color: #e3e3e3;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #000;
+    display: block;
+}
+
+/* Optional: highlight active link */
+.sidebar ul li.active, 
+.sidebar ul li a.active {
+    background-color: #d3d3d3;
+    font-weight: 700;
+}

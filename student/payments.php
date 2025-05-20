@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div class="main-content">
             <div class="div2">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="student profile" />
-                <h2>Payment History</h2>
+                <h2>Manage Payments</h2>
             </div>
 
             <div class="header-bar">

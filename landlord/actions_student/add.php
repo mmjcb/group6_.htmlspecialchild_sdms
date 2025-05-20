@@ -1,4 +1,7 @@
 <?php
+// include '../dbconnect.php'; 
+// $pdo = connectToDatabase(3307); 
+
 $errors = [];
 $data = [];
 
@@ -27,72 +30,72 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors["email"] = "Invalid email format.";
     }
 
-    // Validate date formats for startDate and endDate if set and no empty errors
+    // Validate date formats for startDate and endDate
     if (!isset($errors['startDate']) && !strtotime($data['startDate'])) {
         $errors['startDate'] = "Invalid start date.";
     }
     if (!isset($errors['endDate']) && !strtotime($data['endDate'])) {
         $errors['endDate'] = "Invalid end date.";
     }
-    // Validate rentAmount as numeric positive
+
+    // Validate rentAmount
     if (!isset($errors['rentAmount']) && (!is_numeric($data['rentAmount']) || $data['rentAmount'] <= 0)) {
         $errors['rentAmount'] = "Rent amount must be a positive number.";
     }
 
+    // If no errors, insert into database
     if (empty($errors)) {
-        echo "<p style='color: green; margin-left: 240px;'>Form submitted successfully!</p>";
-        $data = []; // clear after successful submission
+        try {
+            $stmt = $pdo->prepare("
+                INSERT INTO students (
+                    student_id, first_name, last_name, email, department, program,
+                    barangay, municipality, province, country, postal_code,
+                    year_level, contact_number, lease_id, start_date, end_date,
+                    rent_amount, payment_schedule, room_number, bed_number
+                ) VALUES (
+                    :studentId, :firstName, :lastName, :email, :department, :program,
+                    :brgy, :municipality, :province, :country, :postalCode,
+                    :yearLevel, :contactNumber, :leaseId, :startDate, :endDate,
+                    :rentAmount, :paymentSchedule, :roomNumber, :bedNumber
+                )
+            ");
+
+            $stmt->execute([
+                ':studentId' => $data['studentId'],
+                ':firstName' => $data['firstName'],
+                ':lastName' => $data['lastName'],
+                ':email' => $data['email'],
+                ':department' => $data['department'],
+                ':program' => $data['program'],
+                ':brgy' => $data['brgy'],
+                ':municipality' => $data['municipality'],
+                ':province' => $data['province'],
+                ':country' => $data['country'],
+                ':postalCode' => $data['postalCode'],
+                ':yearLevel' => $data['yearLevel'],
+                ':contactNumber' => $data['contactNumber'],
+                ':leaseId' => $data['leaseId'],
+                ':startDate' => $data['startDate'],
+                ':endDate' => $data['endDate'],
+                ':rentAmount' => $data['rentAmount'],
+                ':paymentSchedule' => $data['paymentSchedule'],
+                ':roomNumber' => $data['roomNumber'],
+                ':bedNumber' => $data['bedNumber']
+            ]);
+
+            echo "<p style='color: green; margin-left: 240px;'>Form submitted and data inserted successfully!</p>";
+            $data = []; // Clear form data
+        } catch (PDOException $e) {
+            echo "<p style='color: red;'>Error inserting data: " . $e->getMessage() . "</p>";
+        }
+    } else {
+        foreach ($errors as $field => $msg) {
+            echo "<p style='color: red; margin-left: 240px;'>$field: $msg</p>";
+        }
     }
 }
-
-if (empty($errors)) {
-    try {
-        $stmt = $pdo->prepare("
-            INSERT INTO students (
-                student_id, first_name, last_name, email, department, program,
-                barangay, municipality, province, country, postal_code,
-                year_level, contact_number, lease_id, start_date, end_date,
-                rent_amount, payment_schedule, room_number, bed_number
-            ) VALUES (
-                :studentId, :firstName, :lastName, :email, :department, :program,
-                :brgy, :municipality, :province, :country, :postalCode,
-                :yearLevel, :contactNumber, :leaseId, :startDate, :endDate,
-                :rentAmount, :paymentSchedule, :roomNumber, :bedNumber
-            )
-        ");
-
-        $stmt->execute([
-            ':studentId' => $data['studentId'],
-            ':firstName' => $data['firstName'],
-            ':lastName' => $data['lastName'],
-            ':email' => $data['email'],
-            ':department' => $data['department'],
-            ':program' => $data['program'],
-            ':brgy' => $data['brgy'],
-            ':municipality' => $data['municipality'],
-            ':province' => $data['province'],
-            ':country' => $data['country'],
-            ':postalCode' => $data['postalCode'],
-            ':yearLevel' => $data['yearLevel'],
-            ':contactNumber' => $data['contactNumber'],
-            ':leaseId' => $data['leaseId'],
-            ':startDate' => $data['startDate'],
-            ':endDate' => $data['endDate'],
-            ':rentAmount' => $data['rentAmount'],
-            ':paymentSchedule' => $data['paymentSchedule'],
-            ':roomNumber' => $data['roomNumber'],
-            ':bedNumber' => $data['bedNumber']
-        ]);
-
-        echo "<p style='color: green; margin-left: 240px;'>Form submitted and data inserted successfully!</p>";
-        $data = []; // Clear form values
-    } catch (PDOException $e) {
-        echo "<p style='color: red;'>Error inserting data: " . $e->getMessage() . "</p>";
-    }
-}
-require_once '../dbconnect.php'; // Ensure this is the correct path to your dbconnect.php
-$pdo = connectToDatabase(3306); // Adjust the port as necessary
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">

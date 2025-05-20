@@ -90,107 +90,87 @@ body, html {
     border-radius: 50%;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
 
-        /* Search bar & filter */
-        .header-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+.search-bar input,
+.search-bar select {
+    padding: 8px;
+    font-size: 14px;
+    margin-right: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
 
-        .search-bar {
-            display: flex;
-            align-items: center;
-        }
+.add-btn {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    padding: 10px 20px;
+    border: #000000 1px solid;
+    font-size: 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-        .search-bar input[type="text"] {
-            padding: 8px 12px;
-            margin-right: 10px;
-            border: 1px solid #000;
-            border-radius: 4px;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
+.room-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
 
-        .search-bar input[type="text"]:focus {
-            border-color: #007bff;
-        }
+.room-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 15px 15px;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    border-left: 6px solid transparent;
+}
 
-        .search-bar button {
-            padding: 8px 16px;
-            border: 1px solid #000;
-            background: none;
-            cursor: pointer;
-            border-radius: 4px;
-            font-weight: 600;
-            transition: background-color 0.3s, color 0.3s;
-        }
+.room-card[data-available="yes"] {
+    border-left-color: #28a745; /* Green */
+}
 
-        .search-bar button:hover {
-            background-color: #007bff;
-            color: white;
-        }
+.room-card[data-available="no"] {
+    border-left-color: #dc3545; /* Red */
+}
 
-        .add-btn {
-            padding: 8px 20px;
-            border: 1px solid #000;
-            background: none;
-            cursor: pointer;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 14px;
-            color: black;
-            text-align: center;
-            transition: background-color 0.3s, color 0.3s;
-            text-decoration: none;
-        }
+.room-card h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.5rem;
+}
 
-        .add-btn:hover {
-            background-color: #007bff;
-            color: white;
-        }
+/* Action buttons container */
+.actions {
+    margin-top: auto; /* push actions to bottom */
+    display: flex;
+    gap: 8px;
+}
 
-        select {
-            padding: 8px 12px;
-            border-radius: 4px;
-            border: 1px solid #000;
-            font-size: 14px;
-        }
+.actionsbuttons {
+    background-color: #ffffff; 
+    color: black;
+    border: #000000 1px solid;
+    border-radius: 5px;
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    user-select: none;
+}
 
-        /* Room cards */
-        .room-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .room-card {
-            background: #ffffff;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .room-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .room-card h4 {
-            margin: 0 0 10px;
-            color: #222;
-            font-size: 18px;
-        }
-
-        .room-card p {
-            margin: 0;
-            color: #555;
-            font-size: 14px;
-        }
+.actionsbuttons:hover {
+    background-color: #138496; /* darker blue */
+}
