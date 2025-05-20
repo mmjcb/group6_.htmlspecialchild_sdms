@@ -1,17 +1,19 @@
-/* Layout base */
+/* ===== Base & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     height: 100%;
+    background-color: #f5f7fa;
 }
 
 .layout {
     display: flex;
     height: 100vh;
+    gap: 0px; /* Ensure sidebar shadow is visible */
 }
 
-/* Sidebar styling */
+/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
     background-color: #ffffff;
@@ -23,6 +25,8 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    position: relative; /* Enables z-index to apply */
+    z-index: 10;
 }
 
 .sidebar .logo {
@@ -41,13 +45,28 @@ body, html {
     cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
+    font-weight: 500;
+    font-size: 16px;
 }
 
 .sidebar ul li:hover {
     background-color: #e3e3e3;
 }
 
-/* Main Content */
+.sidebar ul li a {
+    text-decoration: none;
+    color: #000;
+    display: block;
+}
+
+/* Optional: highlight active link */
+.sidebar ul li.active,
+.sidebar ul li a.active {
+    background-color: #d3d3d3;
+    font-weight: 700;
+}
+
+/* ===== Main Content ===== */
 .main-content {
     flex: 1;
     display: grid;
@@ -58,6 +77,7 @@ body, html {
     background-color: #f5f7fa;
 }
 
+/* ===== Welcome Section (div2) ===== */
 .div2 {
     display: flex;
     align-items: center;
@@ -76,12 +96,13 @@ body, html {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-a{
+/* Links */
+a {
     text-decoration: none;
     color: black;
 }
 
-/* Cards div3, div4, div5 */
+/* ===== Cards (div3, div4, div5) ===== */
 .div3, .div4, .div5 {
     background: #ffffff;
     border-radius: 8px;
@@ -94,7 +115,6 @@ a{
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Hover effect for cards */
 .div3:hover, .div4:hover, .div5:hover {
     transform: translateY(-5px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -146,7 +166,7 @@ a{
     grid-row: 2 / 4;
 }
 
-/* Notifications (div6) */
+/* ===== Notifications (div6) ===== */
 .div6 {
     grid-column: 1 / 7;
     grid-row: 4 / 7;
@@ -200,7 +220,7 @@ a{
     color: #000;
 }
 
-/* General */
+/* ===== General Headers ===== */
 h4 {
     margin-bottom: 20px;
     margin-top: 0;

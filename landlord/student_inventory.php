@@ -40,7 +40,7 @@
                 />
                 <button type="submit">Search</button>
             </form>
-            <a href="views_student/add.php" class="add-btn">
+            <a href="actions_student/add.php" class="add-btn">
                 <i class="fa-solid fa-user-plus"></i> Add Student
             </a>
         </div>

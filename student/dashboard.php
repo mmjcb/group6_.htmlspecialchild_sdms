@@ -17,10 +17,10 @@
             <div class="sidebar">
                 <img src="/images/ctrlroom l.png" alt="logo" class="logo">
                 <ul>
-                    <li>Dashboard</li>
-                    <li>Payments</li>
-                    <li>Settings</li>
-                    <li>Logout</li>
+                    <li><a href="dashboard.php">Dashboard</a></li>
+                    <li><a href="payments.php">Payments</a></li>
+                    <li><a href="settings.php">Settings</a></li>
+                    <li><a href="logout.php">Logout</a></li>
                 </ul>
             </div>
 
@@ -39,7 +39,7 @@
                         <h1>Php 12,000</h1>
                     </div>
                     <div class="card-footer">
-                        <a href="#">View History</a>
+                        <a href="payments.php">View History</a>
                     </div>
                 </div>
 
@@ -55,6 +55,19 @@
                     </div>
                 </div>
 
+                <div class="div5">
+                    <div class="card-header">
+                        <h4>Payments</h4>
+                        <p>As of April 28, 2025</p>
+                    </div>
+                    <div class="card-body">
+                        <h1>Php 33,500.00</h1>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#">View List</a>
+                    </div>
+                </div>
+
                 <div class="div6">
                     <h4>Notifications</h4>
 
@@ -62,7 +75,7 @@
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
                         <div class="notification-text">
                             <h5>Payment Due Date Approaching!</h5>
-                            <p>Payment is due on Monday, May 19,2025.</p>
+                            <p>Payment is due on Monday, May 19,  2025.</p>
                         </div>
                     </div>
 
