@@ -99,7 +99,7 @@
     $conn->commit();
 
     $_SESSION['success'] = "Saved!";
-    header("Location: ../../student_inventory.php");
+    header("Location: ../student_inventory.php");
     exit;
 ?>
 

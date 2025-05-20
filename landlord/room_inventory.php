@@ -57,7 +57,7 @@ unset($room); // break reference
                         <option value="occupied">Occupied Rooms</option>
                     </select>
                 </div>
-                <a href="actions_room/add.php" class="add-btn">
+                <a href="views_room/add.php" class="add-btn">
                     <i class="fa-solid fa-door-open"></i> Add Room
                 </a>
             </div>
