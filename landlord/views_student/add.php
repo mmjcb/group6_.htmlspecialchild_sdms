@@ -136,19 +136,19 @@
                         <div class="form-group">
                             <label for="studentId">Student ID:</label>
                             <input type="text" id="student_id" name="student_id" value="<?= htmlspecialchars($data['studentId'] ?? '') ?>">
-                            <span class="error"><?= $errors['studentId'] ?? '' ?></span>
+                            <span class="error"><?= $errors['student_id'] ?? '' ?></span>
                         </div>
 
                         <div class="form-group">
                             <label for="firstName">First Name:</label>
                             <input type="text" id="first_name" name="first_name" value="<?= htmlspecialchars($data['firstName'] ?? '') ?>">
-                            <span class="error"><?= $errors['firstName'] ?? '' ?></span>
+                            <span class="error"><?= $errors['first_name'] ?? '' ?></span>
                         </div>
 
                         <div class="form-group">
                             <label for="lastName">Last Name:</label>
                             <input type="text" id="last_name" name="last_name" value="<?= htmlspecialchars($data['lastName'] ?? '') ?>">
-                            <span class="error"><?= $errors['lastName'] ?? '' ?></span>
+                            <span class="error"><?= $errors['last_name'] ?? '' ?></span>
                         </div>
                     </div>
 
@@ -183,7 +183,7 @@
                         <div class="form-group">
                             <label for="postal_code">Postal Code:</label>
                             <input type="text" id="postal_code" name="postal_code" value="<?= htmlspecialchars($data['postalCode'] ?? '') ?>">
-                            <span class="error"><?= $errors['postalCode'] ?? '' ?></span>
+                            <span class="error"><?= $errors['postal_code'] ?? '' ?></span>
                         </div>
                     </div>
 
@@ -192,7 +192,7 @@
                         <div class="form-group">
                             <label for="contactNumber">Contact Number:</label>
                             <input type="text" id="contact_number" name="contact_number" value="<?= htmlspecialchars($data['contactNumber'] ?? '') ?>">
-                            <span class="error"><?= $errors['contactNumber'] ?? '' ?></span>
+                            <span class="error"><?= $errors['contact_number'] ?? '' ?></span>
                         </div>
 
                         <div class="form-group">
@@ -251,36 +251,36 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="leaseId">Lease ID:</label>
-                            <input type="text" id="lease_id" name="lease_id" value="<?= htmlspecialchars($data['leaseId'] ?? '') ?>" />
-                            <span class="error"><?= $errors['leaseId'] ?? '' ?></span>
+                            <input type="text" id="lease_id" name="lease_id" value="<?= htmlspecialchars($data['lease_idd'] ?? '') ?>" />
+                            <span class="error"><?= $errors['lease_id'] ?? '' ?></span>
                         </div>
                         <div class="form-group">
                             <label for="startDate">Start Date:</label>
-                            <input type="date" id="lease_startDate" name="lease_startDate" value="<?= htmlspecialchars($data['startDate'] ?? '') ?>" />
-                            <span class="error"><?= $errors['startDate'] ?? '' ?></span>
+                            <input type="date" id="lease_startDate" name="lease_startDate" value="<?= htmlspecialchars($data['lease_startDate'] ?? '') ?>" />
+                            <span class="error"><?= $errors['lease_startDate'] ?? '' ?></span>
                         </div>
                         <div class="form-group">
                             <label for="endDate">End Date:</label>
-                            <input type="date" id="lease_endDate" name="lease_endDate" value="<?= htmlspecialchars($data['endDate'] ?? '') ?>" />
-                            <span class="error"><?= $errors['endDate'] ?? '' ?></span>
+                            <input type="date" id="lease_endDate" name="lease_endDate" value="<?= htmlspecialchars($data['lease_endDate'] ?? '') ?>" />
+                            <span class="error"><?= $errors['lease_endDate'] ?? '' ?></span>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="rentAmount">Rent Amount:</label>
-                            <input type="number" id="payment_amount" name="payment_amount" step="0.01" value="<?= htmlspecialchars($data['rentAmount'] ?? '') ?>" />
-                            <span class="error"><?= $errors['rentAmount'] ?? '' ?></span>
+                            <input type="number" id="rent_amount" name="rent_amount" step="0.01" value="<?= htmlspecialchars($data['rent_amount'] ?? '') ?>" />
+                            <span class="error"><?= $errors['rent_amount'] ?? '' ?></span>
                         </div>
                         <div class="form-group">
                             <label for="paymentSchedule">Payment Schedule:</label>
                             <select id="payment_schedule" name="payment_schedule">
                                 <option value="">Select Schedule</option>
-                                <option value="Monthly" <?= (isset($data['paymentSchedule']) && $data['paymentSchedule'] === 'Monthly') ? 'selected' : '' ?>>Monthly</option>
-                                <option value="Quarterly" <?= (isset($data['paymentSchedule']) && $data['paymentSchedule'] === 'Quarterly') ? 'selected' : '' ?>>Quarterly</option>
-                                <option value="Semi-Annually" <?= (isset($data['paymentSchedule']) && $data['paymentSchedule'] === 'Semi-Annually') ? 'selected' : '' ?>>Semi-Annually</option>
+                                <option value="Monthly" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Monthly') ? 'selected' : '' ?>>Monthly</option>
+                                <option value="Quarterly" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Quarterly') ? 'selected' : '' ?>>Quarterly</option>
+                                <option value="Semi-Annually" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Semi-Annually') ? 'selected' : '' ?>>Semi-Annually</option>
                             </select>
-                            <span class="error"><?= $errors['paymentSchedule'] ?? '' ?></span>
+                            <span class="error"><?= $errors['payment_schedule'] ?? '' ?></span>
                         </div>
                     </div>
 
