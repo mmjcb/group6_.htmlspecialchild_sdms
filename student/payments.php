@@ -26,7 +26,7 @@ $result = $stmt->fetchAll();
                     this.responseText;
             }
         }
-        xhr.open('GET','../Lab 5/search.php?keyword='+input,true);
+        xhr.open('GET','actions_payments/search.php?keyword='+input,true);
         xhr.send();
     }
 </script>
