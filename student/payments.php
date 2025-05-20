@@ -1,35 +1,4 @@
-<?php
 
-include 'dbconnect.php';
-
-$stmt = conn->prepare("SELECT * FROM sdms_database");
-$stmt->execute();
-$result = $stmt->fetchAll();
-?>
-
-<script>
-    function search(input){
-        var table = document.getElementById('movieTable');
-
-        if(input.length === 0) {
-            document.getElementById('results').innerHTML = "";
-            table.style.display = 'table';
-            return;
-        }
-
-        table.style.display = 'none';
-
-        var xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function() {
-            if(this.readyState==4 && this.status==200){
-                document.getElementById('results').innerHTML =
-                    this.responseText;
-            }
-        }
-        xhr.open('GET','../Lab 5/search.php?keyword='+input,true);
-        xhr.send();
-    }
-</script>
 
 <!DOCTYPE html>
 <html lang="en">
