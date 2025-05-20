@@ -38,11 +38,6 @@
         die("Database connection not established.");
     }
 
-    $conn->beginTransaction();
-
-// (continue your inserts here...)
-
-
     // Start transaction
     $conn->beginTransaction();
 
@@ -60,7 +55,6 @@
     $stmt1->bindParam(':email', $email);
     $stmt1->bindParam(':program', $program);
     $stmt1->bindParam(':department', $department);
-
     $stmt1->execute();
 
     // 2) Insert into lease
@@ -91,7 +85,9 @@
     $stmt4->execute();
 
 
-    // 5) Insert into payment
+
+
+// 5) Insert into payment
     $stmt5 = $conn->prepare("INSERT INTO payment (payment_amount, lease_id, student_id) 
     VALUES (:payment_amount, :lease_id, :student_id)");
     $stmt5->bindParam(':payment_amount', $payment_amount);
@@ -106,3 +102,4 @@
     header("Location: ../../student_inventory.php");
     exit;
 ?>
+

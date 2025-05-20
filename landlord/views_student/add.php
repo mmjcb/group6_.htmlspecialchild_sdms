@@ -90,7 +90,7 @@
 //        echo "<p style='color: red;'>Error inserting data: " . $e->getMessage() . "</p>";
 //    }
 //}
-//require_once '../dbconnect.php'; // Ensure this is the correct path to your dbconnect.php
+//require_once '../dbconn.php'; // Ensure this is the correct path to your dbconn.php
 //$pdo = connectToDatabase(3306); // Adjust the port as necessary
 //?>
 
@@ -135,19 +135,19 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="studentId">Student ID:</label>
-                            <input type="text" id="student_id" name="student_id" value="<?= htmlspecialchars($data['studentId'] ?? '') ?>">
+                            <input type="text" id="student_id" name="student_id" value="<?= htmlspecialchars($data['student_id'] ?? '') ?>">
                             <span class="error"><?= $errors['student_id'] ?? '' ?></span>
                         </div>
 
                         <div class="form-group">
                             <label for="firstName">First Name:</label>
-                            <input type="text" id="first_name" name="first_name" value="<?= htmlspecialchars($data['firstName'] ?? '') ?>">
+                            <input type="text" id="first_name" name="first_name" value="<?= htmlspecialchars($data['first_name'] ?? '') ?>">
                             <span class="error"><?= $errors['first_name'] ?? '' ?></span>
                         </div>
 
                         <div class="form-group">
                             <label for="lastName">Last Name:</label>
-                            <input type="text" id="last_name" name="last_name" value="<?= htmlspecialchars($data['lastName'] ?? '') ?>">
+                            <input type="text" id="last_name" name="last_name" value="<?= htmlspecialchars($data['last_name'] ?? '') ?>">
                             <span class="error"><?= $errors['last_name'] ?? '' ?></span>
                         </div>
                     </div>
@@ -173,12 +173,12 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="country">Country:</label>
-                            <input type="text" id="country" name="country" value="<?= htmlspecialchars($data['country'] ?? '') ?>">
-                            <span class="error"><?= $errors['country'] ?? '' ?></span>
-                        </div>
+<!--                    <div class="form-row">-->
+<!--                        <div class="form-group">-->
+<!--                            <label for="country">Country:</label>-->
+<!--                            <input type="text" id="country" name="country" value="--><?php //= htmlspecialchars($data['country'] ?? '') ?><!--">-->
+<!--                            <span class="error">--><?php //= $errors['country'] ?? '' ?><!--</span>-->
+<!--                        </div>-->
 
                         <div class="form-group">
                             <label for="postal_code">Postal Code:</label>
@@ -233,10 +233,10 @@
                             <select id="year_level" name="year_level">
                                 <option value="">Select Year</option>
                                 <?php foreach (["1st Year", "2nd Year", "3rd Year", "4th Year"] as $year): ?>
-                                    <option value="<?= $year ?>" <?= (isset($data['yearLevel']) && $data['yearLevel'] === $year) ? 'selected' : '' ?>><?= $year ?></option>
+                                    <option value="<?= $year ?>" <?= (isset($data['year_level']) && $data['year_level'] === $year) ? 'selected' : '' ?>><?= $year ?></option>
                                 <?php endforeach; ?>
                             </select>
-                            <span class="error"><?= $errors['yearLevel'] ?? '' ?></span>
+                            <span class="error"><?= $errors['year_level'] ?? '' ?></span>
                         </div>
                     </div>
 
@@ -288,13 +288,13 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="roomNumber">Room Number:</label>
-                            <input type="text" id="room_id" name="room_id" value="<?= htmlspecialchars($data['roomNumber'] ?? '') ?>" />
-                            <span class="error"><?= $errors['roomNumber'] ?? '' ?></span>
+                            <input type="text" id="room_id" name="room_id" value="<?= htmlspecialchars($data['room_id'] ?? '') ?>" />
+                            <span class="error"><?= $errors['room_id'] ?? '' ?></span>
                         </div>
                         <div class="form-group">
                             <label for="bedNumber">Bed Number:</label>
-                            <input type="text" id="bed_id" name="bed_id" value="<?= htmlspecialchars($data['bedNumber'] ?? '') ?>" />
-                            <span class="error"><?= $errors['bedNumber'] ?? '' ?></span>
+                            <input type="text" id="bed_id" name="bed_id" value="<?= htmlspecialchars($data['bed_id'] ?? '') ?>" />
+                            <span class="error"><?= $errors['bedNumberbed_id'] ?? '' ?></span>
                         </div>
                     </div>
 
