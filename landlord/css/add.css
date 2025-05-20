@@ -1,29 +1,31 @@
-/* Base and layout */
+/* ===== Base & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     height: 100%;
-    background-color: #f5f7fa;
+    background-color: #e9ecf1; /* Slightly darker than sidebar */
 }
 
 .layout {
     display: flex;
     height: 100vh;
+    background-color: transparent; /* Ensures sidebar shadow shows */
 }
 
-/* Sidebar */
+/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
-    background-color: #fff;
-    color: #000;
+    background-color: #ffffff;
+    color: #000000;
     padding: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
-    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+    z-index: 10; /* Ensure it's above the content if overlapping */
 }
 
 .sidebar .logo {
@@ -56,35 +58,20 @@ body, html {
     display: block;
 }
 
-.sidebar ul li.active a {
+/* Optional: highlight active link */
+.sidebar ul li.active, 
+.sidebar ul li a.active {
     background-color: #d3d3d3;
     font-weight: 700;
 }
 
-/* Main Content */
+/* ===== Main Content ===== */
 .main-content {
     flex-grow: 1;
-    background-color: #f5f7fa;
     padding: 40px 60px;
     overflow-y: auto;
-}
-
-.back-link {
-    color: #007bff;
-    text-decoration: none;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 24px;
-    font-size: 15px;
-}
-
-.back-link i {
-    margin-right: 8px;
-}
-
-.back-link:hover {
-    text-decoration: underline;
+    background-color: #f5f7fa;
+    z-index: 1;
 }
 
 h1 {
@@ -92,7 +79,7 @@ h1 {
     font-weight: 700;
     font-size: 28px;
     margin-bottom: 30px;
-    color: #222;
+    color: #000000;
 }
 
 .student-form {
@@ -104,7 +91,7 @@ h1 {
 h2 {
     margin-top: 30px;
     font-size: 1.5em;
-    color: #2c3e50;
+    color: #000000;
     border-bottom: 1px solid #ccc;
     padding-bottom: 5px;
 }
@@ -136,7 +123,7 @@ h2 {
 }
 
 .buttons {
-    background-color: #2c3e50;
+    background-color: #000000;
     color: white;
     padding: 10px 30px;
     font-size: 16px;
