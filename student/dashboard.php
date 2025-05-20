@@ -1,7 +1,3 @@
-<?php 
-// You can add PHP logic here later
-?>
-
 <!DOCTYPE html>
 <html lang="en">
     <head>

@@ -1,3 +1,23 @@
+<?php
+
+include '../dbconn.php';
+
+$stmt = $conn->prepare("
+    SELECT 
+        s.student_id, 
+        s.first_name, 
+        s.last_name, 
+        b.room_id,
+        l.lease_id
+    FROM students s
+    LEFT JOIN bed b ON b.student_id = s.student_id
+    LEFT JOIN lease l ON s.student_id = l.student_id
+");
+
+$stmt->execute();
+$students = $stmt->fetchAll();
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +60,7 @@
                 />
                 <button type="submit">Search</button>
             </form>
-            <a href="actions_student/add.php" class="add-btn">
+            <a href="views_student/add.php" class="add-btn">
                 <i class="fa-solid fa-user-plus"></i> Add Student
             </a>
         </div>
@@ -51,29 +71,33 @@
                     <th>Room ID</th>
                     <th>Student ID</th>
                     <th>Student Name</th>
-                    <th>Student Status</th>
+                    <th>Lease ID</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
+            <?php foreach ($students as $student): ?>
                 <tr>
-                    <td>101</td>
-                    <td>S001</td>
-                    <td>Alice Johnson</td>
-                    <td>Active</td>
+                    <td><?= htmlspecialchars($student['room_id']) ?></td>
+                    <td><?= htmlspecialchars($student['student_id']) ?></td>
+                    <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
+                    <td><?= htmlspecialchars($student['lease_id']) ?></td>
                     <td class="action-buttons">
-                        <a href="actions_student/view.php?id=S001" aria-label="View student Alice Johnson" title="View">
+                        <a href="actions_student/search.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                             <i class="fa-solid fa-eye"></i>
                         </a>
-                        <a href="actions_student/edit.php?id=S001" aria-label="Edit student Alice Johnson" title="Edit">
+                        <a href="actions_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        <a href="actions_student/delete.php?id=S001" aria-label="Delete student Alice Johnson" title="Delete" onclick="return confirm('Are you sure you want to delete this student?');">
-                            <i class="fa-solid fa-trash"></i>
-                        </a>
+                        <form action="actions_student/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
+                            <button type="submit" name="id" value="<?= htmlspecialchars($student['student_id']) ?>" title="Delete" style="background:none; border:none; padding:0; cursor:pointer;">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </form>
                     </td>
+
                 </tr>
-                <!-- More rows here -->
+            <?php endforeach; ?>
             </tbody>
         </table>
     </div>

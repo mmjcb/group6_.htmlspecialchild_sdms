@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CTRL+Room</title>
-    <link rel="stylesheet" href="css/studentpayments.css">
+    <link rel="stylesheet" href="">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
 </head>
 
@@ -21,7 +21,7 @@
                 <li><a href="dashboard.php">Dashboard</a></li>
                 <li><a href="payments.php">Payments</a></li>
                 <li><a href="settings.php">Settings</a></li>
-                <li>Logout</li>
+                <li><a href="logout.php">Logout</a></li>
             </ul>
         </div>
 
