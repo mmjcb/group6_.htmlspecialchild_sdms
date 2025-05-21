@@ -35,13 +35,13 @@ foreach ($students as $student): ?>
         <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
         <td><?= htmlspecialchars($student['lease_id']) ?></td>
         <td class="action-buttons">
-            <a href="actions_student/search.php?id=<?= urlencode($student['student_id']) ?>" title="View">
+            <a href="search.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                 <i class="fa-solid fa-eye"></i>
             </a>
-            <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
+            <a href="edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
                 <i class="fa-solid fa-pen-to-square"></i>
             </a>
-            <form action="actions_student/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
+            <form action="delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
                 <button type="submit" name="id" value="<?= htmlspecialchars($student['student_id']) ?>" title="Delete" style="background:none; border:none; padding:0; cursor:pointer;">
                     <i class="fa-solid fa-trash"></i>
                 </button>
