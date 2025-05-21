@@ -33,7 +33,7 @@ if ($prefs['inapp']) {
 }
 
 // Redirect after processing
-header('Location: settings.php?success=1');
+header('Location: settings.php?notif_success=1');
 exit;
 
 
