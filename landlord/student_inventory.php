@@ -1,5 +1,6 @@
 <?php
 
+global $conn;
 include '../dbconn.php';
 
 $stmt = $conn->prepare("
@@ -86,7 +87,7 @@ $students = $stmt->fetchAll();
                         <a href="actions_student/search.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                             <i class="fa-solid fa-eye"></i>
                         </a>
-                        <a href="actions_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
+                        <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
                         <form action="actions_student/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">

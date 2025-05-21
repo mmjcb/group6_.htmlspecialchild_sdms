@@ -1,22 +1,25 @@
 <?php
-// room_inventory.php
+global $conn;
+include '../dbconn.php';
 
-// Define rooms: each has 8 beds total
-$rooms = [
-    ['room_id' => 101, 'room_occupiedBeds' => 3],
-    ['room_id' => 102, 'room_occupiedBeds' => 8],
-    ['room_id' => 103, 'room_occupiedBeds' => 5],
-    ['room_id' => 104, 'room_occupiedBeds' => 6],
-    ['room_id' => 105, 'room_occupiedBeds' => 0],
-];
+$sql = "SELECT room_id, room_numOfBeds, room_occupiedBeds FROM room";
+$stmt = $conn->prepare($sql);
+$stmt->execute();
 
-// Set total beds, calculate vacant beds, and set name as room_id string only
-foreach ($rooms as &$room) {
-    $room['room_numOfBeds'] = 8;
-    $room['room_vacantBeds'] = 8 - $room['room_occupiedBeds'];
-    $room['name'] = (string)$room['room_id'];  // just the room ID as string
+$rooms = [];
+
+$rows = $stmt->fetchAll();
+
+if ($rows) {
+    foreach ($rows as $row) {
+        $row['room_vacantBeds'] = $row['room_numOfBeds'] - $row['room_occupiedBeds'];
+        $row['name'] = (string)$row['room_id'];
+        $rooms[] = $row;
+    }
+} else {
+    $rooms = [];
 }
-unset($room); // break reference
+
 ?>
 
 <!DOCTYPE html>
