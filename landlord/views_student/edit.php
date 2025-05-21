@@ -3,7 +3,10 @@ global $conn;
 session_start();
 require_once '../../dbconn.php';
 
-$id = $_GET['id'];
+if (!isset($_GET['id']) || empty($_GET['id'])) {
+    die("Invalid or missing student ID.");
+}
+$id = $_GET['id'];  // This can be alphanumeric
 
 try {
     // Get student
@@ -44,6 +47,16 @@ try {
         $room ?: []
     );
 
+    if (!empty($data['address'])) {
+        $parts = explode(',', $data['address']);
+        $data['brgy'] = trim($parts[0] ?? '');
+        $data['municipality'] = trim($parts[1] ?? '');
+        $data['province'] = trim($parts[2] ?? '');
+        $data['postal_code'] = trim($parts[3] ?? '');
+    } else {
+        $data['brgy'] = $data['municipality'] = $data['province'] = $data['postal_code'] = '';
+    }
+
 } catch (PDOException $e) {
     $errorInfo = $e->errorInfo;
     echo "SQLSTATE: " . $errorInfo[0] . "<br>";
@@ -54,9 +67,6 @@ try {
 
 $errors = []; // Initialize for form use
 ?>
-
-
-
 
 
 <!DOCTYPE html>
@@ -100,7 +110,8 @@ $errors = []; // Initialize for form use
                 <div class="form-row">
                     <div class="form-group">
                         <label for="studentId">Student ID:</label>
-                        <input type="text" id="student_id" name="student_id" value="<?= htmlspecialchars($data['student_id'] ?? '') ?>">
+                        <input type="text" id="student_id" name="student_id_display" value="<?= htmlspecialchars($data['student_id'] ?? '') ?>" readonly>
+                        <input type="hidden" name="student_id" value="<?= htmlspecialchars($data['student_id'] ?? '') ?>">
                         <span class="error"><?= $errors['student_id'] ?? '' ?></span>
                     </div>
 
@@ -205,69 +216,17 @@ $errors = []; // Initialize for form use
                 </div>
             </div>
 
-            <input type="button" value="Next" class="buttons" onclick="nextStep()" />
+            <input type="submit" value="Submit" class="buttons" />
             <input type="reset" value="Reset" class="buttons" />
             <input type="button" value="Cancel" class="buttons" onclick="window.location.href='../student_inventory.php'" />
-    </div>
-
-    <!-- STEP 2: Lease Agreement & Room Assignment -->
-    <div class="form-step" id="step2">
-        <h2>Lease Agreement</h2>
-        <div class="form-row">
-            <div class="form-group">
-                <label for="leaseId">Lease ID:</label>
-                <input type="text" id="lease_id" name="lease_id" value="<?= htmlspecialchars($data['lease_id'] ?? '') ?>" />
-                <span class="error"><?= $errors['lease_id'] ?? '' ?></span>
-            </div>
-            <div class="form-group">
-                <label for="startDate">Start Date:</label>
-                <input type="date" id="lease_startDate" name="lease_startDate" value="<?= htmlspecialchars($data['lease_startDate'] ?? '') ?>" />
-                <span class="error"><?= $errors['lease_startDate'] ?? '' ?></span>
-            </div>
-            <div class="form-group">
-                <label for="endDate">End Date:</label>
-                <input type="date" id="lease_endDate" name="lease_endDate" value="<?= htmlspecialchars($data['lease_endDate'] ?? '') ?>" />
-                <span class="error"><?= $errors['lease_endDate'] ?? '' ?></span>
-            </div>
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label for="rentAmount">Rent Amount:</label>
-                <input type="number" id="rent_amount" name="rent_amount" step="0.01" value="<?= htmlspecialchars($data['rent_amount'] ?? '') ?>" />
-                <span class="error"><?= $errors['rent_amount'] ?? '' ?></span>
-            </div>
-            <div class="form-group">
-                <label for="paymentSchedule">Payment Schedule:</label>
-                <select id="payment_schedule" name="payment_schedule">
-                    <option value="">Select Schedule</option>
-                    <option value="Monthly" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Monthly') ? 'selected' : '' ?>>Monthly</option>
-                    <option value="Quarterly" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Quarterly') ? 'selected' : '' ?>>Quarterly</option>
-                    <option value="Semi-Annually" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Semi-Annually') ? 'selected' : '' ?>>Semi-Annually</option>
-                </select>
-                <span class="error"><?= $errors['payment_schedule'] ?? '' ?></span>
-            </div>
-        </div>
-
-        <h2>Room Assignment</h2>
-        <div class="form-row">
-            <div class="form-group">
-                <label for="roomNumber">Room Number:</label>
-                <input type="text" id="room_id" name="room_id" value="<?= htmlspecialchars($data['room_id'] ?? '') ?>" />
-                <span class="error"><?= $errors['room_id'] ?? '' ?></span>
-            </div>
-            <div class="form-group">
-                <label for="bedNumber">Bed Number:</label>
-                <input type="text" id="bed_id" name="bed_id" value="<?= htmlspecialchars($data['bed_id'] ?? '') ?>" />
-                <span class="error"><?= $errors['bed_id'] ?? '' ?></span>
-            </div>
-        </div>
-
-        <div class="form-navigation">
-            <button class="buttons" type="button" onclick="prevStep()">Back</button>
-            <input type="submit" value="Submit" class="buttons" />
-        </div>
-    </div>
+<!--    </div>-->
+<!---->
+<!---->
+<!--        <div class="form-navigation">-->
+<!--            <button class="buttons" type="button" onclick="prevStep()">Back</button>-->
+<!--            <input type="submit" value="Submit" class="buttons" />-->
+<!--        </div>-->
+<!--    </div>-->
     </form>
 </div>
 </div>
