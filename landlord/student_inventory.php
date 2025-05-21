@@ -1,22 +1,6 @@
 <?php
-
+global $conn;
 include '../dbconn.php';
-
-$stmt = $conn->prepare("
-    SELECT 
-        s.student_id, 
-        s.first_name, 
-        s.last_name, 
-        b.room_id,
-        l.lease_id
-    FROM students s
-    LEFT JOIN bed b ON b.student_id = s.student_id
-    LEFT JOIN lease l ON s.student_id = l.student_id
-");
-
-$stmt->execute();
-$students = $stmt->fetchAll();
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -50,16 +34,15 @@ $students = $stmt->fetchAll();
         </div>
 
         <div class="header-bar">
-            <form action="student_inventory.php" method="GET" class="search-bar" style="display:flex; gap: 8px; align-items:center;">
+            <div class="search-bar" style="display:flex; gap: 8px; align-items:center;">
                 <input
-                    type="text"
-                    name="search"
-                    placeholder="Search student..."
-                    value="<?= htmlspecialchars($_GET['search'] ?? '') ?>"
-                    aria-label="Search student"
+                        type="text"
+                        id="student-search"
+                        placeholder="Search..."
+                        oninput="searchStudent(this.value)"
+                        style="padding: 6px;"
                 />
-                <button type="submit">Search</button>
-            </form>
+            </div>
             <a href="views_student/add.php" class="add-btn">
                 <i class="fa-solid fa-user-plus"></i> Add Student
             </a>
@@ -67,41 +50,41 @@ $students = $stmt->fetchAll();
 
         <table>
             <thead>
-                <tr>
-                    <th>Room ID</th>
-                    <th>Student ID</th>
-                    <th>Student Name</th>
-                    <th>Lease ID</th>
-                    <th>Actions</th>
-                </tr>
+            <tr>
+                <th>Room ID</th>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Lease ID</th>
+                <th>Actions</th>
+            </tr>
             </thead>
-            <tbody>
-            <?php foreach ($students as $student): ?>
-                <tr>
-                    <td><?= htmlspecialchars($student['room_id']) ?></td>
-                    <td><?= htmlspecialchars($student['student_id']) ?></td>
-                    <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
-                    <td><?= htmlspecialchars($student['lease_id']) ?></td>
-                    <td class="action-buttons">
-                        <a href="actions_student/search.php?id=<?= urlencode($student['student_id']) ?>" title="View">
-                            <i class="fa-solid fa-eye"></i>
-                        </a>
-                        <a href="actions_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </a>
-                        <form action="actions_student/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
-                            <button type="submit" name="id" value="<?= htmlspecialchars($student['student_id']) ?>" title="Delete" style="background:none; border:none; padding:0; cursor:pointer;">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </form>
-                    </td>
-
-                </tr>
-            <?php endforeach; ?>
+            <tbody id="student-table-body">
+            <!-- Results loaded via AJAX -->
             </tbody>
         </table>
     </div>
 </div>
+
+<script>
+    let debounce;
+    function searchStudent(keyword) {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+            const xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (this.readyState === 4 && this.status === 200) {
+                    document.getElementById("student-table-body").innerHTML = this.responseText;
+                }
+            };
+            xhr.open("GET", "actions_student/search.php?keyword=" + encodeURIComponent(keyword), true);
+            xhr.send();
+        }, 300); // Delay to reduce request frequency
+    }
+
+    window.onload = () => {
+        searchStudent('');
+    };
+</script>
 
 </body>
 </html>

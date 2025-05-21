@@ -1,9 +1,17 @@
 <?php
+global $conn;
 session_start();
-include '../../dbconn.php';  // your PDO connection
+include '../../dbconn.php';
+
+
+$id = $_SESSION['student_id'] ?? $_POST['student_id'] ?? null;
+
+if (!$id) {
+    throw new Exception("No ID specified for update.");
+}
 
 try {
-    $conn->beginTransaction(); // start transaction
+    $conn->beginTransaction();
 
     // Defensive data collection + sanitize + trim
 //    $student_id = htmlspecialchars(trim($_POST['student_id'] ?? ''));
@@ -38,14 +46,10 @@ try {
     $payment_amount = htmlspecialchars(trim($_POST['payment_amount'] ?? ''));
     $bed_status = 'occupied';
 
-    $student_id = $_SESSION['student_id'] ?? null;
 
-    if (!$student_id) {
-        throw new Exception("No ID specified for update.");
-    }
 
     // 1) Update student record with concatenated address
-    $stmt1 = $conn->prepare("UPDATE students SET 
+        $stmt1 = $conn->prepare("UPDATE students SET 
         last_name = :last_name,
         first_name = :first_name,
         address = :address,
@@ -54,19 +58,19 @@ try {
         email = :email,
         program = :program,
         department = :department
-        WHERE id = :id
+        WHERE student_id = :student_id
     ");
-//    $stmt1->bindParam(':student_id', $student_id);
-    $stmt1->bindParam(':last_name', $last_name);
-    $stmt1->bindParam(':first_name', $first_name);
-    $stmt1->bindParam(':address', $address);
-    $stmt1->bindParam(':contact_number', $contact_number);
-    $stmt1->bindParam(':year_level', $year_level);
-    $stmt1->bindParam(':email', $email);
-    $stmt1->bindParam(':program', $program);
-    $stmt1->bindParam(':department', $department);
-    $stmt1->bindParam(':id', $id, PDO::PARAM_INT);
-    $stmt1->execute();
+        $stmt1->bindParam(':student_id', $student_id, PDO::PARAM_INT);
+        $stmt1->bindParam(':last_name', $last_name);
+        $stmt1->bindParam(':first_name', $first_name);
+        $stmt1->bindParam(':address', $address);
+        $stmt1->bindParam(':contact_number', $contact_number);
+        $stmt1->bindParam(':year_level', $year_level);
+        $stmt1->bindParam(':email', $email);
+        $stmt1->bindParam(':program', $program);
+        $stmt1->bindParam(':department', $department);
+        $stmt1->execute();
+
 
     // 2) Update lease info
     $stmt2 = $conn->prepare("UPDATE lease SET 

@@ -1,22 +1,60 @@
 <?php
+global $conn;
 session_start();
-include '../../dbconn.php';
+require_once '../../dbconn.php';
 
-$student_id = $_GET["student_id"];
+$id = $_GET['id'];
 
-$data = [];
-$errors = [];
-
-if ($student_id) {
+try {
+    // Get student
     $stmt = $conn->prepare("SELECT * FROM students WHERE student_id = :student_id");
-    $stmt->execute(['student_id' => $student_id]);
-    $data = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt->execute(['student_id' => $id]);
+    $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($data) {
-        $_SESSION['student_id'] = $student_id;
+    if (!$student) {
+        die("Student not found.");
     }
+
+    // Get lease
+    $stmtLease = $conn->prepare("SELECT * FROM lease WHERE student_id = :student_id LIMIT 1");
+    $stmtLease->execute(['student_id' => $id]);
+    $lease = $stmtLease->fetch(PDO::FETCH_ASSOC);
+
+    // Initialize bed and room
+    $bed = $room = [];
+
+    // If lease found, use bed_id to get bed and room
+    if ($lease && isset($lease['bed_id'])) {
+        $stmtBed = $conn->prepare("SELECT * FROM bed WHERE bed_id = :bed_id LIMIT 1");
+        $stmtBed->execute(['bed_id' => $lease['bed_id']]);
+        $bed = $stmtBed->fetch(PDO::FETCH_ASSOC);
+
+        if ($bed && isset($bed['room_id'])) {
+            $stmtRoom = $conn->prepare("SELECT * FROM room WHERE room_id = :room_id LIMIT 1");
+            $stmtRoom->execute(['room_id' => $bed['room_id']]);
+            $room = $stmtRoom->fetch(PDO::FETCH_ASSOC);
+        }
+    }
+
+    // Combine all data
+    $data = array_merge(
+        $student,
+        $lease ?: [],
+        $bed ?: [],
+        $room ?: []
+    );
+
+} catch (PDOException $e) {
+    $errorInfo = $e->errorInfo;
+    echo "SQLSTATE: " . $errorInfo[0] . "<br>";
+    echo "Error Code: " . $errorInfo[1] . "<br>";
+    echo "Error Message: " . htmlspecialchars($errorInfo[2]) . "<br>";
+    die("Database error: " . htmlspecialchars($e->getMessage()));
 }
+
+$errors = []; // Initialize for form use
 ?>
+
 
 
 
@@ -53,7 +91,7 @@ if ($student_id) {
     </div>
 
     <div class="main-content">
-        <h1>Add New Student Dormer</h1>
+        <h1>Edit Student Information</h1>
 
         <form action="../../landlord/actions_student/edit.php" method="POST" class="student-form" novalidate>
             <!-- STEP 1: Personal Info, Address, Contact, Education -->
@@ -109,7 +147,7 @@ if ($student_id) {
 
                 <div class="form-group">
                     <label for="postal_code">Postal Code:</label>
-                    <input type="text" id="postal_code" name="postal_code" value="<?= htmlspecialchars($data['postalCode'] ?? '') ?>">
+                    <input type="text" id="postal_code" name="postal_code" value="<?= htmlspecialchars($data['postal_code'] ?? '') ?>">
                     <span class="error"><?= $errors['postal_code'] ?? '' ?></span>
                 </div>
             </div>
@@ -118,7 +156,7 @@ if ($student_id) {
             <div class="form-row">
                 <div class="form-group">
                     <label for="contactNumber">Contact Number:</label>
-                    <input type="text" id="contact_number" name="contact_number" value="<?= htmlspecialchars($data['contactNumber'] ?? '') ?>">
+                    <input type="text" id="contact_number" name="contact_number" value="<?= htmlspecialchars($data['contact_number'] ?? '') ?>">
                     <span class="error"><?= $errors['contact_number'] ?? '' ?></span>
                 </div>
 
@@ -178,7 +216,7 @@ if ($student_id) {
         <div class="form-row">
             <div class="form-group">
                 <label for="leaseId">Lease ID:</label>
-                <input type="text" id="lease_id" name="lease_id" value="<?= htmlspecialchars($data['lease_idd'] ?? '') ?>" />
+                <input type="text" id="lease_id" name="lease_id" value="<?= htmlspecialchars($data['lease_id'] ?? '') ?>" />
                 <span class="error"><?= $errors['lease_id'] ?? '' ?></span>
             </div>
             <div class="form-group">
@@ -221,7 +259,7 @@ if ($student_id) {
             <div class="form-group">
                 <label for="bedNumber">Bed Number:</label>
                 <input type="text" id="bed_id" name="bed_id" value="<?= htmlspecialchars($data['bed_id'] ?? '') ?>" />
-                <span class="error"><?= $errors['bedNumberbed_id'] ?? '' ?></span>
+                <span class="error"><?= $errors['bed_id'] ?? '' ?></span>
             </div>
         </div>
 
@@ -316,15 +354,26 @@ if ($student_id) {
 
     // On page load, update programs if department already selected
     window.onload = () => {
-        showStep(currentStep);  // existing multi-step form code
-        if(document.getElementById('department').value) {
+        showStep(currentStep);
+
+        const dept = document.getElementById('department').value;
+        const selectedProgram = "<?= $data['program'] ?? '' ?>";
+
+        if (dept) {
             updatePrograms();
-            const selectedProgram = "<?= $data['program'] ?? '' ?>";
-            if(selectedProgram) {
-                document.getElementById('program').value = selectedProgram;
-            }
+
+            // Wait a short moment to ensure options are populated
+            setTimeout(() => {
+                const programSelect = document.getElementById('program');
+                [...programSelect.options].forEach((opt, i) => {
+                    if (opt.value === "<?= $data['program'] ?? '' ?>") {
+                        programSelect.selectedIndex = i;
+                    }
+                });
+            }, 200);
+
         }
-    }
+    };
 
 
     // Multi-step form logic
