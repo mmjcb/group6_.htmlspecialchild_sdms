@@ -1,5 +1,11 @@
 <?php
-// You can add PHP logic here later
+$show_success_modal = false;
+
+if (isset($_GET['success']) && $_GET['success'] == 1) {
+//    $show_success_modal = true;
+}
+
+$show_success_modal = true;
 ?>
 
 <!DOCTYPE html>
@@ -33,7 +39,7 @@
 
             <div class="div3">
                 <div class="settings-card-item"><i class="fa-solid fa-bell"></i><strong>Notifications</strong></a>
-                    <form method="post" action="save_notifications.php">
+                    <form method="POST" action="save_notifications.php">
                         <div class="notification-option">
                             <label for="email">Email Notifications</label>
                             <input type="checkbox" id="email" name="email">
@@ -46,11 +52,11 @@
 
                         <div class="notification-option">
                             <label for="app">In-App Notifications</label>
-                            <input type="checkbox" id="app" name="app">
+                            <input type="checkbox" id="inapp" name="app">
                         </div>
 
                         <div class="button-wrapper">
-                            <button class="save-btn" type="submit">
+                            <button class="save-btn" type="submit" >
                                 Save Preferences
                             </button>
                         </div>
@@ -61,6 +67,17 @@
             </div>
         </div>
     </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close" onclick="closeSuccessModal()">&times;</span>
+            <i class="fa-solid fa-circle-check" style="font-size: 90px; color: #28a745; margin-bottom: 10px;"></i>
+            <h3>Preferences Saved!</h3>
+            <p>Your notification preferences have been successfully updated.</p>
+        </div>
+    </div>
+
 
     <script>
         const burgerBtn = document.getElementById('burger-btn');
@@ -78,5 +95,22 @@
                 overlay.classList.remove('show');
             });
         }
+
+        function closeSuccessModal() {
+            document.getElementById("successModal").style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            const successModal = document.getElementById("successModal");
+            if (event.target === successModal) {
+                successModal.style.display = "none";
+            }
+        };
+
+        <?php if ($show_success_modal): ?>
+        window.onload = function () {
+            document.getElementById("successModal").style.display = "block";
+        };
+        <?php endif; ?>
     </script>
 </html>
