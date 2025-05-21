@@ -38,7 +38,7 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
 
         <div class="div3">
             <div class="settings-card-item"><i class="fa-solid fa-bell"></i><strong>Notifications</strong></a>
-                <form method="POST" action="save_notifications.php">
+                <form id="notificationForm" method="POST" action="save_notifications.php">
                     <div class="notification-option">
                         <label for="email">Email Notifications</label>
                         <input type="checkbox" id="email" name="email">
@@ -76,6 +76,16 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
     </div>
 </div>
 
+<!-- Error Modal -->
+<div id="errorModal" class="modal" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close" onclick="closeErrorModal()">&times;</span>
+        <i class="fa-solid fa-exclamation-triangle" style="font-size: 90px; color: #dc3545; margin-bottom: 10px;"></i>
+        <h3>Error!</h3>
+        <p>You must select at least one notification option.</p>
+    </div>
+</div>
+
 <script>
     const burgerBtn = document.getElementById('burger-btn');
     const sidebar = document.querySelector('.sidebar');
@@ -97,23 +107,40 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
         document.getElementById("successModal").style.display = "none";
     }
 
+    function closeErrorModal() {
+        document.getElementById("errorModal").style.display = "none";
+    }
+
     window.onclick = function (event) {
         const successModal = document.getElementById("successModal");
+        const errorModal = document.getElementById("errorModal");
         if (event.target === successModal) {
             successModal.style.display = "none";
         }
+        if (event.target === errorModal) {
+            errorModal.style.display = "none";
+        }
     };
 
-    // Show the modal only if the success parameter is present
     <?php if ($show_success_modal): ?>
     window.onload = function () {
         document.getElementById("successModal").style.display = "block";
     };
     <?php endif; ?>
 
-    // Clean up the URL after showing the modal
     if (window.location.search.includes('notif_success=1')) {
         window.history.replaceState(null, null, window.location.pathname);
     }
+
+    document.getElementById('notificationForm').addEventListener('submit', function(event) {
+        const emailCheckbox = document.getElementById('email').checked;
+        const smsCheckbox = document.getElementById('sms').checked;
+        const appCheckbox = document.getElementById('inapp').checked;
+
+        if (!emailCheckbox && !smsCheckbox && !appCheckbox) {
+            event.preventDefault(); // Prevent form submission
+            document.getElementById("errorModal").style.display = "block"; // Show error modal
+        }
+    });
 </script>
 </html>
