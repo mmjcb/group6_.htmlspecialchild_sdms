@@ -1,5 +1,4 @@
 <?php
-
 include '../dbconn.php';
 
 $stmt = $conn->prepare("
@@ -17,7 +16,6 @@ $stmt = $conn->prepare("
 
 $stmt->execute();
 $students = $stmt->fetchAll();
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +25,7 @@ $students = $stmt->fetchAll();
     <title>CTRL+Room</title>
     <link rel="stylesheet" href="css/student_inventory.css" />
     <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
@@ -51,15 +49,14 @@ $students = $stmt->fetchAll();
         </div>
 
         <div class="header-bar">
-            <form action="actions_student/search.php" method="GET" class="search-bar" style="display:flex; gap: 8px; align-items:center;">
+            <div class="search-bar" style="display:flex; gap: 8px; align-items:center;">
                 <input
                         type="text"
-                        placeholder="Search student by last name..."
-                        onkeyup="searchStudent(this.value)"
+                        id="search-input"
+                        placeholder="Search..."
                         aria-label="Search student"
                 />
-                <button type="submit">Search</button>
-            </form>
+            </div>
             <a href="views_student/add.php" class="add-btn">
                 <i class="fa-solid fa-user-plus"></i> Add Student
             </a>
@@ -75,7 +72,7 @@ $students = $stmt->fetchAll();
                 <th>Actions</th>
             </tr>
             </thead>
-            <tbody>
+            <tbody id="student-table-body">
             <?php foreach ($students as $student): ?>
                 <tr>
                     <td><?= htmlspecialchars($student['room_id']) ?></td>
@@ -83,7 +80,7 @@ $students = $stmt->fetchAll();
                     <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
                     <td><?= htmlspecialchars($student['lease_id']) ?></td>
                     <td class="action-buttons">
-                        <a href="actions_student/search.php?id=<?= urlencode($student['student_id']) ?>" title="View">
+                        <a href="actions_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                             <i class="fa-solid fa-eye"></i>
                         </a>
                         <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
@@ -95,13 +92,28 @@ $students = $stmt->fetchAll();
                             </button>
                         </form>
                     </td>
-
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
     </div>
 </div>
+
+<!-- ✅ JavaScript for Live Search -->
+<script>
+    document.getElementById("search-input").addEventListener("keyup", function () {
+        const keyword = this.value;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", "actions_student/search.php?keyword=" + encodeURIComponent(keyword), true);
+        xhr.onload = function () {
+            if (this.status === 200) {
+                document.getElementById("student-table-body").innerHTML = this.responseText;
+            }
+        };
+        xhr.send();
+    });
+</script>
 
 </body>
 </html>

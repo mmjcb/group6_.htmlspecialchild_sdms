@@ -30,7 +30,6 @@ $province = $_POST['province'] ?? '';
 $postal_code = $_POST['postal_code'] ?? '';
 $address = trim($brgy . ', ' . $municipality . ', ' . $province . ', ' . $postal_code) ?: null;
 
-<<<<<<< HEAD
     $contact_number = htmlspecialchars(trim($_POST['contact_number'] ?? ''));
     $email = htmlspecialchars(trim($_POST['email'] ?? ''));
 
@@ -61,7 +60,7 @@ $GLOBALS['conn']->beginTransaction();
     // 1) Insert into students
     $stmt1 = $GLOBALS['conn']->prepare("INSERT INTO students (student_id, last_name, first_name, address, contact_number, year_level, email, program, department) 
     VALUES (:student_id, :last_name, :first_name, :address, :contact_number, :year_level, :email, :program, :department)");
-=======
+
 try {
     // 1. Validate required fields
     if (empty($student_id)) {
@@ -119,7 +118,6 @@ try {
         ':program' => $program,
         ':department' => $department
     ]);
->>>>>>> 47ac0a4bfa3a33c8016826073aad0b6771c12097
 
     // 7. Insert into lease table
     $stmtInsertLease = $conn->prepare("
@@ -148,7 +146,6 @@ try {
         ':bed_id' => $bed_id,
     ]);
 
-<<<<<<< HEAD
     // 2) Insert into lease
     $stmt2 = $GLOBALS['conn']->prepare("INSERT INTO lease (lease_id, lease_startDate, lease_endDate, rent_amount, payment_schedule, student_id) 
     VALUES (:lease_id, :lease_startDate, :lease_endDate, :rent_amount, :payment_schedule, :student_id)");
@@ -187,7 +184,7 @@ try {
 
     // Commit the transaction
     $GLOBALS['conn']->commit();
-=======
+
     // 9. Update room bed counts
     $stmtUpdateRoom = $conn->prepare("
         UPDATE room SET
@@ -199,7 +196,6 @@ try {
 
     // 10. Commit transaction
     $conn->commit();
->>>>>>> 47ac0a4bfa3a33c8016826073aad0b6771c12097
 
     header("Location: ../../views/student_inventory.php");
     exit();
@@ -210,3 +206,5 @@ try {
     }
     echo "Add failed: " . $e->getMessage();
 }
+
+
