@@ -154,11 +154,11 @@
                 <div class="form-step" id="step2">
                     <h2>Lease Agreement</h2>
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="leaseId">Lease ID:</label>
-                            <input type="text" id="lease_id" name="lease_id" value="<?= htmlspecialchars($data['lease_idd'] ?? '') ?>" />
-                            <span class="error"><?= $errors['lease_id'] ?? '' ?></span>
-                        </div>
+<!--                        <div class="form-group">-->
+<!--                            <label for="leaseId">Lease ID:</label>-->
+<!--                            <input type="text" id="lease_id" name="lease_id" value="--><?php //= htmlspecialchars($data['lease_idd'] ?? '') ?><!--" />-->
+<!--                            <span class="error">--><?php //= $errors['lease_id'] ?? '' ?><!--</span>-->
+<!--                        </div>-->
                         <div class="form-group">
                             <label for="startDate">Start Date:</label>
                             <input type="date" id="lease_startDate" name="lease_startDate" value="<?= htmlspecialchars($data['lease_startDate'] ?? '') ?>" />

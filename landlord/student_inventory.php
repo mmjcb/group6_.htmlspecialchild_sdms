@@ -13,6 +13,7 @@ $stmt = $conn->prepare("
     FROM students s
     LEFT JOIN bed b ON b.student_id = s.student_id
     LEFT JOIN lease l ON s.student_id = l.student_id
+    WHERE s.status = 'active'
 ");
 
 $stmt->execute();

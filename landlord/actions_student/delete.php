@@ -11,18 +11,53 @@ try {
     // Start transaction
     $conn->beginTransaction();
 
+    // Fetch the room_id before deleting the bed
+    $stmt = $conn->prepare("SELECT room_id FROM bed WHERE student_id = :id");
+    $stmt->bindParam(':id', $id);
+    $stmt->execute();
+    $room_id = $stmt->fetchColumn();
+
     // Delete related record in bed table first
     $stmt = $conn->prepare("DELETE FROM bed WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 
-    // Step 2: Delete from payment
+    if ($room_id) {
+        // Get current occupied and vacant beds
+        $stmt = $conn->prepare("SELECT room_occupiedBeds, room_vacantBeds, room_numOfBeds FROM room WHERE room_id = :room_id");
+        $stmt->bindParam(':room_id', $room_id);
+        $stmt->execute();
+        $room = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($room && $room['room_occupiedBeds'] > 0) {
+            $newOccupied = $room['room_occupiedBeds'] - 1;
+            $newVacant = $room['room_vacantBeds'] + 1;
+
+            // Ensure we do not exceed room_numOfBeds
+            if ($newVacant <= $room['room_numOfBeds']) {
+                $stmt = $conn->prepare("
+                UPDATE room 
+                SET 
+                    room_occupiedBeds = :occupied, 
+                    room_vacantBeds = :vacant 
+                WHERE room_id = :room_id
+            ");
+                $stmt->bindParam(':occupied', $newOccupied);
+                $stmt->bindParam(':vacant', $newVacant);
+                $stmt->bindParam(':room_id', $room_id);
+                $stmt->execute();
+            }
+        }
+    }
+
+
+    // Delete from payment
     $stmt = $conn->prepare("DELETE FROM payment WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 
-    // Now delete from students table
-    $stmt = $conn->prepare("DELETE FROM students WHERE student_id = :id");
+    // Instead of deleting student, mark as archived
+    $stmt = $conn->prepare("UPDATE students SET status = 'archived' WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 
