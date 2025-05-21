@@ -5,18 +5,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CTRL+Room</title>
-    <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
 </head>
-
 <body>
 
     <div class="layout">
         <div class="sidebar">
-            <img src="/images/ctrlroom l.png" alt="logo" class="logo">
+            <img src="/images/ctrlroom l.png" alt="logo" class="logo" />
             <ul>
                 <li><a href="dashboard.php">Dashboard</a></li>
                 <li><a href="student_inventory.php">Students</a></li>
@@ -28,11 +27,14 @@
         </div>
 
         <div class="main-content">
-            
+
             <div class="div2">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
                 <h2>Welcome, Pareng Landlord!</h2>
+                <button id="burger-btn" class="burger-btn">&#9776;</button>
             </div>
+            <!-- Sidebar Overlay -->
+            <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
             <div class="div3">
                 <div class="card-header">
@@ -75,14 +77,14 @@
                 <h4>Notifications</h4>
 
                 <div class="notification-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
                     <div class="notification-text">
                         <h5>STU233 - Jelliane</h5>
                         <p>Tenant Name has paid <strong>Php 950.00</strong> the rent for this month.</p>
                     </div>
                 </div>
                 <div class="notification-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
                     <div class="notification-text">
                         <h5>STU233 - Jelliane</h5>
                         <p>Tenant Name has paid <strong>Php 950.00</strong> the rent for this month.</p>
@@ -93,6 +95,20 @@
 
         </div>
     </div>
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
 
+        burgerBtn.addEventListener('click', () => {
+            sidebar.classList.add('show');
+            overlay.classList.add('show');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('show');
+            overlay.classList.remove('show');
+        });
+    </script>
 </body>
 </html>

@@ -24,7 +24,7 @@ unset($room); // break reference
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CTRL+Room – Room Inventory</title>
+    <title>CTRL+Room</title>
     <link rel="stylesheet" href="css/room.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
@@ -44,23 +44,28 @@ unset($room); // break reference
 
         <div class="main-content">
             <div class="div2">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
                 <h2>Manage Rooms</h2>
+                <button id="burger-btn" class="burger-btn" aria-label="Toggle sidebar">&#9776;</button>
             </div>
 
-            <div class="header-bar">
-                <div class="search-bar">
-                    <input type="text" id="searchInput" placeholder="Search room..." />
-                    <select id="filterSelect">
-                        <option value="all">All Rooms</option>
-                        <option value="available">Available Rooms</option>
-                        <option value="occupied">Occupied Rooms</option>
-                    </select>
-                </div>
-                <a href="views_room/add.php" class="add-btn">
-                    <i class="fa-solid fa-door-open"></i> Add Room
-                </a>
+        <div class="overlay"></div>
+
+
+        <div class="header-bar">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search room..." />
+                <select id="filterSelect">
+                    <option value="all">All Rooms</option>
+                    <option value="available">Available Rooms</option>
+                    <option value="occupied">Occupied Rooms</option>
+                </select>
             </div>
+            <a href="views_room/add.php" class="add-btn">
+                <i class="fa-solid fa-door-open"></i> Add Room
+            </a>
+        </div>
+
 
             <div class="room-cards">
                 <?php foreach ($rooms as $room): ?>
@@ -108,6 +113,24 @@ unset($room); // break reference
 
         searchInput.addEventListener('input', filterRooms);
         filterSelect.addEventListener('change', filterRooms);
+
+
+        const burgerBtn = document.getElementById('burger-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.overlay');  // fixed selector here
+
+        burgerBtn.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+
+
     </script>
 </body>
 </html>
