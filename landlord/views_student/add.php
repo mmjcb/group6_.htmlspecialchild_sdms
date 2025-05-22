@@ -33,7 +33,7 @@
         <div class="main-content">
             <h1>Add New Student Dormer</h1>
 
-            <form action="../../landlord/actions_student/add.php" method="POST" class="student-form" novalidate>
+            <form action="../../landlord/actions_student/add.php" method="POST" id="leaseForm" class="student-form" novalidate>
                 <!-- STEP 1: Personal Info, Address, Contact, Education -->
                 <div class="form-step" id="step1">
                     <h2>Personal Information</h2>
@@ -77,13 +77,6 @@
                             <span class="error"><?= $errors['province'] ?? '' ?></span>
                         </div>
                     </div>
-
-<!--                    <div class="form-row">-->
-<!--                        <div class="form-group">-->
-<!--                            <label for="country">Country:</label>-->
-<!--                            <input type="text" id="country" name="country" value="--><?php //= htmlspecialchars($data['country'] ?? '') ?><!--">-->
-<!--                            <span class="error">--><?php //= $errors['country'] ?? '' ?><!--</span>-->
-<!--                        </div>-->
 
                         <div class="form-group">
                             <label for="postal_code">Postal Code:</label>
@@ -150,6 +143,7 @@
                     <input type="button" value="Cancel" class="buttons" onclick="window.location.href='../student_inventory.php'" />
                 </div>
 
+
                 <!-- STEP 2: Lease Agreement & Room Assignment -->
                 <div class="form-step" id="step2">
                     <h2>Lease Agreement</h2>
@@ -166,46 +160,39 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="rentAmount">Rent Amount:</label>
-                            <input type="number" id="rent_amount" name="rent_amount" step="0.01" value="<?= htmlspecialchars($data['rent_amount'] ?? '') ?>" />
-                            <span class="error"><?= $errors['rent_amount'] ?? '' ?></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="paymentSchedule">Payment Schedule:</label>
-                            <select id="payment_schedule" name="payment_schedule">
-                                <option value="">Select Schedule</option>
-                                <option value="Monthly" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Monthly') ? 'selected' : '' ?>>Monthly</option>
-                                <option value="Quarterly" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Quarterly') ? 'selected' : '' ?>>Quarterly</option>
-                                <option value="Semi-Annually" <?= (isset($data['payment_schedule']) && $data['payment_schedule'] === 'Semi-Annually') ? 'selected' : '' ?>>Semi-Annually</option>
-                            </select>
-                            <span class="error"><?= $errors['payment_schedule'] ?? '' ?></span>
-                        </div>
-                    </div>
-
                     <h2>Room Assignment</h2>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="roomNumber">Room Number:</label>
-                            <input type="text" id="room_id" name="room_id" value="<?= htmlspecialchars($data['room_id'] ?? '') ?>" />
+                            <label for="room_id">Room Number:</label>
+                            <select id="room_id" name="room_id">
+                                <option value="">Select Room</option>
+                                <?php for ($i = 1; $i <= 30; $i++): ?>
+                                    <option value="<?= $i ?>" <?= isset($data['room_id']) && $data['room_id'] == $i ? 'selected' : '' ?>><?= $i ?></option>
+                                <?php endfor; ?>
+                            </select>
                             <span class="error"><?= $errors['room_id'] ?? '' ?></span>
                         </div>
+
                         <div class="form-group">
-                            <label for="bedNumber">Bed Number:</label>
-                            <input type="text" id="bed_id" name="bed_id" value="<?= htmlspecialchars($data['bed_id'] ?? '') ?>" />
-                            <span class="error"><?= $errors['bedNumberbed_id'] ?? '' ?></span>
+                            <label for="bed_id">Bed Number:</label>
+                            <select id="bed_id" name="bed_id">
+                                <option value="">Select Bed</option>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                            <span class="error"><?= $errors['bed_id'] ?? '' ?></span>
                         </div>
                     </div>
+
 
                     <div class="form-navigation">
                         <button class="buttons" type="button" onclick="prevStep()">Back</button>
                         <input type="submit" value="Submit" class="buttons" />
                     </div>
+                </div>
 
-            </form>
-        </div>
-    </div>
+           </form>
+
+       </div>
 
 <script>
  function updatePrograms() {
@@ -340,7 +327,245 @@ window.onload = () => {
             updatePrograms();
         }
     }
-</script>
+
+ function setError(inputId, message) {
+     const input = document.getElementById(inputId);
+     const errorSpan = input.nextElementSibling; // assumes span.error is right after input
+     errorSpan.textContent = message;
+ }
+
+ function clearError(inputId) {
+     setError(inputId, '');
+ }
+
+ function validateStep1() {
+     let isValid = true;
+
+     // Student ID (required)
+     const studentId = document.getElementById('student_id').value.trim();
+     if (!studentId) {
+         setError('student_id', 'Please input Student ID');
+         isValid = false;
+     } else {
+         clearError('student_id');
+     }
+
+     // First Name (required)
+     const firstName = document.getElementById('first_name').value.trim();
+     if (!firstName) {
+         setError('first_name', 'Please input First Name');
+         isValid = false;
+     } else {
+         clearError('first_name');
+     }
+
+     // Last Name (required)
+     const lastName = document.getElementById('last_name').value.trim();
+     if (!lastName) {
+         setError('last_name', 'Please input Last Name');
+         isValid = false;
+     } else {
+         clearError('last_name');
+     }
+
+     // Barangay (required)
+     const brgy = document.getElementById('brgy').value.trim();
+     if (!brgy) {
+         setError('brgy', 'Please input Barangay');
+         isValid = false;
+     } else {
+         clearError('brgy');
+     }
+
+     // Municipality (required)
+     const municipality = document.getElementById('municipality').value.trim();
+     if (!municipality) {
+         setError('municipality', 'Please input Municipality');
+         isValid = false;
+     } else {
+         clearError('municipality');
+     }
+
+     // Province (required)
+     const province = document.getElementById('province').value.trim();
+     if (!province) {
+         setError('province', 'Please input Province');
+         isValid = false;
+     } else {
+         clearError('province');
+     }
+
+     // Postal Code (4 digits integer)
+     const postalCode = document.getElementById('postal_code').value.trim();
+     if (!postalCode) {
+         setError('postal_code', 'Please input Postal Code');
+         isValid = false;
+     } else if (!/^\d{4}$/.test(postalCode)) {
+         setError('postal_code', 'Postal Code must be exactly 4 digits');
+         isValid = false;
+     } else {
+         clearError('postal_code');
+     }
+
+     // Contact Number (11-digit integer)
+     const contactNumber = document.getElementById('contact_number').value.trim();
+     if (!contactNumber) {
+         setError('contact_number', 'Please input Contact Number');
+         isValid = false;
+     } else if (!/^\d{11}$/.test(contactNumber)) {
+         setError('contact_number', 'Contact Number must be exactly 11 digits');
+         isValid = false;
+     } else {
+         clearError('contact_number');
+     }
+
+     // Email (valid email format)
+     const email = document.getElementById('email').value.trim();
+     if (!email) {
+         setError('email', 'Please input Email');
+         isValid = false;
+     } else {
+         // Basic email regex
+         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+         if (!emailRegex.test(email)) {
+             setError('email', 'Invalid Email format');
+             isValid = false;
+         } else {
+             clearError('email');
+         }
+     }
+
+     // Department (required)
+     const department = document.getElementById('department').value;
+     if (!department) {
+         setError('department', 'Please select Department');
+         isValid = false;
+     } else {
+         clearError('department');
+     }
+
+     // Program (required)
+     const program = document.getElementById('program').value;
+     if (!program) {
+         setError('program', 'Please select Program');
+         isValid = false;
+     } else {
+         clearError('program');
+     }
+
+     // Year Level (required)
+     const yearLevel = document.getElementById('year_level').value;
+     if (!yearLevel) {
+         setError('year_level', 'Please select Year Level');
+         isValid = false;
+     } else {
+         clearError('year_level');
+     }
+
+     return isValid;
+ }
+
+ function nextStep() {
+     if (validateStep1()) {
+         // Hide step 1, show step 2
+         document.getElementById('step1').style.display = 'none';
+         document.getElementById('step2').style.display = 'block';
+     }
+ }
+
+ // On page load, only show step 1
+ window.addEventListener('DOMContentLoaded', () => {
+     document.getElementById('step1').style.display = 'block';
+     document.getElementById('step2').style.display = 'none';
+ });
+
+ function validateStep2() {
+     let isValid = true;
+
+     // Start Date
+     const startDate = document.getElementById('lease_startDate').value;
+     if (!startDate) {
+         setError('lease_startDate', 'Start date is required');
+         isValid = false;
+     } else {
+         clearError('lease_startDate');
+     }
+
+     // End Date
+     const endDate = document.getElementById('lease_endDate').value;
+     if (!endDate) {
+         setError('lease_endDate', 'End date is required');
+         isValid = false;
+     } else if (startDate && new Date(startDate) > new Date(endDate)) {
+         setError('lease_endDate', 'End date must be after or equal to start date');
+         isValid = false;
+     } else {
+         clearError('lease_endDate');
+     }
+
+     // Room Number
+     const roomId = document.getElementById('room_id').value.trim();
+     if (!roomId) {
+         setError('room_id', 'Room number is required');
+         isValid = false;
+     } else {
+         clearError('room_id');
+     }
+
+     // Bed Number
+     const bedId = document.getElementById('bed_id').value.trim();
+     if (!bedId) {
+         setError('bed_id', 'Bed number is required');
+         isValid = false;
+     } else {
+         clearError('bed_id');
+     }
+
+     return isValid;
+ }
+
+ document.addEventListener('DOMContentLoaded', () => {
+     const form = document.getElementById('leaseForm'); // Make sure form has this ID
+     form.addEventListener('submit', function(e) {
+         if (!validateStep2()) {
+             e.preventDefault(); // Block form submission
+         }
+     });
+ });
+
+     function updateBeds() {
+     const roomId = document.getElementById('room_id').value;
+     const bedSelect = document.getElementById('bed_id');
+     bedSelect.innerHTML = '<option value="">Select Bed</option>';
+
+     if (roomId) {
+     for (let i = 1; i <= 8; i++) {
+     const bedId = `${roomId}B${i}`;
+     const option = document.createElement('option');
+     option.value = bedId;
+     option.textContent = bedId;
+     bedSelect.appendChild(option);
+ }
+ }
+
+     // Preselect if editing existing data
+     const selectedBed = "<?= $data['bed_id'] ?? '' ?>";
+     if (selectedBed) {
+     [...bedSelect.options].forEach((opt, i) => {
+     if (opt.value === selectedBed) {
+     bedSelect.selectedIndex = i;
+ }
+ });
+ }
+ }
+
+     // Call when room changes
+     document.getElementById('room_id').addEventListener('change', updateBeds);
+
+     // Populate on page load if room_id is already selected
+     window.addEventListener('DOMContentLoaded', updateBeds);
+
+    </script>
 
 </body>
 </html>

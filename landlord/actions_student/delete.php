@@ -61,6 +61,11 @@ try {
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 
+    // Update lease status to archived for this student
+    $stmt = $conn->prepare("UPDATE lease SET status = 'archived' WHERE student_id = :id");
+    $stmt->bindParam(':id', $id);
+    $stmt->execute();
+
     // Commit the transaction
     $conn->commit();
 

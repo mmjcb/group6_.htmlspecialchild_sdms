@@ -15,13 +15,13 @@ $email = htmlspecialchars(trim($_POST['email'] ?? '')) ?: null;
 $department = htmlspecialchars(trim($_POST['department'] ?? '')) ?: null;
 $program = htmlspecialchars(trim($_POST['program'] ?? '')) ?: null;
 $year_level = htmlspecialchars(trim($_POST['year_level'] ?? '')) ?: null;
+
 $lease_startDate = htmlspecialchars(trim($_POST['lease_startDate'] ?? '')) ?: null;
 $lease_endDate = htmlspecialchars(trim($_POST['lease_endDate'] ?? '')) ?: null;
-$rent_amount = htmlspecialchars(trim($_POST['rent_amount'] ?? '')) ?: null;
-$payment_schedule = htmlspecialchars(trim($_POST['payment_schedule'] ?? '')) ?: null;
+
 $bed_id = htmlspecialchars(trim($_POST['bed_id'] ?? ''));
 $room_id = htmlspecialchars(trim($_POST['room_id'] ?? ''));
-$payment_amount = htmlspecialchars(trim($_POST['payment_amount'] ?? ''));
+
 $bed_status = 'occupied';
 
 $brgy = $_POST['brgy'] ?? '';
@@ -87,15 +87,15 @@ try {
 
     // Insert into lease
     $stmtInsertLease = $conn->prepare("
-        INSERT INTO lease (student_id, lease_startDate, lease_endDate, rent_amount, payment_schedule)
-        VALUES (:student_id, :lease_startDate, :lease_endDate, :rent_amount, :payment_schedule)
+        INSERT INTO lease (student_id, lease_startDate, lease_endDate, rent_amount)
+        VALUES (:student_id, :lease_startDate, :lease_endDate, :rent_amount)
     ");
     $stmtInsertLease->execute([
         ':student_id' => $student_id,
         ':lease_startDate' => $lease_startDate,
         ':lease_endDate' => $lease_endDate,
-        ':rent_amount' => $rent_amount,
-        ':payment_schedule' => $payment_schedule,
+//        ':rent_amount' => $rent_amount,
+//        ':payment_schedule' => $payment_schedule,
     ]);
 
     // Insert payment

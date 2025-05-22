@@ -2,7 +2,7 @@
     $servername = "localhost";
     $username = "root";
     $password = "";
-    $dbname = "sdms_database";
+    $dbname = "sdms_database2";
 
     try {
         $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
