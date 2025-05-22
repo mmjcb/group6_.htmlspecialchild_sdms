@@ -17,8 +17,8 @@ try {
     $stmt->execute();
     $room_id = $stmt->fetchColumn();
 
-    // Delete related record in bed table first
-    $stmt = $conn->prepare("DELETE FROM bed WHERE student_id = :id");
+    // Free the bed assigned to this student
+    $stmt = $conn->prepare("UPDATE bed SET student_id = NULL, bed_status = 'available' WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 

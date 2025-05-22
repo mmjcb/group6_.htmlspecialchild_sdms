@@ -80,7 +80,7 @@ $students = $stmt->fetchAll();
                     <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
                     <td><?= htmlspecialchars($student['lease_id']) ?></td>
                     <td class="action-buttons">
-                        <a href="actions_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
+                        <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                             <i class="fa-solid fa-eye"></i>
                         </a>
                         <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">

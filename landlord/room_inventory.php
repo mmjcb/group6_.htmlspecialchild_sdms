@@ -63,7 +63,7 @@ if ($rows) {
                     <option value="occupied">Rooms with Occupied Beds</option>
                 </select>
             </div>
-            <a href="views_room/add.php" class="add-btn">
+            <a href="views_bed/view.php" class="add-btn">
                 <i class="fa-solid fa-door-open"></i> Add Room
             </a>
         </div>
@@ -80,7 +80,7 @@ if ($rows) {
                     <p>Vacant Beds: <?= htmlspecialchars($room['room_vacantBeds']) ?></p>
 
                     <div class="actions">
-                        <a href="view.php?id=<?= urlencode($room['room_id']) ?>" class="actionsbuttons" title="View"><i class="fa fa-eye"></i></a>
+                        <a href='../landlord/views_bed/view.php?room_id=<?= urlencode($room['room_id']) ?>' class="actionsbuttons" title="View"><i class="fa fa-eye"></i></a>
                         <a href="edit.php?id=<?= urlencode($room['room_id']) ?>" class="actionsbuttons" title="Edit"><i class="fa fa-pen"></i></a>
                         <a href="delete.php?id=<?= urlencode($room['room_id']) ?>" class="actionsbuttons" title="Delete" onclick="return confirm('Are you sure you want to delete this room?');"><i class="fa fa-trash"></i></a>
                     </div>
