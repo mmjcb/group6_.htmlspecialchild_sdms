@@ -1,8 +1,8 @@
 <?php
-include_once '../../dbconn.php';
+include '../../dbconn.php';
 
-$keyword = $_GET["keyword"] ?? '';
-$keywordParam = '%' . $keyword . '%';
+$keyword = $_GET['keyword'] ?? '';
+$keyword = "%$keyword%";
 
 $stmt = $conn->prepare("
     SELECT 
@@ -15,42 +15,29 @@ $stmt = $conn->prepare("
     LEFT JOIN bed b ON b.student_id = s.student_id
     LEFT JOIN lease l ON s.student_id = l.student_id
     WHERE s.status = 'active'
-        AND (
-            s.last_name LIKE :keyword 
-            OR s.first_name LIKE :keyword
-            OR s.student_id LIKE :keyword
-            OR l.lease_id LIKE :keyword
-            OR b.room_id LIKE :keyword
-        )
+    AND (
+        s.student_id LIKE ? OR 
+        s.first_name LIKE ? OR 
+        s.last_name LIKE ?
+    )
 ");
 
-$stmt->execute([':keyword' => $keywordParam]);
+$stmt->execute([$keyword, $keyword, $keyword]);
 $students = $stmt->fetchAll();
 
-if ($students):
-    foreach ($students as $student): ?>
-        <tr>
-            <td><?= htmlspecialchars($student['room_id']) ?></td>
-            <td><?= htmlspecialchars($student['student_id']) ?></td>
-            <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
-            <td><?= htmlspecialchars($student['lease_id']) ?></td>
-            <td class="action-buttons">
-                <!-- ✅ Fixed relative paths -->
-                <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
-                    <i class="fa-solid fa-eye"></i>
-                </a>
-                <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                </a>
-                <form action="views_student/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
-                    <button type="submit" name="id" value="<?= htmlspecialchars($student['student_id']) ?>" title="Delete" style="background:none; border:none; padding:0; cursor:pointer;">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </form>
-            </td>
-        </tr>
-    <?php endforeach;
-else:
-    echo '<tr><td colspan="5">No results found.</td></tr>';
-endif;
+foreach ($students as $student) {
+    echo "<tr>
+        <td data-label='Room ID'>" . htmlspecialchars($student['room_id'] ?? 'N/A') . "</td>
+        <td data-label='Student ID'>" . htmlspecialchars($student['student_id']) . "</td>
+        <td data-label='Student Name'>" . htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) . "</td>
+        <td data-label='Lease ID'>" . htmlspecialchars($student['lease_id'] ?? 'N/A') . "</td>
+        <td data-label='Actions' class='action-buttons'>
+            <a href='views_student/view.php?id=" . urlencode($student['student_id']) . "'><i class='fa-solid fa-eye'></i></a>
+            <a href='views_student/edit.php?id=" . urlencode($student['student_id']) . "'><i class='fa-solid fa-pen-to-square'></i></a>
+            <form action='actions_student/delete.php' method='POST' onsubmit=\"return confirm('Are you sure you want to delete this student?');\" style='display:inline;'>
+                <button type='submit' name='id' value='" . htmlspecialchars($student['student_id']) . "' style='background:none; border:none; padding:0; cursor:pointer;'><i class='fa-solid fa-trash'></i></button>
+            </form>
+        </td>
+    </tr>";
+}
 ?>

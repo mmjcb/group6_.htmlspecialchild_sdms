@@ -1,10 +1,10 @@
-/* ===== Base & Layout ===== */
+/* ===== Reset & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    height: 100%;
     background-color: #f5f7fa;
+    height: 100%;
 }
 
 .layout {
@@ -15,15 +15,14 @@ body, html {
 /* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
-    background-color: #ffffff;
-    color: #000000;
+    background: #fff;
     padding: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 6px 0 18px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-top-right-radius: 20px;
-    border-bottom-right-radius: 20px;
-    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar .logo {
@@ -32,22 +31,20 @@ body, html {
 }
 
 .sidebar ul {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
     width: 100%;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
-    cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
     font-weight: 500;
-    font-size: 16px;
 }
 
 .sidebar ul li:hover {
-    background-color: #e3e3e3;
+    background: #e3e3e3;
 }
 
 .sidebar ul li a {
@@ -56,11 +53,9 @@ body, html {
     display: block;
 }
 
-/* Optional: highlight active link */
-.sidebar ul li.active, 
 .sidebar ul li a.active {
-    background-color: #d3d3d3;
-    font-weight: 700;
+    background: #d3d3d3;
+    font-weight: bold;
 }
 
 /* ===== Main Content ===== */
@@ -73,82 +68,63 @@ body, html {
     overflow-y: auto;
 }
 
-/* ===== Welcome Section (div2) ===== */
 .div2 {
     display: flex;
     align-items: center;
     gap: 20px;
-    background: #ffffff;
+    background: #fff;
     padding: 20px 30px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
 .div2 img {
     width: 55px;
     height: 55px;
     border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
-/* ===== Header Bar ===== */
+/* ===== Header Bar with Search, Sort and Add Button ===== */
 .header-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.search-bar {
+.search-sort-group {
     display: flex;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.search-bar input[type="text"] {
+.search-bar input,
+.sort-form select {
     padding: 8px 12px;
-    margin-right: 10px;
     border: 1px solid #000;
     border-radius: 4px;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.3s;
+    min-width: 150px;
 }
 
-.search-bar input[type="text"]:focus {
-    border-color: #007bff;
-}
-
-.search-bar button {
+.add-btn {
     padding: 8px 16px;
     border: 1px solid #000;
-    background: none;
-    cursor: pointer;
     border-radius: 4px;
-    font-weight: 600;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-.search-bar button:hover {
-    background-color: #007bff;
-    color: white;
-}
-
-/* Add button styled as a link */
-.add-btn {
-    padding: 8px 20px;
-    border: 1px solid #000;
     background: none;
-    cursor: pointer;
-    border-radius: 4px;
-    font-weight: 600;
-    font-size: 14px;
-    color: black;
-    text-align: center;
-    transition: background-color 0.3s, color 0.3s;
     text-decoration: none;
+    font-weight: 600;
+    color: black;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .add-btn:hover {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
 }
 
@@ -171,49 +147,106 @@ th, td {
 }
 
 th {
-    background-color: #f0f0f0;
-    font-weight: 600;
+    background: #f0f0f0;
+    font-weight: bold;
 }
 
 tr:hover {
-    background-color: #f9f9f9;
+    background: #f9f9f9;
 }
 
-/* Action buttons in table */
+.action-buttons a,
 .action-buttons button {
     margin-right: 8px;
-    padding: 6px 12px;
-    border: 1px solid #000;
     background: none;
+    border: none;
     cursor: pointer;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 400;
-    transition: background-color 0.3s, color 0.3s;
+    color: #000;
+    font-size: 16px;
 }
 
-.action-buttons button:hover {
-    background-color: #007bff;
-    color: white;
+.action-buttons button:hover,
+.action-buttons a:hover {
+    color: #007bff;
 }
 
-/* Remove last button margin */
-.action-buttons button:last-child {
-    margin-right: 0;
+/* ===== Responsive Burger Button ===== */
+.burger-btn {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
-/* Links in general */
-a {
-    text-decoration: none;
-    color: inherit;
-}
+@media (max-width: 768px) {
+    .burger-btn {
+        display: block;
+        margin-left: auto;
+    }
 
-/* Scrollbar for main content (optional) */
-.main-content::-webkit-scrollbar {
-    width: 8px;
-}
+    .layout {
+        flex-direction: column;
+    }
 
-.main-content::-webkit-scrollbar-thumb {
-    background-color: rgba(0,0,0,0.1);
-    border-radius: 4px;
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        z-index: 999;
+        transition: right 0.3s ease;
+    }
+
+    .sidebar.open {
+        right: 0;
+    }
+    
+    .overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background: rgba(0,0,0,0.4);
+        z-index: 998;
+    }
+
+    .overlay.hidden {
+        display: none;
+    }
+
+    /* Responsive Table */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    td {
+        position: relative;
+        padding-left: 50%;
+        text-align: left;
+        white-space: normal;
+    }
+
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        top: 14px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
 }
