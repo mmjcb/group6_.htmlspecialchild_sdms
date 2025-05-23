@@ -70,19 +70,17 @@ $students = $stmt->fetchAll();
         <div class="header-bar">
             <div class="search-sort-group">
                 <div class="search-bar">
-                    <input type="text" id="search-input" placeholder="Search..." aria-label="Search student" />
+                    <input type="text" id="search-input" placeholder="Search Student..." aria-label="Search student" />
                 </div>
-                    <form method="get" class="sort-form">
-                        <select name="sort" id="sort" onchange="this.form.submit()">
-                            <option value="name_asc" <?= $sort == 'name_asc' ? 'selected' : '' ?>>Name (A-Z)</option>
-                            <option value="name_desc" <?= $sort == 'name_desc' ? 'selected' : '' ?>>Name (Z-A)</option>
-                            <option value="room_asc" <?= $sort == 'room_asc' ? 'selected' : '' ?>>Room ID (↑)</option>
-                            <option value="room_desc" <?= $sort == 'room_desc' ? 'selected' : '' ?>>Room ID (↓)</option>
-                            <option value="lease_asc" <?= $sort == 'lease_asc' ? 'selected' : '' ?>>Lease ID (↑)</option>
-                            <option value="lease_desc" <?= $sort == 'lease_desc' ? 'selected' : '' ?>>Lease ID (↓)</option>
-                        </select>
-                    </form>
-                </div>
+                <form class="sort-form" id="sortForm">
+                    <select id="sortSelect" aria-label="Sort students">
+                        <option value="">Sort by</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="room">Room ID</option>
+                        <option value="lease">Lease ID</option>
+                    </select>
+                </form>
+            </div>
             <a href="views_student/add.php" class="add-btn">
                 <i class="fa-solid fa-user-plus"></i> Add Student
             </a>
@@ -107,17 +105,16 @@ $students = $stmt->fetchAll();
                         <td data-label="Student Name"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
                         <td data-label="Lease ID"><?= htmlspecialchars($student['lease_id']) ?></td>
                         <td data-label="Actions" class="action-buttons">
-                            <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
-                                <i class="fa-solid fa-eye"></i>
-                            </a>
-                            <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </a>
-                            <form action="actions_student/delete.php" method="POST" onsubmit="return confirm('Delete this student?');" style="display:inline;">
-                                <button type="submit" name="id" value="<?= htmlspecialchars($student['student_id']) ?>" title="Delete">
+                                <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                                <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <a href="actions_student/delete.php?id=<?= urlencode($student['student_id']) ?>" 
+                                title="Delete" onclick="return confirm('Delete this student?');">
                                     <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </form>
+                                </a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
