@@ -33,8 +33,6 @@ if (!$student) {
 <p><strong>Lease ID:</strong> <?= htmlspecialchars($student['lease_id']) ?></p>
 <p><strong>Start Date:</strong> <?= htmlspecialchars($student['lease_startDate']) ?></p>
 <p><strong>End Date:</strong> <?= htmlspecialchars($student['lease_endDate']) ?></p>
-<p><strong>Rent Amount:</strong> <?= htmlspecialchars($student['rent_amount']) ?></p>
-<p><strong>Payment Schedule:</strong> <?= htmlspecialchars($student['payment_schedule']) ?></p>
 
 <h2>Room Assignment</h2>
 <p><strong>Room Number:</strong> <?= htmlspecialchars($student['room_id']) ?></p>

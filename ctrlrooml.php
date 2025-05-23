@@ -33,7 +33,7 @@
                 <h1>Easy Dorm Life. <br> Smart Management.</h1>
                 <p>
                     <strong>CTRL+Room</strong> is a tool made for managing student dormitories. It helps you track rent, handle payments, and keep student records in one place. You can organize rooms, monitor finances, and store important information safely in a secure database. <br><br>
-                    Everything is easy to find and update. Whether you're managing a small dorm or a big one, CTRL+Room keeps things clear and under control.
+                    Everything is easy to find and update. Whether you're managing a small dorm or a big one, CTRL+Room keeps things clear and under control. MURA NA! COMFORTABLE PA! MAG DORM NA KAYO,
                 </p>
             </div>
             <div class="hero-image">

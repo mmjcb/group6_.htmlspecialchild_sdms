@@ -1,6 +1,20 @@
 <?php
 include '../dbconn.php';
 
+// Handle sort options
+$validSorts = ['name_asc', 'name_desc', 'room_asc', 'room_desc', 'lease_asc', 'lease_desc'];
+$sort = in_array($_POST['sort'] ?? '', $validSorts) ? $_POST['sort'] : 'name_asc';
+
+$orderBy = match ($sort) {
+    'name_asc' => 's.first_name ASC, s.last_name ASC',
+    'name_desc' => 's.first_name DESC, s.last_name DESC',
+    'room_asc' => 'b.room_id ASC',
+    'room_desc' => 'b.room_id DESC',
+    'lease_asc' => 'l.lease_id ASC',
+    'lease_desc' => 'l.lease_id DESC',
+    default => 's.first_name ASC, s.last_name ASC'
+};
+
 $stmt = $conn->prepare("
     SELECT 
         s.student_id, 
@@ -12,8 +26,8 @@ $stmt = $conn->prepare("
     LEFT JOIN bed b ON b.student_id = s.student_id
     LEFT JOIN lease l ON s.student_id = l.student_id
     WHERE s.status = 'active'
+    ORDER BY $orderBy
 ");
-
 $stmt->execute();
 $students = $stmt->fetchAll();
 ?>
@@ -25,7 +39,7 @@ $students = $stmt->fetchAll();
     <title>CTRL+Room</title>
     <link rel="stylesheet" href="css/student_inventory.css" />
     <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
 </head>
 <body>
 
@@ -44,23 +58,34 @@ $students = $stmt->fetchAll();
 
     <div class="main-content">
         <div class="div2">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
+            <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" /> -->
             <h2>Student Inventory</h2>
+            <button class="burger-btn" id="burgerBtn" aria-label="Menu">
+                <i class="fa fa-bars"></i>
+            </button>
         </div>
 
+        <div id="overlay" class="overlay hidden"></div>
+
         <div class="header-bar">
-            <div class="search-bar" style="display:flex; gap: 8px; align-items:center;">
-                <input
-                        type="text"
-                        id="search-input"
-                        placeholder="Search..."
-                        aria-label="Search student"
-                />
+            <div class="search-sort-group">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search Student..." aria-label="Search student" />
+                </div>
+                <form class="sort-form" id="sortForm">
+                    <select id="sortSelect" aria-label="Sort students">
+                        <option value="">Sort by</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="room">Room ID</option>
+                        <option value="lease">Lease ID</option>
+                    </select>
+                </form>
             </div>
             <a href="views_student/add.php" class="add-btn">
                 <i class="fa-solid fa-user-plus"></i> Add Student
             </a>
         </div>
+
 
         <table>
             <thead>
@@ -75,22 +100,24 @@ $students = $stmt->fetchAll();
             <tbody id="student-table-body">
             <?php foreach ($students as $student): ?>
                 <tr>
-                    <td><?= htmlspecialchars($student['room_id']) ?></td>
-                    <td><?= htmlspecialchars($student['student_id']) ?></td>
-                    <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
-                    <td><?= htmlspecialchars($student['lease_id']) ?></td>
-                    <td class="action-buttons">
+                    <td data-label="Room ID"><?= htmlspecialchars($student['room_id']) ?></td>
+                    <td data-label="Student ID"><?= htmlspecialchars($student['student_id']) ?></td>
+                    <td data-label="Student Name"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
+                    <td data-label="Lease ID"><?= htmlspecialchars($student['lease_id']) ?></td>
+                    <td data-label="Actions" class="action-buttons">
                         <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                             <i class="fa-solid fa-eye"></i>
                         </a>
                         <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        <form action="actions_student/delete.php" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');" style="display:inline;">
-                            <button type="submit" name="id" value="<?= htmlspecialchars($student['student_id']) ?>" title="Delete" style="background:none; border:none; padding:0; cursor:pointer;">
+                        <form action="actions_student/delete.php" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
+                            <input type="hidden" name="id" value="<?= htmlspecialchars($student['student_id']) ?>">
+                            <button type="submit" title="Delete">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </form>
+
                     </td>
                 </tr>
             <?php endforeach; ?>
@@ -99,11 +126,10 @@ $students = $stmt->fetchAll();
     </div>
 </div>
 
-<!-- ✅ JavaScript for Live Search -->
 <script>
+    // Live search functionality
     document.getElementById("search-input").addEventListener("keyup", function () {
         const keyword = this.value;
-
         const xhr = new XMLHttpRequest();
         xhr.open("GET", "actions_student/search.php?keyword=" + encodeURIComponent(keyword), true);
         xhr.onload = function () {
@@ -112,6 +138,21 @@ $students = $stmt->fetchAll();
             }
         };
         xhr.send();
+    });
+
+    // Sidebar burger menu toggle
+    const burgerBtn = document.getElementById('burgerBtn');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('overlay');
+
+    burgerBtn.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        overlay.classList.remove('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.add('hidden');
     });
 </script>
 

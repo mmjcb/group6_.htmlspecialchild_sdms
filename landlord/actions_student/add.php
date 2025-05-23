@@ -30,8 +30,10 @@ $province = $_POST['province'] ?? '';
 $postal_code = $_POST['postal_code'] ?? '';
 $address = trim($brgy . ', ' . $municipality . ', ' . $province . ', ' . $postal_code) ?: null;
 
+// Optional: change this if your form includes a rent amount
+$payment_amount = 0.00;
+
 try {
-    // Validate required fields
     if (empty($student_id)) {
         throw new Exception("Student ID is required.");
     }
@@ -85,21 +87,34 @@ try {
         ':department' => $department
     ]);
 
+    // Insert into user table
+    $default_password = 'wvsu_dorm';
+    $hashed_password = password_hash($default_password, PASSWORD_DEFAULT);
+
+    $stmtInsertUser = $conn->prepare("
+        INSERT INTO user (username, email_address, password, user_type)
+        VALUES (:username, :email_address, :password, :user_type)
+    ");
+    $stmtInsertUser->execute([
+        ':username' => $student_id,
+        ':email_address' => $email,
+        ':password' => $hashed_password,
+        ':user_type' => 'student'
+    ]);
+
     // Insert into lease
     $stmtInsertLease = $conn->prepare("
-        INSERT INTO lease (student_id, lease_startDate, lease_endDate, rent_amount)
-        VALUES (:student_id, :lease_startDate, :lease_endDate, :rent_amount)
+        INSERT INTO lease (student_id, lease_startDate, lease_endDate)
+        VALUES (:student_id, :lease_startDate, :lease_endDate)
     ");
     $stmtInsertLease->execute([
         ':student_id' => $student_id,
         ':lease_startDate' => $lease_startDate,
-        ':lease_endDate' => $lease_endDate,
-//        ':rent_amount' => $rent_amount,
-//        ':payment_schedule' => $payment_schedule,
+        ':lease_endDate' => $lease_endDate
     ]);
 
     // Insert payment
-    $lease_id = $conn->lastInsertId(); // assuming lease_id is auto-increment
+    $lease_id = $conn->lastInsertId();
     $stmtInsertPayment = $conn->prepare("
         INSERT INTO payment (payment_amount, lease_id, student_id)
         VALUES (:payment_amount, :lease_id, :student_id)
@@ -121,13 +136,14 @@ try {
         ':bed_id' => $bed_id,
     ]);
 
-    // Update room stats
+    // Update room occupancy
     $stmtUpdateRoom = $conn->prepare("
         UPDATE room SET room_occupiedBeds = room_occupiedBeds + 1, room_vacantBeds = room_vacantBeds - 1
         WHERE room_id = :room_id
     ");
     $stmtUpdateRoom->execute([':room_id' => $room_id]);
 
+    // Commit transaction
     $conn->commit();
 
     header("Location: ../../views/student_inventory.php");

@@ -1,8 +1,11 @@
 <?php
 include '../../dbconn.php';
 
-if (!isset($_POST["id"])) {
-    die("Invalid request.");
+// Debugging: Show GET data if 'id' is not set or empty
+if (!isset($_POST["id"]) || empty($_POST["id"])) {
+    echo "Invalid request. GET data received: ";
+    var_dump($_POST);
+    exit;
 }
 
 $id = $_POST["id"];
@@ -11,7 +14,7 @@ try {
     // Start transaction
     $conn->beginTransaction();
 
-    // Fetch the room_id before deleting the bed
+    // Fetch the room_id before updating the bed
     $stmt = $conn->prepare("SELECT room_id FROM bed WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
@@ -36,12 +39,12 @@ try {
             // Ensure we do not exceed room_numOfBeds
             if ($newVacant <= $room['room_numOfBeds']) {
                 $stmt = $conn->prepare("
-                UPDATE room 
-                SET 
-                    room_occupiedBeds = :occupied, 
-                    room_vacantBeds = :vacant 
-                WHERE room_id = :room_id
-            ");
+                    UPDATE room 
+                    SET 
+                        room_occupiedBeds = :occupied, 
+                        room_vacantBeds = :vacant 
+                    WHERE room_id = :room_id
+                ");
                 $stmt->bindParam(':occupied', $newOccupied);
                 $stmt->bindParam(':vacant', $newVacant);
                 $stmt->bindParam(':room_id', $room_id);
@@ -50,18 +53,22 @@ try {
         }
     }
 
-
     // Delete from payment
     $stmt = $conn->prepare("DELETE FROM payment WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 
-    // Instead of deleting student, mark as archived
+    // Archive user instead of deleting
+    $stmt = $conn->prepare("UPDATE user SET user_status = 'archived' WHERE username = :id");
+    $stmt->bindParam(':id', $id);
+    $stmt->execute();
+
+    // Mark student as archived
     $stmt = $conn->prepare("UPDATE students SET status = 'archived' WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
 
-    // Update lease status to archived for this student
+    // Update lease status to archived
     $stmt = $conn->prepare("UPDATE lease SET status = 'archived' WHERE student_id = :id");
     $stmt->bindParam(':id', $id);
     $stmt->execute();
@@ -75,6 +82,4 @@ try {
     $conn->rollBack();
     echo "Error: " . $e->getMessage();
 }
-
-
 ?>
