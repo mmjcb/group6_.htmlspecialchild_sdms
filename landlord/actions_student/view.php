@@ -26,6 +26,11 @@ $student = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$student) {
     return null;
 }
+$total_paid = 0.00;
+$balance = 0.00;
+$payments = [];
+$start = null;
+$end = null;
 
 $lease_id = $student['lease_id'] ?? null;
 
@@ -42,7 +47,7 @@ if ($lease_id) {
     $start = new DateTime($student['lease_startDate']);
     $end = new DateTime($student['lease_endDate']);
     $interval = $start->diff($end);
-    $months = ($interval->y * 12) + $interval->m + ($interval->d > 0 ? 1 : 0);
+    $months = ($interval->y * 12) + $interval->m + 1;
 
     $expected_total = $months * $rent_amount;
     $balance = $expected_total - $total_paid;

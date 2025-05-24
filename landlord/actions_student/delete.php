@@ -47,10 +47,6 @@ try {
         }
     }
 
-//    // Delete from payment
-//    $stmt = $conn->prepare("DELETE FROM payment WHERE student_id = :id");
-//    $stmt->bindParam(':id', $id);
-//    $stmt->execute();
 
     // Archive user
     $stmt = $conn->prepare("UPDATE user SET user_status = 'archived' WHERE username = :id");

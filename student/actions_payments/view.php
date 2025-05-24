@@ -32,8 +32,8 @@ if (!$bedInfo) {
     die("No bed assignment found for this student.");
 }
 
-$bed_id = $bedInfo['bed_id'];       // This *is* the bed number
-$room_id = $bedInfo['room_id'];     // This *is* the room number
+$bed_id = $bedInfo['bed_id'];
+$room_id = $bedInfo['room_id'];
 
 $bedNumber = $bed_id;
 $roomNumber = $room_id;
