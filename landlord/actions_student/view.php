@@ -23,5 +23,45 @@ $stmt = $conn->prepare("
 $stmt->execute([':student_id' => $student_id]);
 $student = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Return the $student array to the including script
+if (!$student) {
+    return null;
+}
+
+$lease_id = $student['lease_id'] ?? null;
+
+if ($lease_id) {
+    // Get total paid
+    $stmt = $conn->prepare("SELECT SUM(payment_amount) FROM payment WHERE lease_id = ?");
+    $stmt->execute([$lease_id]);
+    $total_paid = $stmt->fetchColumn() ?? 0.00;
+
+    // Set fixed rent
+    $rent_amount = 700.00;
+
+    // Calculate months between start and end
+    $start = new DateTime($student['lease_startDate']);
+    $end = new DateTime($student['lease_endDate']);
+    $interval = $start->diff($end);
+    $months = ($interval->y * 12) + $interval->m + ($interval->d > 0 ? 1 : 0);
+
+    $expected_total = $months * $rent_amount;
+    $balance = $expected_total - $total_paid;
+
+    // Get all payments (updated to include payment_id)
+    $stmt = $conn->prepare("SELECT payment_id, payment_date, payment_amount, payment_method FROM payment WHERE lease_id = ? ORDER BY payment_date DESC");
+    $stmt->execute([$lease_id]);
+    $payments = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Attach calculated info to student
+    $student['total_paid'] = $total_paid;
+    $student['balance'] = $balance;
+    $student['payments'] = $payments;
+}
+
+// Return enriched student array
+$student['total_paid'] = $total_paid;
+$student['balance'] = $balance;
+$student['payments'] = $payments;
+$student['lease_start'] = $start;
+$student['lease_end'] = $end;
 return $student;

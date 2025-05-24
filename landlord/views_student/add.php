@@ -339,8 +339,22 @@
         function validateStep1() {
             let isValid = true;
 
+            // Student ID (required)
+            const studentId = document.getElementById('student_id').value.trim();
+            const studentIdPattern = /^\d{4}M\d{4}$/;
+
+            if (!studentId) {
+                setError('student_id', 'Please input Student ID');
+                isValid = false;
+            } else if (!studentIdPattern.test(studentId)) {
+                setError('student_id', 'Invalid format. Use YYYYMXXXX (e.g., 2023M3481)');
+                isValid = false;
+            } else {
+                clearError('student_id');
+            }
+
             const requiredFields = [
-                ['student_id', 'Student ID'],
+                // ['student_id', 'Student ID'],
                 ['first_name', 'First Name'],
                 ['last_name', 'Last Name'],
                 ['brgy', 'Barangay'],
@@ -362,6 +376,8 @@
                     clearError(id);
                 }
             });
+
+
 
             // Postal code validation (4 digits)
             const postalCode = document.getElementById('postal_code')?.value.trim() || '';

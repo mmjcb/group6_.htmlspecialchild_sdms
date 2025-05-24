@@ -1,4 +1,5 @@
 <?php
+require_once '../landlord_session.php';
 include '../dbconn.php';
 
 // Count active students

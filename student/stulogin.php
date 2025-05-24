@@ -1,40 +1,11 @@
 <?php
-
-global $conn;
-require_once '../dbconn.php';
 session_start();
+require_once '../dbconn.php';
 
 $inputId = ''; // Prevent "undefined variable" warning
 $passwordError = '';
 $idError = '';
 $showErrors = false;
-
-// Auto-login via remember_token cookie for students
-if (empty($_SESSION['user_id']) && isset($_COOKIE['remember_token_student'])) {
-    $token = $_COOKIE['remember_token_student'];
-
-    $stmt = $conn->prepare("SELECT id, remember_token, remember_expiry FROM user WHERE remember_expiry > NOW() AND user_type = 'student' AND user_status != 'archived'");
-    $stmt->execute();
-    $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    foreach ($users as $user) {
-        if (password_verify($token, $user['remember_token'])) {
-            $_SESSION['user_id'] = $user['id'];
-            session_regenerate_id(true);
-            header("Location: dashboard.php");
-            exit();
-        }
-    }
-
-    // Clear invalid token cookie
-    setcookie('remember_token_student', '', [
-        'expires' => time() - 3600,
-        'path' => '/',
-        'httponly' => true,
-        'secure' => isset($_SERVER['HTTPS']),
-        'samesite' => 'Strict'
-    ]);
-}
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -51,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $passwordError = "Your account has been archived. Please contact the administrator.";
             $showErrors = true;
         } elseif ($user && password_verify($inputPassword, $user['password'])) {
-            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_id'] = $user['username'];
             session_regenerate_id(true);
 
             if (isset($_POST['remember'])) {
@@ -146,6 +117,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 }
+
+// Auto-login via remember_token cookie for students
+if (empty($_SESSION['user_id']) && isset($_COOKIE['remember_token_student'])) {
+    $token = $_COOKIE['remember_token_student'];
+
+    $stmt = $conn->prepare("SELECT id, username, remember_token, remember_expiry FROM user WHERE remember_expiry > NOW() AND user_type = 'student' AND user_status != 'archived'");
+    $stmt->execute();
+    $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    foreach ($users as $user) {
+        if (password_verify($token, $user['remember_token'])) {
+            // Store the username (student ID) in session
+            $_SESSION['user_id'] = $user['username'];
+            session_regenerate_id(true);
+            header("Location: dashboard.php");
+            exit();
+        }
+    }
+}
+
+
+    // Clear invalid token cookie
+    setcookie('remember_token_student', '', [
+        'expires' => time() - 3600,
+        'path' => '/',
+        'httponly' => true,
+        'secure' => isset($_SERVER['HTTPS']),
+        'samesite' => 'Strict'
+    ]);
+
+
 ?>
 
 
@@ -241,7 +243,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label><input type="checkbox" name="remember" /> Remember Me</label>
             <a href="#" id="forgotPasswordLink">Forgot Password?</a>
         </div>
-
         <input type="submit" value="Log In" />
     </form>
 </div>

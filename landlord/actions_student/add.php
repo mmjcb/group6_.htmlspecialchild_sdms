@@ -113,17 +113,17 @@ try {
         ':lease_endDate' => $lease_endDate
     ]);
 
-    // Insert payment
-    $lease_id = $conn->lastInsertId();
-    $stmtInsertPayment = $conn->prepare("
-        INSERT INTO payment (payment_amount, lease_id, student_id)
-        VALUES (:payment_amount, :lease_id, :student_id)
-    ");
-    $stmtInsertPayment->execute([
-        ':payment_amount' => $payment_amount,
-        ':lease_id' => $lease_id,
-        ':student_id' => $student_id
-    ]);
+//    // Insert payment
+//    $lease_id = $conn->lastInsertId();
+//    $stmtInsertPayment = $conn->prepare("
+//        INSERT INTO payment (payment_amount, lease_id, student_id)
+//        VALUES (:payment_amount, :lease_id, :student_id)
+//    ");
+//    $stmtInsertPayment->execute([
+//        ':payment_amount' => $payment_amount,
+//        ':lease_id' => $lease_id,
+//        ':student_id' => $student_id
+//    ]);
 
     // Update bed status
     $stmtUpdateBed = $conn->prepare("

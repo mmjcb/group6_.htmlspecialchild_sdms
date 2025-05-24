@@ -1,6 +1,6 @@
 <?php
-session_start();
-require_once '../dbconn.php';
+require_once '../student_session.php';
+include '../dbconn.php';
 
 if (isset($_SESSION['user_id'])) {
     // Save username in cookie
