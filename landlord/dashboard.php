@@ -30,7 +30,7 @@
 
             <div class="div2">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
-                <h2>Landlord Dashboard</h2>
+                <h2>Welcome, Pareng Landlord!</h2>
                 <button id="burger-btn" class="burger-btn">&#9776;</button>
             </div>
             <!-- Sidebar Overlay -->

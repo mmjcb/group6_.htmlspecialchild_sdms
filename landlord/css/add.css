@@ -60,7 +60,7 @@ body, html {
     display: block;
 }
 
-.sidebar ul li.active, 
+.sidebar ul li.active,
 .sidebar ul li a.active {
     background-color: #d3d3d3;
     font-weight: 700;

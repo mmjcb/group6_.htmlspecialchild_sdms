@@ -1,5 +1,5 @@
 <?php
-// You can add PHP logic here later
+require_once '../landlord_session.php';
 ?>
 
 <!DOCTYPE html>

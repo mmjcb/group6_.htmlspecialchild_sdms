@@ -1,4 +1,7 @@
 <?php
+require_once '../student_session.php';
+include '../dbconn.php';
+
 $show_success_modal = false;
 
 // Check if the success notification is set in the URL

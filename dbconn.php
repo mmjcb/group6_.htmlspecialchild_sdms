@@ -1,15 +1,8 @@
 <?php
-    // kay jelliane
-    // $servername = "localhost";
-    // $username = "root";
-    // $password = "";
-    // $dbname = "sdms_database2";
-
-    // kay mj e2
-    $servername = "127.0.0.1:3307";
+    $servername = "localhost";
     $username = "root";
     $password = "";
-    $dbname = "sdms_database";
+    $dbname = "sdms_database2";
 
     try {
         $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
