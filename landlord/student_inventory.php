@@ -32,6 +32,7 @@ $stmt = $conn->prepare("
 $stmt->execute();
 $students = $stmt->fetchAll();
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +60,6 @@ $students = $stmt->fetchAll();
 
     <div class="main-content">
         <div class="div2">
-            <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" /> -->
             <h2>Student Inventory</h2>
             <button class="burger-btn" id="burgerBtn" aria-label="Menu">
                 <i class="fa fa-bars"></i>
@@ -87,7 +87,6 @@ $students = $stmt->fetchAll();
             </a>
         </div>
 
-
         <table>
             <thead>
             <tr>
@@ -101,29 +100,38 @@ $students = $stmt->fetchAll();
             <tbody id="student-table-body">
             <?php foreach ($students as $student): ?>
                 <tr>
-                    <td data-label="Room ID"><?= htmlspecialchars($student['room_id']) ?></td>
-                    <td data-label="Student ID"><?= htmlspecialchars($student['student_id']) ?></td>
-                    <td data-label="Student Name"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
-                    <td data-label="Lease ID"><?= htmlspecialchars($student['lease_id']) ?></td>
-                    <td data-label="Actions" class="action-buttons">
+                    <td><?= htmlspecialchars($student['room_id']) ?></td>
+                    <td><?= htmlspecialchars($student['student_id']) ?></td>
+                    <td><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
+                    <td><?= htmlspecialchars($student['lease_id']) ?></td>
+                    <td class="action-buttons">
                         <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
                             <i class="fa-solid fa-eye"></i>
                         </a>
                         <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        <form action="actions_student/delete.php" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
-                            <input type="hidden" name="id" value="<?= htmlspecialchars($student['student_id']) ?>">
-                            <button type="submit" title="Delete">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </form>
-
+                        <button type="button" class="delete-btn" data-id="<?= htmlspecialchars($student['student_id']) ?>" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
+    </div>
+</div>
+
+<div id="deleteModal" class="modal hidden">
+    <div class="modal-content">
+        <p>Are you sure you want to delete this student?</p>
+        <div class="modal-actions">
+            <button id="cancelDeleteBtn">Cancel</button>
+            <form method="POST" action="actions_student/delete.php">
+                <input type="hidden" name="id" id="deleteStudentId">
+                <button type="submit" class="confirm-delete">Delete</button>
+            </form>
+        </div>
     </div>
 </div>
 

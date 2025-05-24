@@ -1,10 +1,9 @@
-/* ===== Reset & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    background-color: #f5f7fa;
     height: 100%;
+    background-color: #f5f7fa;
 }
 
 .layout {
@@ -12,17 +11,17 @@ body, html {
     height: 100vh;
 }
 
-/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
-    background: #fff;
+    background-color: #ffffff;
+    color: #000000;
     padding: 20px;
-    border-top-right-radius: 20px;
-    border-bottom-right-radius: 20px;
-    box-shadow: 6px 0 18px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar .logo {
@@ -31,20 +30,22 @@ body, html {
 }
 
 .sidebar ul {
-    list-style: none;
+    list-style-type: none;
     padding: 0;
     width: 100%;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
+    cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
     font-weight: 500;
+    font-size: 16px;
 }
 
 .sidebar ul li:hover {
-    background: #e3e3e3;
+    background-color: #e3e3e3;
 }
 
 .sidebar ul li a {
@@ -53,12 +54,21 @@ body, html {
     display: block;
 }
 
+.sidebar ul li.active,
 .sidebar ul li a.active {
-    background: #d3d3d3;
-    font-weight: bold;
+    background-color: #d3d3d3;
+    font-weight: 700;
 }
 
-/* ===== Main Content ===== */
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
 .main-content {
     flex: 1;
     padding: 20px 30px;
@@ -66,18 +76,16 @@ body, html {
     flex-direction: column;
     gap: 20px;
     overflow-y: auto;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 .div2 {
     display: flex;
     align-items: center;
     gap: 20px;
-    background: #fff;
+    background: #ffffff;
     padding: 20px 30px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .div2 img {
@@ -87,43 +95,43 @@ body, html {
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
-/* ===== Header Bar with Search, Sort and Add Button ===== */
 .header-bar {
     display: flex;
     justify-content: space-between;
-    align-items: center; /* Align items vertically centered */
-    flex-wrap: nowrap;   /* Prevent wrapping to keep layout consistent */
-    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
 }
 
 .search-sort-group {
     display: flex;
     align-items: center;
     gap: 15px;
-    flex-grow: 1;       /* Take up all available space on the left */
-    min-width: 0;       /* Prevent overflow */
+    flex-grow: 1;     
+    min-width: 0;
 }
 
 .search-bar input,
 .sort-form select {
-    padding: 8px 15px;
-    border: 1px solid #000;
-    border-radius: 4px;
+    padding: 8px;
     font-size: 14px;
-    outline: none;
-    min-width: 150px;
+    margin-right: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
 }
 
 .add-btn {
     padding: 8px 16px;
     border: 1px solid #000;
-    border-radius: 4px;
+    color: #000;
     background: none;
-    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
     font-weight: 600;
-    color: black;
-    flex-shrink: 0;      /* Prevent shrinking */
-    align-self: center;  /* Center vertically within the header bar */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    text-decoration: none;
 }
 
 .add-btn:hover {
@@ -165,7 +173,7 @@ tr:hover {
     justify-content: center;
 }
 
-.action-buttons a {
+.action-buttons a, button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -318,4 +326,66 @@ tr:hover {
         width: 45%;
         text-align: left;
     }
+}
+
+
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    z-index: 2000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    max-width: 300px;
+    width: 90%;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    text-align: center;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.modal-actions button,
+.modal-actions a {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+}
+
+.modal-actions button {
+    background-color: gray;
+}
+
+.modal-actions a {
+    background-color: red;
+}
+
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+#overlay.hidden {
+    display: none;
 }

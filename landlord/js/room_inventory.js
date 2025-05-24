@@ -24,17 +24,17 @@ function filterRooms() {
 searchInput.addEventListener('input', filterRooms);
 filterSelect.addEventListener('change', filterRooms);
 
-// Sidebar toggle
-const burgerBtn = document.getElementById('burger-btn');
-const sidebar = document.querySelector('.sidebar');
-const overlay = document.querySelector('.overlay');
+    // Sidebar toggle
+    const burgerBtn = document.getElementById('burger-btn');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.overlay');
 
-burgerBtn.addEventListener('click', () => {
-    sidebar.classList.add('active');
-    overlay.classList.add('active');
-});
+    burgerBtn.addEventListener('click', () => {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+    });
 
-overlay.addEventListener('click', () => {
-    sidebar.classList.remove('active');
-    overlay.classList.remove('active');
-});
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+    });

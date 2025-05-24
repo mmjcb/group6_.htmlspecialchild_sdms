@@ -64,9 +64,6 @@ if ($rows) {
                     <option value="occupied">Rooms with Occupied Beds</option>
                 </select>
             </div>
-            <a href="views_bed/view.php" class="add-btn">
-                <i class="fa-solid fa-door-open"></i> Add Room
-            </a>
         </div>
 
         <div class="room-cards">
@@ -75,16 +72,10 @@ if ($rows) {
                      data-name="<?= strtolower(htmlspecialchars($room['name'])) ?>"
                      data-available="<?= $room['room_vacantBeds'] > 0 ? 'yes' : 'no' ?>"
                      data-occupied="<?= $room['room_occupiedBeds'] > 0 ? 'yes' : 'no' ?>">
-                    <h2>Room <?= htmlspecialchars($room['name']) ?></h2>
-                    <p>Total Beds: <?= htmlspecialchars($room['room_numOfBeds']) ?></p>
-                    <p>Occupied Beds: <?= htmlspecialchars($room['room_occupiedBeds']) ?></p>
-                    <p>Vacant Beds: <?= htmlspecialchars($room['room_vacantBeds']) ?></p>
-
-                    <div class="actions">
-                        <a href='../landlord/views_bed/view.php?room_id=<?= urlencode($room['room_id']) ?>' class="actionsbuttons" title="View"><i class="fa fa-eye"></i></a>
-                        <a href="edit.php?id=<?= urlencode($room['room_id']) ?>" class="actionsbuttons" title="Edit"><i class="fa fa-pen"></i></a>
-                        <a href="delete.php?id=<?= urlencode($room['room_id']) ?>" class="actionsbuttons" title="Delete" onclick="return confirm('Are you sure you want to delete this room?');"><i class="fa fa-trash"></i></a>
-                    </div>
+                    <h2>Room <?= htmlspecialchars($room['name']) ?></h2> <a class="actions" href='../landlord/views_bed/view.php?room_id=<?= urlencode($room['room_id']) ?>' class="actionsbuttons" title="View"><i class="fa fa-eye"></i></a>
+                    <p>Total Beds: <strong><?= htmlspecialchars($room['room_numOfBeds']) ?></strong></p>
+                    <p>Occupied Beds: <strong><?= htmlspecialchars($room['room_occupiedBeds']) ?></p></strong>
+                    <p>Vacant Beds: <strong><?= htmlspecialchars($room['room_vacantBeds']) ?></p></strong>
                 </div>
             <?php endforeach; ?>
         </div>

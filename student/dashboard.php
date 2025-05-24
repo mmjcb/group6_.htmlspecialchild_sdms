@@ -30,7 +30,7 @@ include 'actions_payments/view.php';
     <div class="main-content">
         <div class="div2">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="student profile">
-            <h2>Welcome, <?= htmlspecialchars($studentName) ?>!</h2>
+            <h2>Welcome, <?= htmlspecialchars($student['first_name']) ?>!</h2>
             <button id="burger-btn" class="burger-btn">&#9776;</button>
         </div>
 

@@ -20,121 +20,230 @@ if (!$start || !$end) {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>View Student</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CTRL+Room</title>
+    <link rel="stylesheet" href="../css/view.css" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
 </head>
 <body>
-<h2>Personal Information</h2>
-<p><strong>Student ID:</strong> <?= htmlspecialchars($student['student_id']) ?></p>
-<p><strong>Name:</strong> <?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></p>
+    <div class="layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <img src="/images/ctrlroom l.png" alt="logo" class="logo" />
+            <ul>
+                <li><a href="../dashboard.php">Dashboard</a></li>
+                <li><a href="../student_inventory.php">Students</a></li>
+                <li><a href="../room_inventory.php">Room</a></li>
+                <li><a href="../payments.php">Payments</a></li>
+                <li><a href="../settings.php">Settings</a></li>
+                <li><a href="../logout.php">Logout</a></li>
+            </ul>
+        </div>
 
-<h2>Address</h2>
-<p><strong>Address:</strong> <?= htmlspecialchars($student['address']) ?></p>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header Bar -->
+            <div class="div2">
+                <h2><?= htmlspecialchars($student['first_name']) ?>'s Information</h2>
+                <button id="burger-btn" class="burger-btn">&#9776;</button>
+            </div>
 
-<h2>Contact Information</h2>
-<p><strong>Contact Number:</strong> <?= htmlspecialchars($student['contact_number']) ?></p>
-<p><strong>Email Address:</strong> <?= htmlspecialchars($student['email']) ?></p>
+            <!-- Overlay -->
+            <div id="overlay" class="overlay"></div>
 
-<h2>Educational Details</h2>
-<p><strong>Department:</strong> <?= htmlspecialchars($student['department']) ?></p>
-<p><strong>Program:</strong> <?= htmlspecialchars($student['program']) ?></p>
-<p><strong>Year Level:</strong> <?= htmlspecialchars($student['year_level']) ?></p>
+        <div class="content">
 
-<h2>Lease Agreement</h2>
-<p><strong>Lease ID:</strong> <?= htmlspecialchars($student['lease_id']) ?></p>
-<p><strong>Start Date:</strong> <?= htmlspecialchars($student['lease_startDate']) ?></p>
-<p><strong>End Date:</strong> <?= htmlspecialchars($student['lease_endDate']) ?></p>
+            <h3>Personal Details</h3>
 
-<h2>Room Assignment</h2>
-<p><strong>Room Number:</strong> <?= htmlspecialchars($student['room_id']) ?></p>
+            <div class="field">
+            <label>Student ID</label>
+            <div class="value"><?= htmlspecialchars($student['student_id']) ?></div>
+            </div>
 
-<h2>Bed Assignment</h2>
-<p><strong>Bed Number:</strong> <?= htmlspecialchars($student['bed_id']) ?></p>
+            <div class="field">
+            <label>Student Name</label>
+            <div class="value"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></div>
+            </div>
 
-<h2>Financial Summary</h2>
-<p><strong>Total Paid:</strong> ₱<?= number_format($student['total_paid'], 2) ?></p>
-<p><strong>Balance:</strong> ₱<?= number_format($student['balance'], 2) ?></p>
+            <div class="field">
+            <label>Address</label>
+            <div class="value"><?= htmlspecialchars($student['address']) ?></div>
+            </div>
 
-<h2>Payment History</h2>
-<?php if (!empty($student['payments'])): ?>
-    <ul>
-        <?php foreach ($student['payments'] as $payment): ?>
-            <li><?= htmlspecialchars($payment['payment_date']) ?> -
-                ₱<?= number_format($payment['payment_amount'], 2) ?>
-                via <?= htmlspecialchars($payment['payment_method']) ?>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-<?php else: ?>
-    <p>No payment records found.</p>
-<?php endif; ?>
+            <div class="field">
+            <label>Contact Number</label>
+            <div class="value"><?= htmlspecialchars($student['contact_number']) ?></div>
+            </div>
 
-<h2>Monthly Rent Status</h2>
-<table border="1" cellpadding="5">
-    <tr>
-        <th>Due Date</th>
-        <th>Amount Due</th>
-        <th>Payment ID(s)</th>
-        <th>Amount</th>
-        <th>Date</th>
-        <th>Status</th>
-        <th>Running Balance</th>
-    </tr>
-    <?php
-    $monthly_rent = 700;
-    $running_balance = 0;
-    $current = clone $start;
+            <div class="field">
+            <label>Email Address</label>
+            <div class="value"><?= htmlspecialchars($student['email']) ?></div>
+            </div>
 
-    // Clone payments so we can deduct from them as they’re used
-    $remaining_payments = $payments;
+            <h3>Educational Details</h3>
 
-    while ($current <= $end) {
-        $due_date_str = $current->format('Y-m') . "-01";
-        $amount_due = $monthly_rent;
-        $paid_amount = 0;
-        $paid_amounts = "";
-        $paid_dates = "";
-        $payment_ids = "";
+            <div class="field">
+            <label>Department</label>
+            <div class="value"><?= htmlspecialchars($student['department']) ?></div>
+            </div>
 
-        foreach ($remaining_payments as $key => $payment) {
-            if ($paid_amount >= $amount_due) break;
+            <div class="field">
+            <label>Program</label>
+            <div class="value"><?= htmlspecialchars($student['program']) ?></div>
+            </div>
 
-            $available = $payment['payment_amount'];
-            if ($available <= 0) continue;
+            <div class="field">
+            <label>Year Level</label>
+            <div class="value"><?= htmlspecialchars($student['year_level']) ?></div>
+            </div>
 
-            $apply = min($available, $amount_due - $paid_amount);
-            $paid_amount += $apply;
-            $remaining_payments[$key]['payment_amount'] -= $apply;
+            <h3>Lease Agreement</h3>
 
-            $paid_amounts .= "₱" . number_format($apply, 2) . "<br>";
-            $paid_dates .= $payment['payment_date'] . "<br>";
-            $payment_ids .= "ID " . $payment['payment_id'] . "<br>";
-        }
+            <div class="field">
+            <label>Lease ID</label>
+            <div class="value"><?= htmlspecialchars($student['lease_id']) ?></div>
+            </div>
 
-        // Replace blanks with "-"
-        $payment_ids = !empty(trim($payment_ids)) ? $payment_ids : "-";
-        $paid_amounts = !empty(trim($paid_amounts)) ? $paid_amounts : "-";
-        $paid_dates = !empty(trim($paid_dates)) ? $paid_dates : "-";
+            <div class="field">
+            <label>Start Date</label>
+            <div class="value"><?= htmlspecialchars($student['lease_startDate']) ?></div>
+            </div>
 
-        $status = ($paid_amount >= $amount_due) ? "Paid" : "Unpaid";
-        $balance = $amount_due - $paid_amount;
-        $running_balance += $balance;
+            <div class="field">
+            <label>End Date</label>
+            <div class="value"><?= htmlspecialchars($student['lease_endDate']) ?></div>
+            </div>
 
-        echo "<tr>";
-        echo "<td>$due_date_str</td>";
-        echo "<td>₱" . number_format($amount_due, 2) . "</td>";
-        echo "<td>$payment_ids</td>";
-        echo "<td>$paid_amounts</td>";
-        echo "<td>$paid_dates</td>";
-        echo "<td>$status</td>";
-        echo "<td>₱" . number_format($running_balance, 2) . "</td>";
-        echo "</tr>";
+            <h3>Room & Bed</h3>
 
-        $current->modify('+1 month');
-    }
-    ?>
-</table>
+            <div class="field">
+            <label>Room Number</label>
+            <div class="value"><?= htmlspecialchars($student['room_id']) ?></div>
+            </div>
 
+            <div class="field">
+            <label>Bed Number</label>
+            <div class="value"><?= htmlspecialchars($student['bed_id']) ?></div>
+            </div>
+
+            <h3>Financial Summary</h3>
+
+            <div class="field">
+            <label>Total Paid</label>
+            <div class="value">₱<?= number_format($student['total_paid'], 2) ?></div>
+            </div>
+
+            <div class="field">
+            <label>Balance</label>
+            <div class="value">₱<?= number_format($student['balance'], 2) ?></div>
+            </div>
+
+            <h3>Payment History</h3>
+
+            <?php if (!empty($student['payments'])): ?>
+                <ul class="payment-history">
+                    <?php foreach ($student['payments'] as $payment): ?>
+                        <li>
+                            <?= htmlspecialchars($payment['payment_date']) ?> - 
+                            ₱<?= number_format($payment['payment_amount'], 2) ?> 
+                            via <?= htmlspecialchars($payment['payment_method']) ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p>No payment records found.</p>
+            <?php endif; ?>
+
+            <h3>Monthly Rent Status</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Due Date</th>
+                        <th>Amount Due</th>
+                        <th>Payment ID(s)</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Running Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $monthly_rent = 700;
+                    $running_balance = 0;
+                    $current = clone $start;
+                    $remaining_payments = $payments;
+
+                    while ($current <= $end) {
+                        $due_date_str = $current->format('Y-m') . "-01";
+                        $amount_due = $monthly_rent;
+                        $paid_amount = 0;
+                        $paid_amounts = "";
+                        $paid_dates = "";
+                        $payment_ids = "";
+
+                        foreach ($remaining_payments as $key => $payment) {
+                            if ($paid_amount >= $amount_due) break;
+                            $available = $payment['payment_amount'];
+                            if ($available <= 0) continue;
+
+                            $apply = min($available, $amount_due - $paid_amount);
+                            $paid_amount += $apply;
+                            $remaining_payments[$key]['payment_amount'] -= $apply;
+
+                            $paid_amounts .= "₱" . number_format($apply, 2) . "<br>";
+                            $paid_dates .= $payment['payment_date'] . "<br>";
+                            $payment_ids .= "ID " . $payment['payment_id'] . "<br>";
+                        }
+
+                        $payment_ids = trim($payment_ids) ?: "-";
+                        $paid_amounts = trim($paid_amounts) ?: "-";
+                        $paid_dates = trim($paid_dates) ?: "-";
+
+                        $status = ($paid_amount >= $amount_due) ? "Paid" : "Unpaid";
+                        $balance = $amount_due - $paid_amount;
+                        $running_balance += $balance;
+
+                        echo "<tr>";
+                        echo "<td data-label='Due Date'>$due_date_str</td>";
+                        echo "<td data-label='Amount Due'>₱" . number_format($amount_due, 2) . "</td>";
+                        echo "<td data-label='Payment ID(s)'>$payment_ids</td>";
+                        echo "<td data-label='Amount'>$paid_amounts</td>";
+                        echo "<td data-label='Date'>$paid_dates</td>";
+                        echo "<td data-label='Status'>$status</td>";
+                        echo "<td data-label='Running Balance'>₱" . number_format($running_balance, 2) . "</td>";
+                        echo "</tr>";
+
+                        $current->modify('+1 month');
+                    }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+
+            </div>
+
+    </div>
+
+    <script>
+// Sidebar toggle
+        const burgerBtn = document.getElementById('burger-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.overlay');
+
+        burgerBtn.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+    </script>
 </body>
 </html>
