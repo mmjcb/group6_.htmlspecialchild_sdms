@@ -1,3 +1,29 @@
+<?php
+include '../../dbconn.php';
+
+// Read POST input
+$action = $_POST['action'] ?? '';
+
+if ($action === 'getRooms') {
+    $stmt = $conn->query("SELECT room_id FROM room WHERE room_vacantBeds != 0");
+    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+    exit;
+}
+
+if ($action === 'getBeds') {
+    $room_id = $_POST['room_id'] ?? '';
+    if (!$room_id) {
+        echo json_encode([]);
+        exit;
+    }
+
+    $stmt = $conn->prepare("SELECT bed_id FROM bed WHERE room_id = :room_id AND bed_status = 'available'");
+    $stmt->execute([':room_id' => $room_id]);
+    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+    exit;
+}
+?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -207,12 +233,14 @@
                         <label for="room_id">Room Number:</label>
                         <select id="room_id" name="room_id">
                             <option value="">Select Room</option>
-                            <?php for ($i = 1; $i <= 30; $i++): ?>
-                                <option value="<?= $i ?>" <?= (isset($data['room_id']) && $data['room_id'] == $i) ? 'selected' : '' ?>>
-                                    <?= $i ?>
+                            <?php foreach ($availableRooms as $room): ?>
+                                <option value="<?= htmlspecialchars($room['room_id']) ?>"
+                                    <?= (isset($data['room_id']) && $data['room_id'] == $room['room_id']) ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($room['room_number']) ?>
                                 </option>
-                            <?php endfor; ?>
+                            <?php endforeach; ?>
                         </select>
+
                         <span class="error"><?= $errors['room_id'] ?? '' ?></span>
                     </div>
 
@@ -240,7 +268,7 @@
             const programSelect = document.getElementById('program');
             let programs = [];
 
-            switch(dept) {
+            switch (dept) {
                 case 'CAS':
                     programs = [
                         'Bachelor of Arts in English Language Studies',
@@ -310,9 +338,8 @@
             });
         }
 
-        // Show the current step and hide others
         function showStep(step) {
-            const totalSteps = 2; // Adjust if more steps added
+            const totalSteps = 2;
             for (let i = 1; i <= totalSteps; i++) {
                 const stepDiv = document.getElementById('step' + i);
                 if (stepDiv) {
@@ -335,11 +362,8 @@
             setError(inputId, '');
         }
 
-        // Validation for Step 1 (Personal info)
         function validateStep1() {
             let isValid = true;
-
-            // Student ID (required)
             const studentId = document.getElementById('student_id').value.trim();
             const studentIdPattern = /^\d{4}M\d{4}$/;
 
@@ -354,7 +378,6 @@
             }
 
             const requiredFields = [
-                // ['student_id', 'Student ID'],
                 ['first_name', 'First Name'],
                 ['last_name', 'Last Name'],
                 ['brgy', 'Barangay'],
@@ -377,9 +400,6 @@
                 }
             });
 
-
-
-            // Postal code validation (4 digits)
             const postalCode = document.getElementById('postal_code')?.value.trim() || '';
             if (!/^\d{4}$/.test(postalCode)) {
                 setError('postal_code', 'Postal Code must be exactly 4 digits');
@@ -388,14 +408,12 @@
                 clearError('postal_code');
             }
 
-            // Contact number validation (11 digits)
             const contact = document.getElementById('contact_number')?.value.trim() || '';
             if (!/^\d{11}$/.test(contact)) {
                 setError('contact_number', 'Contact Number must be exactly 11 digits');
                 isValid = false;
             }
 
-            // Email format validation
             const email = document.getElementById('email')?.value.trim() || '';
             if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                 setError('email', 'Invalid Email format');
@@ -405,7 +423,6 @@
             return isValid;
         }
 
-        // Validation for Step 2 (Lease info)
         function validateStep2() {
             let isValid = true;
 
@@ -449,7 +466,6 @@
             return isValid;
         }
 
-        // Go to next step
         function nextStep() {
             if (currentStep === 1 && !validateStep1()) return;
             if (currentStep < totalSteps) {
@@ -458,7 +474,6 @@
             }
         }
 
-        // Go to previous step
         function prevStep() {
             if (currentStep > 1) {
                 currentStep--;
@@ -466,26 +481,51 @@
             }
         }
 
-        // Update bed options based on selected room
-        function updateBeds() {
-            const roomId = document.getElementById('room_id')?.value;
-            const bedSelect = document.getElementById('bed_id');
-            if (!bedSelect) return;
+        function populateRooms() {
+            const roomSelect = document.getElementById('room_id');
+            roomSelect.innerHTML = '<option value="">Select Room</option>';
 
-            const selectedBed = bedSelect.dataset.selectedBed || '';
+            fetch('../actions_student/add.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'getRooms' })
+            })
+                .then(response => response.json())
+                .then(rooms => {
+                    rooms.forEach(room => {
+                        const option = document.createElement('option');
+                        option.value = room.room_id;
+                        option.textContent = room.room_id;
+                        roomSelect.appendChild(option);
+                    });
+                });
+        }
+
+        function updateBeds() {
+            const roomId = document.getElementById('room_id').value;
+            const bedSelect = document.getElementById('bed_id');
 
             bedSelect.innerHTML = '<option value="">Select Bed</option>';
 
-            if (roomId) {
-                for (let i = 1; i <= 8; i++) {
-                    const bedId = `${roomId}B${i}`;
-                    const option = document.createElement('option');
-                    option.value = bedId;
-                    option.textContent = bedId;
-                    if (bedId === selectedBed) option.selected = true;
-                    bedSelect.appendChild(option);
-                }
-            }
+            if (!roomId) return;
+
+            fetch('../actions_student/add.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    action: 'getBeds',
+                    room_id: roomId
+                })
+            })
+                .then(response => response.json())
+                .then(beds => {
+                    beds.forEach(bed => {
+                        const option = document.createElement('option');
+                        option.value = bed.bed_id;
+                        option.textContent = bed.bed_id;
+                        bedSelect.appendChild(option);
+                    });
+                });
         }
 
         let currentStep = 1;
@@ -494,11 +534,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             showStep(currentStep);
 
-            // If department is pre-selected, update programs and pre-select program
             const deptSelect = document.getElementById('department');
             if (deptSelect && deptSelect.value) {
                 updatePrograms();
-
                 const selectedProgram = "<?= $data['program'] ?? '' ?>";
                 if (selectedProgram) {
                     const programSelect = document.getElementById('program');
@@ -506,20 +544,18 @@
                 }
             }
 
+            populateRooms();
             updateBeds();
 
-            // Event listeners
             const roomSelect = document.getElementById('room_id');
             if (roomSelect) {
                 roomSelect.addEventListener('change', updateBeds);
             }
 
-            // Update programs when department changes
             if (deptSelect) {
                 deptSelect.addEventListener('change', updatePrograms);
             }
 
-            // Validate step 2 on form submit
             const form = document.getElementById('leaseForm');
             if (form) {
                 form.addEventListener('submit', e => {
@@ -528,33 +564,31 @@
                     }
                 });
             }
-        });
 
-        document.addEventListener("DOMContentLoaded", function() {
+            // Sidebar toggling
             const burgerBtn = document.getElementById('burger-btn');
             const sidebar = document.querySelector('.sidebar');
             const overlay = document.getElementById('overlay');
 
-            burgerBtn.addEventListener('click', function() {
+            burgerBtn.addEventListener('click', function () {
                 sidebar.classList.add('active');
                 overlay.style.display = 'block';
             });
 
-            overlay.addEventListener('click', function() {
+            overlay.addEventListener('click', function () {
                 sidebar.classList.remove('active');
                 overlay.style.display = 'none';
             });
 
-            // Optional: close sidebar on ESC key
-            document.addEventListener('keydown', function(e) {
+            document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') {
                     sidebar.classList.remove('active');
                     overlay.style.display = 'none';
                 }
             });
         });
-
     </script>
+
 
 </body>
 </html>
