@@ -1,5 +1,5 @@
 <?php
-require_once '../landlord_session.php';
+//require_once '../landlord_session.php';
 ?>
 
 <!DOCTYPE html>

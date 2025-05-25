@@ -1,5 +1,5 @@
 <?php
-require_once '../student_session.php';
+//require_once '../student_session.php';
 include '../dbconn.php'; // Include dbconn first
 include 'actions_payments/view.php';
 // Then include the logic

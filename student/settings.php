@@ -1,5 +1,5 @@
 <?php
-require_once '../student_session.php';
+//require_once '../student_session.php';
 include '../dbconn.php';
 
 $show_success_modal = false;

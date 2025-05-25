@@ -1,6 +1,6 @@
 <?php
 global $conn;
-require_once '../landlord_session.php';
+//require_once '../landlord_session.php';
 include '../dbconn.php';
 
 $sql = "SELECT room_id, room_numOfBeds, room_occupiedBeds FROM room";

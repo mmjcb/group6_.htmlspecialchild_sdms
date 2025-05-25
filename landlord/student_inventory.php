@@ -1,7 +1,7 @@
 <?php
 include '../dbconn.php';
 
-$stmt = $conn->prepare("
+$stmt = $GLOBALS['conn']->prepare("
     SELECT 
         s.student_id, 
         s.first_name, 
