@@ -25,3 +25,27 @@ overlay.addEventListener('click', () => {
     sidebar.classList.remove('open');
     overlay.classList.add('hidden');
 });
+
+// Open modal and inject student ID
+document.addEventListener('click', function (e) {
+    if (e.target.closest('.delete-btn')) {
+        const btn = e.target.closest('.delete-btn');
+        const studentId = btn.dataset.id;
+        document.getElementById('deleteStudentId').value = studentId;
+        document.getElementById('deleteModal').classList.remove('hidden');
+        overlay.classList.remove('hidden');
+    }
+});
+
+// Cancel modal
+document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+    document.getElementById('deleteModal').classList.add('hidden');
+    overlay.classList.add('hidden');
+});
+
+// Also hide modal if overlay is clicked (optional UX)
+overlay.addEventListener('click', () => {
+    document.getElementById('deleteModal').classList.add('hidden');
+    overlay.classList.add('hidden');
+    sidebar.classList.remove('open'); // keep existing sidebar behavior
+});

@@ -3,13 +3,11 @@ body, html {
     padding: 0;
     font-family: 'Poppins', sans-serif;
     height: 100%;
-    background-color: #e9ecf1;
 }
 
 .layout {
     display: flex;
     height: 100vh;
-    background-color: transparent;
 }
 
 .sidebar {
@@ -22,8 +20,6 @@ body, html {
     align-items: center;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
-    box-shadow: 8px 0 20px rgba(0, 0, 0, 0.15);
-    z-index: 10;
 }
 
 .sidebar .logo {
