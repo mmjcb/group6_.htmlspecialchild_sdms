@@ -1,4 +1,4 @@
-// Live search functionality
+// Live search
 document.getElementById("search-input").addEventListener("keyup", function () {
     const keyword = this.value;
     const xhr = new XMLHttpRequest();
@@ -13,7 +13,7 @@ document.getElementById("search-input").addEventListener("keyup", function () {
 
 // Sidebar burger menu toggle
 const burgerBtn = document.getElementById('burgerBtn');
-const sidebar = document.querySelector('.sidebar');
+const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
 burgerBtn.addEventListener('click', () => {
@@ -24,12 +24,24 @@ burgerBtn.addEventListener('click', () => {
 overlay.addEventListener('click', () => {
     sidebar.classList.remove('open');
     overlay.classList.add('hidden');
+
+    // If modal is open, close it too
+    const modal = document.getElementById('deleteModal');
+    if (modal) modal.classList.add('hidden');
 });
 
-// Open modal and inject student ID
+// Modal logic (if modal exists)
+const cancelBtn = document.getElementById('cancelDeleteBtn');
+if (cancelBtn) {
+    cancelBtn.addEventListener('click', () => {
+        document.getElementById('deleteModal').classList.add('hidden');
+        overlay.classList.add('hidden');
+    });
+}
+
 document.addEventListener('click', function (e) {
-    if (e.target.closest('.delete-btn')) {
-        const btn = e.target.closest('.delete-btn');
+    const btn = e.target.closest('.delete-btn');
+    if (btn) {
         const studentId = btn.dataset.id;
         document.getElementById('deleteStudentId').value = studentId;
         document.getElementById('deleteModal').classList.remove('hidden');
@@ -37,15 +49,31 @@ document.addEventListener('click', function (e) {
     }
 });
 
-// Cancel modal
-document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
-    document.getElementById('deleteModal').classList.add('hidden');
-    overlay.classList.add('hidden');
-});
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("deleteModal");
+    const studentIdInput = document.getElementById("deleteStudentId");
+    const deleteMessage = document.getElementById("deleteMessage");
+    const cancelBtn = modal.querySelector(".cancel-btn");
 
-// Also hide modal if overlay is clicked (optional UX)
-overlay.addEventListener('click', () => {
-    document.getElementById('deleteModal').classList.add('hidden');
-    overlay.classList.add('hidden');
-    sidebar.classList.remove('open'); // keep existing sidebar behavior
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const id = this.getAttribute("data-id");
+            const name = this.getAttribute("data-name");
+            studentIdInput.value = id;
+            deleteMessage.textContent = `Are you sure you want to delete ${name}?`;
+            modal.classList.remove("hidden");
+        });
+    });
+
+    cancelBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+    });
+
+    // Optional: close modal on ESC
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            modal.classList.add("hidden");
+        }
+    });
 });

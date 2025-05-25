@@ -1,6 +1,5 @@
 <?php
 global $conn;
-//require_once '../landlord_session.php';
 include '../dbconn.php';
 
 $sql = "SELECT room_id, room_numOfBeds, room_occupiedBeds FROM room";
@@ -24,7 +23,8 @@ if ($rows) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CTRL+Room</title>
-    <link rel="stylesheet" href="css/room.css" />
+    <link rel="stylesheet" href="css/room.css"/>
+    <script src="js/room_inventory.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
@@ -43,7 +43,6 @@ if ($rows) {
 
     <div class="main-content">
         <div class="div2">
-            <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" /> -->
             <h2>Manage Rooms</h2>
             <button id="burger-btn" class="burger-btn" aria-label="Toggle sidebar">&#9776;</button>
         </div>
@@ -53,10 +52,10 @@ if ($rows) {
         <div class="header-bar">
             <div class="search-bar">
                 <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search by Room ID..."
-                        aria-label="Search room by ID"
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by Room ID..."
+                    aria-label="Search room by ID"
                 />
                 <select id="filterSelect" aria-label="Filter rooms">
                     <option value="all">All Rooms</option>
@@ -72,16 +71,27 @@ if ($rows) {
                      data-name="<?= strtolower(htmlspecialchars($room['name'])) ?>"
                      data-available="<?= $room['room_vacantBeds'] > 0 ? 'yes' : 'no' ?>"
                      data-occupied="<?= $room['room_occupiedBeds'] > 0 ? 'yes' : 'no' ?>">
-                    <h2>Room <?= htmlspecialchars($room['name']) ?></h2> <a class="actions" href='../landlord/views_bed/view.php?room_id=<?= urlencode($room['room_id']) ?>' class="actionsbuttons" title="View"><i class="fa fa-eye"></i></a>
+                    <h2>ROOM <?= htmlspecialchars($room['name']) ?>
+                        <button class="actionsbuttons view-btn"
+                                data-room-id="<?= htmlspecialchars($room['room_id']) ?>"
+                                title="View Beds"
+                                style="margin-left: 10px;">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </h2>
                     <p>Total Beds: <strong><?= htmlspecialchars($room['room_numOfBeds']) ?></strong></p>
-                    <p>Occupied Beds: <strong><?= htmlspecialchars($room['room_occupiedBeds']) ?></p></strong>
-                    <p>Vacant Beds: <strong><?= htmlspecialchars($room['room_vacantBeds']) ?></p></strong>
+                    <p>Occupied Beds: <strong><?= htmlspecialchars($room['room_occupiedBeds']) ?></strong></p>
+                    <p>Vacant Beds: <strong><?= htmlspecialchars($room['room_vacantBeds']) ?></strong></p>
                 </div>
             <?php endforeach; ?>
         </div>
     </div>
 </div>
-
-<script src="js/room_inventory.js"></script>
+<div id="bedModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div id="modal-body"></div>
+    </div>
+</div>
 </body>
 </html>

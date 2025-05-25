@@ -70,3 +70,4 @@ $student['payments'] = $payments;
 $student['lease_start'] = $start;
 $student['lease_end'] = $end;
 return $student;
+?>

@@ -45,7 +45,7 @@ $students = $stmt->fetchAll();
 <body>
 
 <div class="layout">
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
         <img src="/images/ctrlroom l.png" alt="logo" class="logo" />
         <ul>
             <li><a href="dashboard.php">Dashboard</a></li>
@@ -59,7 +59,6 @@ $students = $stmt->fetchAll();
 
     <div class="main-content">
         <div class="div2">
-            <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" /> -->
             <h2>Student Inventory</h2>
             <button class="burger-btn" id="burgerBtn" aria-label="Menu">
                 <i class="fa fa-bars"></i>
@@ -73,12 +72,15 @@ $students = $stmt->fetchAll();
                 <div class="search-bar">
                     <input type="text" id="search-input" placeholder="Search Student..." aria-label="Search student" />
                 </div>
-                <form class="sort-form" id="sortForm">
-                    <select id="sortSelect" aria-label="Sort students">
-                        <option value="">Sort by</option>
-                        <option value="name">Name (A-Z)</option>
-                        <option value="room">Room ID</option>
-                        <option value="lease">Lease ID</option>
+                <form class="sort-form" id="sortForm" method="post">
+                    <select id="sortSelect" name="sort" onchange="document.getElementById('sortForm').submit();">
+                        <option disabled selected>Sort by</option>
+                        <option value="name_asc" <?= $sort === 'name_asc' ? 'selected' : '' ?>>Name (A-Z)</option>
+                        <option value="name_desc" <?= $sort === 'name_desc' ? 'selected' : '' ?>>Name (Z-A)</option>
+                        <option value="room_asc" <?= $sort === 'room_asc' ? 'selected' : '' ?>>Room (Low to High)</option>
+                        <option value="room_desc" <?= $sort === 'room_desc' ? 'selected' : '' ?>>Room (High to Low)</option>
+                        <option value="lease_asc" <?= $sort === 'lease_asc' ? 'selected' : '' ?>>Lease (Low to High)</option>
+                        <option value="lease_desc" <?= $sort === 'lease_desc' ? 'selected' : '' ?>>Lease (High to Low)</option>
                     </select>
                 </form>
             </div>
@@ -87,45 +89,52 @@ $students = $stmt->fetchAll();
             </a>
         </div>
 
-
         <table>
             <thead>
-            <tr>
-                <th>Room ID</th>
-                <th>Student ID</th>
-                <th>Student Name</th>
-                <th>Lease ID</th>
-                <th>Actions</th>
-            </tr>
+                <tr>
+                    <th>Room ID</th>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Lease ID</th>
+                    <th>Actions</th>
+                </tr>
             </thead>
             <tbody id="student-table-body">
-            <?php foreach ($students as $student): ?>
-                <tr>
-                    <td data-label="Room ID"><?= htmlspecialchars($student['room_id']) ?></td>
-                    <td data-label="Student ID"><?= htmlspecialchars($student['student_id']) ?></td>
-                    <td data-label="Student Name"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
-                    <td data-label="Lease ID"><?= htmlspecialchars($student['lease_id']) ?></td>
-                    <td data-label="Actions" class="action-buttons">
-                        <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View">
-                            <i class="fa-solid fa-eye"></i>
-                        </a>
-                        <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </a>
-                        <form action="actions_student/delete.php" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
-                            <input type="hidden" name="id" value="<?= htmlspecialchars($student['student_id']) ?>">
-                            <button type="submit" title="Delete">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </form>
-
-                    </td>
-                </tr>
-            <?php endforeach; ?>
+                <?php foreach ($students as $student): ?>
+                    <tr>
+                        <td data-label="Room ID"><?= htmlspecialchars($student['room_id']) ?></td>
+                        <td data-label="Student ID"><?= htmlspecialchars($student['student_id']) ?></td>
+                        <td data-label="Student Name"><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></td>
+                        <td data-label="Lease ID"><?= htmlspecialchars($student['lease_id']) ?></td>
+                        <td data-label="Actions" class="action-buttons">
+                            <a href="views_student/view.php?id=<?= urlencode($student['student_id']) ?>" title="View"><i class="fa-solid fa-eye"></i></a>
+                            <a href="views_student/edit.php?id=<?= urlencode($student['student_id']) ?>" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <a href="#" class="delete-btn" data-id="<?= htmlspecialchars($student['student_id']) ?>" data-name="<?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?>"
+                                title="Delete"><i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>
+
+    <div id="deleteModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h3>Confirm Deletion</h3>
+        <p id="deleteMessage">Are you sure you want to delete this student?</p>
+        <form action="actions_student/delete.php" method="POST">
+            <input type="hidden" name="id" id="deleteStudentId">
+            <div class="modal-buttons">
+                <button type="submit" class="confirm-btn">Delete</button>
+                <button type="button" class="cancel-btn">Cancel</button>
+            </div>
+        </form>
+    </div>
 </div>
+
+</div>
+
 
 <script src="js/student_inventory.js"></script>
 </body>

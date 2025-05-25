@@ -1,10 +1,10 @@
 <?php
 global $conn;
-include '../../dbconn.php'; // adjust path as needed
+include '../../dbconn.php'; 
 
 $room_id = $_GET['room_id'] ?? '';
 if (!$room_id) {
-    echo "<p>No room_id provided.</p>";
+    echo "<p class='error'>No room ID provided.</p>";
     exit;
 }
 
@@ -17,30 +17,34 @@ $beds = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <html>
 <head>
     <title>View Beds</title>
+    <link rel="stylesheet" href="css/room.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 </head>
 <body>
 
-<h3>Room: <?= htmlspecialchars($room_id) ?></h3>
+<h2>ROOM <?= htmlspecialchars($room_id) ?></h2>
 
 <?php if (empty($beds)): ?>
-    <p>No beds found for this room.</p>
+    <p class="error">No beds found for this room.</p>
 <?php else: ?>
-    <table border="1" cellpadding="5" cellspacing="0">
-        <thead>
-        <tr>
-            <th>Bed Number</th>
-            <th>Bed Status</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($beds as $bed): ?>
-            <tr>
-                <td><?= htmlspecialchars($bed['bed_id']) ?></td>
-                <td><?= htmlspecialchars($bed['bed_status']) ?></td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+    <div class="table-container">
+        <table id="modal-beds-table" aria-label="Beds for Room <?= htmlspecialchars($room_id) ?>">
+            <thead>
+                <tr>
+                    <th scope="col">Bed Number</th>
+                    <th scope="col">Bed Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($beds as $bed): ?>
+                    <tr>
+                        <td data-label="Bed Number"><?= htmlspecialchars($bed['bed_id']) ?></td>
+                        <td data-label="Bed Status"><?= htmlspecialchars($bed['bed_status']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 <?php endif; ?>
 
 </body>

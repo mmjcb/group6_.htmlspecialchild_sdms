@@ -3,23 +3,26 @@ body, html {
     padding: 0;
     font-family: 'Poppins', sans-serif;
     height: 100%;
+    background-color: #f5f7fa;
 }
 
 .layout {
     display: flex;
     height: 100vh;
+    overflow-x: hidden; /* prevent horizontal overflow */
 }
 
+/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
-    background-color: #ffffff;
-    color: #000000;
+    background: #fff;
     padding: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 6px 0 18px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-top-right-radius: 20px;
-    border-bottom-right-radius: 20px;
 }
 
 .sidebar .logo {
@@ -28,22 +31,20 @@ body, html {
 }
 
 .sidebar ul {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
     width: 100%;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
-    cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
     font-weight: 500;
-    font-size: 16px;
 }
 
 .sidebar ul li:hover {
-    background-color: #e3e3e3;
+    background: #e3e3e3;
 }
 
 .sidebar ul li a {
@@ -52,8 +53,238 @@ body, html {
     display: block;
 }
 
-.sidebar ul li.active, 
 .sidebar ul li a.active {
-    background-color: #d3d3d3;
+    background: #d3d3d3;
+    font-weight: bold;
+}
+
+.burger-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    max-width: 100vw; /* prevent overflow on mobile */
+}
+
+.div2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.div2 img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* BURGER BUTTON */
+.burger-btn {
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: #333;
+    cursor: pointer;
+    display: none;
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 500;
+    display: none;
+}
+
+.content h3 {
+    margin-top: 40px;
     font-weight: 700;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 6px;
+    color: #000000;
+}
+
+.content {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.field {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.field label {
+    flex: 0 0 160px; /* fixed width */
+    font-weight: 600;
+    color: #000000;
+}
+
+.field .value {
+    flex: 1;
+    font-size: 1.1rem;
+    color: #000000;
+}
+
+.payment-history {
+    list-style-type: disc;
+    margin-left: 20px;
+    margin-bottom: 40px;
+    color: #000000;
+    font-size: 1rem;
+}
+
+.payment-history li {
+    margin-bottom: 8px;
+}
+
+/* TABLE STYLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+}
+
+th {
+    background: #f0f0f0;
+    font-weight: bold;
+}
+
+tr:hover {
+    background: #f9f9f9;
+}
+
+/* HEADINGS */
+h2 {
+    margin-top: 30px;
+    color: #000000;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* RESPONSIVE MOBILE */
+@media screen and (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+        position: relative;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 200px;
+        height: 100vh;
+        z-index: 999;
+        background: #fff;
+        transition: right 0.3s ease;
+        padding: 20px;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        border-radius: 0;
+    }
+
+    .sidebar.open {
+        right: 0;
+    }
+
+    .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 998;
+    }
+
+    .overlay.active {
+        display: block;
+    }
+
+    .burger-btn {
+        display: inline-block;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: auto;
+    }
+
+    .main-content {
+        padding: 15px 15px;
+        margin-left: 0;
+        margin-right: 0;
+        width: auto;
+        max-width: none;
+    }
+
+    table {
+        width: 100%;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        display: block;
+        margin-bottom: 1.5rem;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        padding: 10px 15px;
+    }
+
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        font-size: 14px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+
+    tbody td:last-child {
+        border-bottom: none;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #333;
+        flex-basis: 45%;
+        max-width: 45%;
+        word-break: break-word;
+    }
 }
