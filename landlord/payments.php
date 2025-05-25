@@ -88,11 +88,11 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
                         <label for="payment_date">Payment Date:</label>
                         <input type="date" name="payment_date" required>
 
-                        <label for="payment_method">Payment Method:</label>
-                        <select name="payment_method" required>
-                            <option value="cash">Cash</option>
-                            <option value="online">Online</option>
-                        </select>
+<!--                        <label for="payment_method">Payment Method:</label>-->
+<!--                        <select name="payment_method" required>-->
+<!--                            <option value="cash">Cash</option>-->
+<!--                            <option value="online">Online</option>-->
+<!--                        </select>-->
 
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
