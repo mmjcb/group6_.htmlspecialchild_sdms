@@ -156,7 +156,7 @@ try {
     // Commit transaction
     $conn->commit();
 
-    header("Location: ../../views/student_inventory.php");
+    header("Location: ../student_inventory.php");
     exit();
 
 } catch (Exception $e) {

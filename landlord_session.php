@@ -27,7 +27,7 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) >
     // Session expired due to inactivity
     session_unset();
     session_destroy();
-    header("Location: ../lnldlogin.php?timeout=1");
+    header("Location: ladnlord/lnldlogin.php?timeout=1");
     exit();
 }
 

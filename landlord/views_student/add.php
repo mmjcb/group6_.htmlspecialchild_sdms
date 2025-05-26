@@ -22,8 +22,6 @@ if ($action === 'getBeds') {
     echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
     exit;
 }
-
-$showSuccessModal = isset($_GET['success']) && $_GET['success'] == '1';
 ?>
 
 
@@ -263,32 +261,11 @@ $showSuccessModal = isset($_GET['success']) && $_GET['success'] == '1';
             </div>
         </form>
     </div>
-
-    <div id="successModal" class="modal-overlay">
-    <div class="modal-box">
-        <h2>Success</h2>
-        <p>Student added successfully!</p>
-    </div>
-    </div>
-
     <script>
         const selectedProgram = <?= json_encode($data['program'] ?? '') ?>;
-        
-        const showSuccessModal = <?= json_encode($showSuccessModal) ?>;
-
-        document.addEventListener('DOMContentLoaded', () => {
-            if (showSuccessModal) {
-            const modal = document.getElementById('successModal');
-            modal.classList.add('active');
-
-            setTimeout(() => {
-                modal.classList.remove('active');
-                window.location.href = '../student_inventory.php';
-            }, 3000); // Auto-hide after 3 seconds
-            }
-        });
     </script>
     <script src="../js/add.js"></script>
+
 
 </body>
 </html>
