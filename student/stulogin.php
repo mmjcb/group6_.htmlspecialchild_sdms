@@ -160,49 +160,6 @@ setcookie('remember_token_student', '', [
     <title>CTRL+Room | Student Log In</title>
     <link rel="stylesheet" href="css/studentlogin.css" />
     <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
-    <style>
-        /* Modal styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0; top: 0; width: 100%; height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.5);
-        }
-        .modal-content {
-            background: #fff;
-            margin: 10% auto;
-            padding: 20px;
-            border-radius: 6px;
-            max-width: 400px;
-            position: relative;
-        }
-        .close-btn {
-            position: absolute;
-            top: 10px; right: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
-        .error-message {
-            color: red;
-            margin-top: 6px;
-        }
-        .success-message {
-            color: green;
-            margin-top: 6px;
-        }
-        .hidden {
-            display: none;
-        }
-        .login-container img {
-            max-width: 180px;
-            margin-bottom: 15px;
-        }
-    </style>
 </head>
 <body>
 <div class="login-container">
@@ -264,8 +221,10 @@ setcookie('remember_token_student', '', [
             <p>Please enter your email address (for verification):</p>
             <input type="email" id="fp_email" placeholder="Email address" />
             <p class="error-message" id="step2_error"></p>
+            <div class="button-row">
             <button id="step2_back">Back</button>
             <button id="step2_next">Verify Email</button>
+            </div>
         </div>
 
         <div id="step3" class="step hidden">
@@ -274,8 +233,10 @@ setcookie('remember_token_student', '', [
             <input type="password" id="fp_confirm_password" placeholder="Confirm password" />
             <p class="error-message" id="step3_error"></p>
             <p class="success-message" id="step3_success"></p>
+            <div class="button-row">
             <button id="step3_back">Back</button>
             <button id="step3_reset">Reset Password</button>
+            </div>
         </div>
     </div>
 </div>

@@ -5,8 +5,14 @@
 // $password = "";
 // $dbname = "sdms_database2";
 
+//port ni michelle kag ni frich
+// $servername = "localhost";
+// $username = "root";
+// $password = "";
+// $dbname = "sdms_database";
+
 //port ni mj
-$servername = "localhost";
+$servername = "localhost:3307";
 $username = "root";
 $password = "";
 $dbname = "sdms_database";
