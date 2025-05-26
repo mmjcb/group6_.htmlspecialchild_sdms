@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
 body {
     margin: 0;
     padding: 0;
@@ -113,8 +115,6 @@ input[type="submit"]:hover {
     background-color: #000000;
     color: #ffffff;
 }
-
-
 
         .modal {
             display: none;
