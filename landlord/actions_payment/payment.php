@@ -4,10 +4,10 @@ session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check CSRF token
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        echo "<script>alert('Invalid CSRF token.'); window.history.back();</script>";
-        exit();
-    }
+//    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+//        echo "<script>alert('Invalid CSRF token.'); window.history.back();</script>";
+//        exit();
+//    }
 
     // Sanitize inputs (same as before)
     $lease_id = filter_input(INPUT_POST, 'lease_id', FILTER_SANITIZE_NUMBER_INT);
@@ -15,13 +15,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $payment_date = filter_input(INPUT_POST, 'payment_date', FILTER_SANITIZE_STRING);
     $payment_method = filter_input(INPUT_POST, 'payment_method', FILTER_SANITIZE_STRING);
 
-    if ($lease_id && $payment_amount !== false && !empty($payment_date) && !empty($payment_method)) {
+    if ($lease_id && $payment_amount !== false && !empty($payment_date)) {
         try {
             $conn->beginTransaction();
 
             // Insert payment
-            $stmt = $conn->prepare("INSERT INTO payment (lease_id, payment_date, payment_amount, payment_method) VALUES (?, ?, ?, ?)");
-            $stmt->execute([$lease_id, $payment_date, $payment_amount, $payment_method]);
+            $stmt = $conn->prepare("INSERT INTO payment (lease_id, payment_date, payment_amount) VALUES (?, ?, ?)");
+            $stmt->execute([$lease_id, $payment_date, $payment_amount]);
 
             // Mark due as paid
             $updateDue = $conn->prepare("UPDATE monthly_due SET status = 'paid' WHERE lease_id = ? AND due_date <= ? AND status = 'unpaid'");

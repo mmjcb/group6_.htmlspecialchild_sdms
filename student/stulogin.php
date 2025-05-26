@@ -138,14 +138,14 @@ if (empty($_SESSION['user_id']) && isset($_COOKIE['remember_token_student'])) {
 }
 
 
-    // Clear invalid token cookie
-    setcookie('remember_token_student', '', [
-        'expires' => time() - 3600,
-        'path' => '/',
-        'httponly' => true,
-        'secure' => isset($_SERVER['HTTPS']),
-        'samesite' => 'Strict'
-    ]);
+// Clear invalid token cookie
+setcookie('remember_token_student', '', [
+    'expires' => time() - 3600,
+    'path' => '/',
+    'httponly' => true,
+    'secure' => isset($_SERVER['HTTPS']),
+    'samesite' => 'Strict'
+]);
 
 
 ?>

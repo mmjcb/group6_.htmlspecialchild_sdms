@@ -6,7 +6,7 @@
 // $dbname = "sdms_database2";
 
 //port ni mj
-$servername = "localhost:3307";
+$servername = "localhost";
 $username = "root";
 $password = "";
 $dbname = "sdms_database";

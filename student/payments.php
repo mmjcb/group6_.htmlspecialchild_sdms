@@ -1,6 +1,6 @@
 <?php
 include '../dbconn.php';
-//require_once '../student_session.php';
+require_once '../student_session.php';
 
 // Fetch payment history for logged-in student only
 try {
