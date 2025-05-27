@@ -1,5 +1,5 @@
 <?php
-require_once '../student_session.php';
+//require_once '../student_session.php';
 include '../dbconn.php';
 include 'actions_payments/view.php';
 
@@ -91,6 +91,7 @@ include 'actions_payments/view.php';
                     <th>Status</th>
                     <th>Running Balance</th>
                 </tr>
+
                 <?php
                 $running_balance = 0;
                 $current = clone $start;

@@ -1,5 +1,5 @@
 <?php
-require_once '../student_session.php';
+//require_once '../student_session.php';
 include '../dbconn.php';
 
 $show_success_modal = false;
@@ -13,17 +13,20 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CTRL+Room</title>
-    <link rel="stylesheet" href="css/settings.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+    <link rel="stylesheet" href="css/settings.css" />
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
 </head>
-
+<body>
 <div class="layout">
     <div class="sidebar">
-        <img src="/images/ctrlroom l.png" alt="logo" class="logo">
+        <img src="/images/ctrlroom l.png" alt="logo" class="logo" />
         <ul>
             <li><a href="dashboard.php">Dashboard</a></li>
             <li><a href="payments.php">Payments</a></li>
@@ -34,27 +37,29 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
 
     <div class="main-content">
         <div class="div2">
-            <h2>Settings</h2>
+            <h2><i class="fa-solid fa-gear"></i> Settings</h2>
         </div>
 
         <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
         <div class="div3">
-            <div class="settings-card-item"><i class="fa-solid fa-bell"></i><strong>Notifications</strong></a>
+            <!-- Notifications -->
+            <div class="settings-card-item">
+                <i class="fa-solid fa-bell"></i><strong>Notifications</strong>
                 <form id="notificationForm" method="POST" action="save_notifications.php">
                     <div class="notification-option">
                         <label for="email">Email Notifications</label>
-                        <input type="checkbox" id="email" name="email">
+                        <input type="checkbox" id="email" name="email" />
                     </div>
 
                     <div class="notification-option">
                         <label for="sms">SMS Notifications</label>
-                        <input type="checkbox" id="sms" name="sms">
+                        <input type="checkbox" id="sms" name="sms" />
                     </div>
 
                     <div class="notification-option">
                         <label for="app">In-App Notifications</label>
-                        <input type="checkbox" id="inapp" name="app">
+                        <input type="checkbox" id="inapp" name="app" />
                     </div>
 
                     <div class="button-wrapper">
@@ -64,7 +69,109 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
                     </div>
                 </form>
             </div>
-            <div class="settings-card-item"><i class="fa-solid fa-credit-card"></i><strong>Payment Settings</strong></a></div>
+
+            <!-- Payment Settings -->
+            <div class="settings-card-item">
+                <i class="fa-solid fa-credit-card"></i><strong>Payment Settings</strong>
+
+                <div style="margin-top:30px; margin-left: 35px;">
+                    <button id="openSetupModalBtn" class="setup-btn" type="button">
+                        Setup Payment Account
+                    </button>
+                </div>
+
+                <div id="setupAccountModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close" id="closeSetupModal">&times;</span>
+                        <h3>Setup Payment Account</h3>
+
+                        <form id="setupAccountForm" method="POST" action="save_payment_account.php">
+                            <div class="modal-option" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                                <label for="modalPaymentMethod" style="font-weight: 600; text-align: center;">Payment Method</label>
+                                <select id="modalPaymentMethod" name="payment_method" required
+                                        style="padding: 8px; width: 100%; max-width: 300px; border-radius: 4px; border: 1px solid #ccc;">
+                                    <option value="" disabled selected>Select payment method</option>
+                                    <option value="credit_card">Credit Card</option>
+                                    <option value="debit_card">Debit Card</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="bank_transfer">Bank Transfer</option>
+                                    <option value="gcash">GCash</option>
+                                </select>
+                            </div>
+
+                            <div id="modalCardFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                                <label for="modalCardNumber" style="font-weight: 600;">Card Number</label>
+                                <input type="text" id="modalCardNumber" name="card_number" placeholder="Enter card number" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+
+                                <label for="modalExpiryDate" style="font-weight: 600;">Expiry Date</label>
+                                <input type="month" id="modalExpiryDate" name="expiry_date" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+
+                                <label for="modalCvv" style="font-weight: 600;">CVV</label>
+                                <input type="password" id="modalCvv" name="cvv" placeholder="CVV" maxlength="4" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+                            </div>
+
+                            <div id="modalPaypalFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                                <label for="modalPaypalEmail" style="font-weight: 600;">PayPal Email</label>
+                                <input type="email" id="modalPaypalEmail" name="paypal_email" placeholder="Enter your PayPal email" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+                            </div>
+
+                            <div id="modalBankTransferFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                                <label for="modalBankName" style="font-weight: 600;">Bank Name</label>
+                                <input type="text" id="modalBankName" name="bank_name" placeholder="Enter bank name" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+
+                                <label for="modalAccountNumber" style="font-weight: 600;">Account Number</label>
+                                <input type="text" id="modalAccountNumber" name="account_number" placeholder="Enter account number" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+                            </div>
+
+                            <div id="modalGcashFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                                <label for="modalGcashAccount" style="font-weight: 600;">GCash Account Number</label>
+                                <input type="text" id="modalGcashAccount" name="gcash_account" placeholder="Enter your GCash number" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
+                            </div>
+
+                            <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                                <button type="button" id="closeSetupBtn" class="save-btn" style="background-color: #dc3545; color: white;">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="save-btn" style="background-color: #28a745; color: white;">
+                                     Save Account
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Language Settings -->
+                    <div class="settings-card-item">
+                        <i class="fa-solid fa-language"></i><strong> Language Preference</strong>
+                        <form id="languageForm">
+                            <div class="notification-option">
+                                <label for="languageSelect">Choose Language:</label>
+                                <select id="languageSelect" name="language">
+                                    <!-- Will be dynamically populated -->
+                                </select>
+                            </div>
+                            <div class="button-wrapper">
+                                <button class="save-btn" type="submit">
+                                    Save Language
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+                <form id="paymentSettingsForm" method="POST" action="save_payment_settings.php" style="margin-top: 15px;">
+                    <div class="notification-option" style="justify-content: flex-start; gap: 10px;">
+                        <input type="checkbox" id="autoPay" name="auto_pay" style="width: auto; height: auto;" />
+                        <label for="autoPay" style="font-weight: 600; margin: 0;">Enable Auto Payment</label>
+                    </div>
+
+                    <div class="button-wrapper" style="margin-right: 0; margin-top: 10px;">
+                        <button class="save-btn" type="submit">
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
@@ -73,7 +180,10 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
 <div id="successModal" class="modal" style="display: none;">
     <div class="modal-content" style="text-align: center;">
         <span class="close" onclick="closeSuccessModal()">&times;</span>
-        <i class="fa-solid fa-circle-check" style="font-size: 90px; color: #28a745; margin-bottom: 10px;"></i>
+        <i
+                class="fa-solid fa-circle-check"
+                style="font-size: 90px; color: #28a745; margin-bottom: 10px;"
+        ></i>
         <h3>Preferences Saved!</h3>
         <p>Your notification preferences have been successfully updated.</p>
     </div>
@@ -83,13 +193,17 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
 <div id="errorModal" class="modal" style="display: none;">
     <div class="modal-content" style="text-align: center;">
         <span class="close" onclick="closeErrorModal()">&times;</span>
-        <i class="fa-solid fa-exclamation-triangle" style="font-size: 90px; color: #dc3545; margin-bottom: 10px;"></i>
+        <i
+                class="fa-solid fa-exclamation-triangle"
+                style="font-size: 90px; color: #dc3545; margin-bottom: 10px;"
+        ></i>
         <h3>Error!</h3>
         <p>You must select at least one notification option.</p>
     </div>
 </div>
 
 <script>
+    // NOTIFICATION PREFERENCE
     const burgerBtn = document.getElementById('burger-btn');
     const sidebar = document.querySelector('.sidebar');
     const overlay = document.getElementById('sidebar-overlay');
@@ -145,5 +259,123 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
             document.getElementById("errorModal").style.display = "block"; // Show error modal
         }
     });
+
+    // PAYMENT SETTINGS
+    const openSetupModalBtn = document.getElementById('openSetupModalBtn');
+    const setupAccountModal = document.getElementById('setupAccountModal');
+    const closeSetupModalSpan = document.getElementById('closeSetupModal');
+    const closeSetupBtn = document.getElementById('closeSetupBtn');
+
+    const paymentMethodSelect = document.getElementById('modalPaymentMethod');
+
+    const cardFields = document.getElementById('modalCardFields');
+    const paypalFields = document.getElementById('modalPaypalFields');
+    const bankFields = document.getElementById('modalBankTransferFields');
+    const gcashFields = document.getElementById('modalGcashFields');
+
+    function hideAllPaymentFields() {
+        cardFields.style.display = 'none';
+        paypalFields.style.display = 'none';
+        bankFields.style.display = 'none';
+        gcashFields.style.display = 'none';
+    }
+
+    function showFieldsForMethod(method) {
+        hideAllPaymentFields();
+        switch (method) {
+            case 'credit_card':
+            case 'debit_card':
+                cardFields.style.display = 'flex';
+                break;
+            case 'paypal':
+                paypalFields.style.display = 'flex';
+                break;
+            case 'bank_transfer':
+                bankFields.style.display = 'flex';
+                break;
+            case 'gcash':
+                gcashFields.style.display = 'flex';
+                break;
+            default:
+                // no fields shown
+                break;
+        }
+    }
+
+    openSetupModalBtn.addEventListener('click', () => {
+        setupAccountModal.style.display = 'block';
+    });
+
+    closeSetupModalSpan.addEventListener('click', () => {
+        setupAccountModal.style.display = 'none';
+        paymentMethodSelect.value = '';
+        hideAllPaymentFields();
+    });
+
+    closeSetupBtn.addEventListener('click', () => {
+        setupAccountModal.style.display = 'none';
+        paymentMethodSelect.value = '';
+        hideAllPaymentFields();
+    });
+
+    paymentMethodSelect.addEventListener('change', () => {
+        showFieldsForMethod(paymentMethodSelect.value);
+    });
+
+    // Also close modal when clicking outside modal content
+    window.addEventListener('click', (event) => {
+        if (event.target === setupAccountModal) {
+            setupAccountModal.style.display = 'none';
+            paymentMethodSelect.value = '';
+            hideAllPaymentFields();
+        }
+    });
+
+    //LANGUAGE SETTINGS
+    fetch("https://libretranslate.com/languages")
+    .then(response => response.json())
+    .then(data => {
+    const select = document.getElementById("languageSelect");
+    data.forEach(lang => {
+    const option = document.createElement("option");
+    option.value = lang.code;
+    option.textContent = lang.name;
+    select.appendChild(option);
+    });
+
+    // Optionally preselect saved language from session/localStorage
+    const savedLang = localStorage.getItem('preferredLanguage');
+    if (savedLang) {
+    select.value = savedLang;
+    }
+    });
+
+    // Save selected language
+    document.getElementById("languageForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const selectedLang = document.getElementById("languageSelect").value;
+
+    // Save to localStorage or send to backend
+    localStorage.setItem('preferredLanguage', selectedLang);
+
+    // Show a success message or modal
+    alert("Language preference saved!");
+    });
+
+    fetch("https://libretranslate.com/translate", {
+        method: "POST",
+        body: JSON.stringify({
+            q: "Hello world",
+            source: "en",
+            target: "es", // or user-selected
+            format: "text"
+        }),
+        headers: { "Content-Type": "application/json" }
+    })
+        .then(res => res.json())
+        .then(data => console.log(data.translatedText));
+
+
 </script>
+</body>
 </html>

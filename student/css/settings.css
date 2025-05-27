@@ -79,6 +79,11 @@ body, html {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+.div2 i {
+    font-size: 1.5rem;
+    margin-right: 15px;arg
+}
+
 .settings-card-item {
     background: #ffffff;
     border-radius: 8px;
@@ -107,7 +112,8 @@ body, html {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding-top: 10px;
+    padding-top: 40px;
+    margin-top: 40px;
 }
 
 .notification-option {
@@ -154,6 +160,26 @@ body, html {
 .save-btn:hover {
     background-color: #007bff;
     color: white;
+}
+
+.setup-btn {
+    padding: 8px 16px;
+    color: #fff;
+    border: 1px solid #000;
+    background-color: #000;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.setup-btn:hover {
+    border: 1px solid #000;
+    background: none;
+    color: #000;
 }
 
 .burger-btn {
@@ -205,60 +231,158 @@ body, html {
     }
 }
 
+/* Modal overlay */
 .modal {
-    display: none;
+    display: none; /* Hidden by default */
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
+    left: 0; top: 0;
     width: 100%;
     height: 100%;
-    overflow: auto;
+    overflow-y: auto;
     background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
 }
 
+/* Modal box */
 .modal-content {
     background-color: #fff;
-    margin: 12% auto;
-    padding: 30px 40px;
+    margin: 5% auto;
+    padding: 40px 50px; /* more padding */
     border-radius: 12px;
-    width: 350px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 500px; /* wider modal */
+    max-width: 95%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     position: relative;
-    text-align: center;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+    text-align: left;
 }
 
+.modal-option {
+    display: flex;
+    justify-content: space-between;
+    text-align: left;S
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 28px;
+    margin-top: 50px;
+}
+
+/* Close button */
 .modal-content .close {
     position: absolute;
-    top: 12px;
+    top: 14px;
     right: 16px;
-    color: #aaa;
     font-size: 28px;
-    font-weight: bold;
+    font-weight: 700;
+    color: #888;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: color 0.25s ease;
 }
 
 .modal-content .close:hover {
     color: #000;
 }
 
-.modal-content i.fa-circle-check {
-    color: #28a745;
-    font-size: 80px;
-    margin-bottom: 15px;
-}
-
+/* Modal header */
 .modal-content h3 {
     margin-top: 0;
-    margin-bottom: 10px;
-    color: #333;
+    margin-bottom: 15px;
     font-weight: 700;
+    font-size: 1.6rem;
+    color: #111;
+    text-align: center;
 }
 
-.modal-content p {
-    color: #555;
-    font-size: 16px;
-    line-height: 1.4;
+/* Modal labels and inputs */
+.modal-content label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 14px;
+    color: #333;
 }
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="password"],
+.modal-content input[type="month"],
+.modal-content select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1.5px solid #ccc;
+    font-size: 14px;
+}
+
+.modal-content input[type="text"]:focus,
+.modal-content input[type="email"]:focus,
+.modal-content input[type="password"]:focus,
+.modal-content input[type="month"]:focus,
+.modal-content select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.5);
+}
+
+/* Buttons container */
+.modal-content > div:last-child {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Cancel button */
+.modal-content button.save-btn:first-child {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.modal-content button.save-btn:first-child:hover {
+    background-color: #b02a37;
+}
+
+/* Save button */
+.modal-content button.save-btn:last-child {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.modal-content button.save-btn:last-child:hover {
+    background-color: #218838;
+}
+
+.modal-content i.fa-circle-check {
+    color: #28a745;
+    font-size: 72px;
+    margin-bottom: 15px;
+    display: block;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        width: 90%;
+        margin: 15% auto;
+        padding: 25px 20px;
+    }
+}
+

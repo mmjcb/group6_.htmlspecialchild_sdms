@@ -66,48 +66,58 @@ $end = isset($lease['lease_endDate']) ? new DateTime($lease['lease_endDate']) : 
         <div id="overlay" class="overlay"></div>
 
         <div class="content">
-            <h3>Personal Details</h3>
-            <p>Student ID</p>
-            <h2><?= htmlspecialchars($student['student_id']) ?></h2>
+            <div class="card">
+                <h3>Personal Details</h3>
+                <p>Student ID</p>
+                <h2><?= htmlspecialchars($student['student_id']) ?></h2>
 
-            <p>Student Name</p>
-            <h2><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></h2>
+                <p>Student Name</p>
+                <h2><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></h2>
 
-            <p>Address</p>
-            <h2><?= htmlspecialchars($student['address']) ?></h2>
+                <p>Address</p>
+                <h2><?= htmlspecialchars($student['address']) ?></h2>
 
-            <p>Contact Number</p>
-            <h2><?= htmlspecialchars($student['contact_number']) ?></h2>
+                <p>Contact Number</p>
+                <h2><?= htmlspecialchars($student['contact_number']) ?></h2>
 
-            <p>Email Address</p>
-            <h2><?= htmlspecialchars($student['email']) ?></h2>
+                <p>Email Address</p>
+                <h2><?= htmlspecialchars($student['email']) ?></h2>
 
-            <h3>Educational Details</h3>
-            <p>Department</p>
-            <h2><?= htmlspecialchars($student['department']) ?></h2>
+                <h3>Educational Details</h3>
+                <p>Department</p>
+                <h2><?= htmlspecialchars($student['department']) ?></h2>
 
-            <p>Program</p>
-            <h2><?= htmlspecialchars($student['program']) ?></h2>
+                <p>Program</p>
+                <h2><?= htmlspecialchars($student['program']) ?></h2>
 
-            <p>Year Level</p>
-            <h2><?= htmlspecialchars($student['year_level']) ?></h2>
+                <p>Year Level</p>
+                <h2><?= htmlspecialchars($student['year_level']) ?></h2>
+            </div>
 
-            <h3>Lease Agreement</h3>
-            <p>Lease ID</p>
-            <h2><?= htmlspecialchars($leaseId) ?></h2>
+            <div class="card-row">
+                <div class="card">
+                    <h3>Lease Agreement</h3>
+                    <p>Lease ID</p>
+                    <h2><?= htmlspecialchars($leaseId) ?></h2>
 
-            <p>Start Date</p>
-            <h2><?= $start ? $start->format('M d, Y') : 'N/A' ?></h2>
+                    <p>Start Date</p>
+                    <h2><?= $start ? $start->format('M d, Y') : 'N/A' ?></h2>
 
-            <p>End Date</p>
-            <h2><?= $end ? $end->format('M d, Y') : 'N/A' ?></h2>
+                    <p>End Date</p>
+                    <h2><?= $end ? $end->format('M d, Y') : 'N/A' ?></h2>
+                </div>
 
-            <h3>Room & Bed</h3>
-            <p>Room Number</p>
-            <h2><?= htmlspecialchars($room_id) ?></h2>
+                <div class="card">
+                    <h3>Room & Bed</h3>
+                    <p>Room Number</p>
+                    <h2><?= htmlspecialchars($room_id) ?></h2>
 
-            <p>Bed Number</p>
-            <h2><?= htmlspecialchars($bed_id) ?></h2>
+                    <p>Bed Number</p>
+                    <h2><?= htmlspecialchars($bed_id) ?></h2>
+                </div>
+            </div>
+
+            <button class="back-button" onclick="history.back()">← Back to Dashboard</button>
 
         </div>
     </div>
