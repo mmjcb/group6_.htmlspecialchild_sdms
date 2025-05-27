@@ -15,7 +15,7 @@ if (!isset($_SESSION['initiated'])) {
 
 // Check if landlord is logged in
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../lnldlogin.php");
+    header("Location: lnldlogin.php");
     exit();
 }
 
@@ -27,7 +27,7 @@ if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) >
     // Session expired due to inactivity
     session_unset();
     session_destroy();
-    header("Location: ladnlord/lnldlogin.php?timeout=1");
+    header("Location: landlord/lnldlogin.php?timeout=1");
     exit();
 }
 

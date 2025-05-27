@@ -2,7 +2,7 @@
 // Placeholder for database connection
 global $conn;
 include '../dbconn.php'; // Ensure this file connects to your database
-//require_once '../landlord_session.php';
+require_once '../landlord_session.php';
 
 // Generate CSRF token if not exists
 if (empty($_SESSION['csrf_token'])) {
@@ -62,75 +62,77 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
         <!-- ✅ Separated Payment Form (outside div2) -->
 
         <button class="add-btn" id="openPaymentModal">
-             Make a Payment
+            Make a Payment
         </button>
 
 
         <div id="paymentModal" class="payment-section modal">
 
             <div class="modal-content">
-                    <span class="close" id="closePaymentModal">&times;</span>
-                    <h2>Make a Payment</h2>
-                    <form action="actions_payment/payment.php" method="POST" class="payment-form">
-                        <label for="lease_id">Select Student:</label>
-                        <select name="lease_id" id="lease_id" required>
-                            <option value="">-- Select --</option>
-                            <?php foreach ($leases as $row): ?>
-                                <option value="<?= htmlspecialchars($row['lease_id']) ?>">
-                                    <?= htmlspecialchars($row['student_id'] . ' - ' . $row['first_name'] . ' ' . $row['last_name']) ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+                <span class="close" id="closePaymentModal">&times;</span>
+                <h2>Make a Payment</h2>
+                <form action="actions_payment/payment.php" method="POST" class="payment-form">
+                    <label for="lease_id">Select Student:</label>
+                    <select name="lease_id" id="lease_id" required>
+                        <option value="">-- Select --</option>
+                        <?php foreach ($leases as $row): ?>
+                            <option value="<?= htmlspecialchars($row['lease_id']) ?>">
+                                <?= htmlspecialchars($row['student_id'] . ' - ' . $row['first_name'] . ' ' . $row['last_name']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
 
-                        <label for="payment_amount">Payment Amount:</label>
-                        <input type="number" step="0.01" name="payment_amount" required>
+                    <label for="payment_amount">Payment Amount:</label>
+                    <input type="number" step="0.01" name="payment_amount" required>
 
-                        <label for="payment_date">Payment Date:</label>
-                        <input type="date" name="payment_date" required>
+                    <label for="payment_date">Payment Date:</label>
+                    <input type="date" name="payment_date" required>
 
-<!--                        <label for="payment_method">Payment Method:</label>-->
-<!--                        <select name="payment_method" required>-->
-<!--                            <option value="cash">Cash</option>-->
-<!--                            <option value="online">Online</option>-->
-<!--                        </select>-->
+                    <!--                        <label for="payment_method">Payment Method:</label>-->
+                    <!--                        <select name="payment_method" required>-->
+                    <!--                            <option value="cash">Cash</option>-->
+                    <!--                            <option value="online">Online</option>-->
+                    <!--                        </select>-->
 
-                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
-                        <button type="submit">Submit Payment</button>
-                    </form>
-                </div>
+                    <button type="submit">Submit Payment</button>
+                </form>
             </div>
-
-            <?php if (isset($_GET['success'])): ?>
-                <div class="alert-success">Payment was successfully recorded.</div>
-            <?php endif; ?>
-
-            <table class="payments-table">
-                <thead>
-                <tr>
-                    <th>Student</th>
-                    <th>Date</th>
-                    <th>Amount</th>
-                    <th>Method</th>
-                </tr>
-                </thead>
-                <tbody>
-                <?php if (count($payments) > 0): ?>
-                    <?php foreach ($payments as $payment): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($payment['first_name'] . ' ' . $payment['last_name']) ?></td>
-                            <td><?= htmlspecialchars($payment['payment_date']) ?></td>
-                            <td>₱<?= number_format($payment['payment_amount'], 2) ?></td>
-                            <td><?= htmlspecialchars(ucfirst($payment['payment_method'])) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <tr><td colspan="4">No payments recorded yet.</td></tr>
-                <?php endif; ?>
-                </tbody>
-            </table>
         </div>
+
+        <?php if (isset($_GET['success'])): ?>
+            <div class="alert-success">Payment was successfully recorded.</div>
+        <?php endif; ?>
+
+        <table class="payments-table">
+            <thead>
+            <tr>
+                <th>Payment ID</th>
+                <th>Student</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Method</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php if (count($payments) > 0): ?>
+                <?php foreach ($payments as $payment): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($payment['payment_id']) ?></td>
+                        <td><?= htmlspecialchars($payment['first_name'] . ' ' . $payment['last_name']) ?></td>
+                        <td><?= date('M d, Y', strtotime($payment['payment_date'])) ?></td>
+                        <td>₱<?= number_format($payment['payment_amount'], 2) ?></td>
+                        <td><?= htmlspecialchars(ucfirst($payment['payment_method'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr><td colspan="4">No payments recorded yet.</td></tr>
+            <?php endif; ?>
+            </tbody>
+        </table>
     </div>
+</div>
 
 </div>
 

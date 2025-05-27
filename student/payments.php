@@ -60,7 +60,7 @@ try {
             <?php foreach ($payments as $payment): ?>
                 <tr>
                     <td><?= htmlspecialchars($payment['payment_id']) ?></td>
-                    <td><?= htmlspecialchars($payment['payment_date']) ?></td>
+                    <td><?= date('M d, Y', strtotime($payment['payment_date'])) ?></td>
                     <td>₱<?= htmlspecialchars(number_format($payment['payment_amount'], 2)) ?></td>
                     <td><?= htmlspecialchars($payment['payment_method']) ?></td>
                 </tr>
