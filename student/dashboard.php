@@ -67,7 +67,7 @@ include 'actions_payments/view.php';
             <div class="card-body">
                 <?php
                 if (!empty($payments)) {
-                    $recent = $payments[0]; // Most recent payment (already sorted DESC)
+                    $recent = $payments[0];
                     echo (new DateTime($recent['payment_date']))->format('M d, Y') . " - ₱" . number_format($recent['payment_amount'], 2) . " via " . htmlspecialchars($recent['payment_method']);
                 } else {
                     echo "No payments made yet.";
