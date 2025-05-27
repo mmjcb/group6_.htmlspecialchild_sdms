@@ -189,6 +189,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>CTRL+Room | Landlord Log In</title>
     <link rel="stylesheet" href="css/landlordlogin.css" />
     <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
+    <style>
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 6px;
+            max-width: 400px;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        .error-message {
+            color: red;
+            margin-top: 6px;
+        }
+        .success-message {
+            color: green;
+            margin-top: 6px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
 <body>
 <div class="login-container">
@@ -250,11 +289,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>Please enter your email address (for verification):</p>
             <input type="email" id="fp_email" placeholder="Email address" />
             <p class="error-message" id="step2_error"></p>
-            <div class="button-row">
-                <button id="step2_back">Back</button>
-                <button id="step2_next">Verify Email</button>
-            </div>
-            
+            <button id="step2_back">Back</button>
+            <button id="step2_next">Verify Email</button>
         </div>
 
         <div id="step3" class="step hidden">
@@ -263,10 +299,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="password" id="fp_confirm_password" placeholder="Confirm password" />
             <p class="error-message" id="step3_error"></p>
             <p class="success-message" id="step3_success"></p>
-            <div class="button-row">
-                <button id="step3_back">Back</button>
-                <button id="step3_reset">Reset Password</button>
-            </div>
+            <button id="step3_back">Back</button>
+            <button id="step3_reset">Reset Password</button>
         </div>
     </div>
 </div>

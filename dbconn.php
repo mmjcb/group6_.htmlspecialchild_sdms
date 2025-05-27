@@ -1,9 +1,9 @@
 <?php
 // port ni jelliane
-// $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $dbname = "sdms_database2";
+//  $servername = "localhost";
+//  $username = "root";
+//  $password = "";
+//  $dbname = "sdms_database2";
 
 //port ni michelle kag ni frich
 // $servername = "localhost";

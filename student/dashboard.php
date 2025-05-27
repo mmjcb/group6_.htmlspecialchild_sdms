@@ -1,8 +1,8 @@
 <?php
 require_once '../student_session.php';
-include '../dbconn.php'; // Include dbconn first
+include '../dbconn.php';
 include 'actions_payments/view.php';
-// Then include the logic
+
 ?>
 
 <!DOCTYPE html>
@@ -42,9 +42,9 @@ include 'actions_payments/view.php';
                 <p>Room: <?= htmlspecialchars($roomNumber) ?></p>
                 <p>Bed: <?= htmlspecialchars($bedNumber) ?></p>
             </div>
-<!--            <div class="card-footer">-->
-<!--                <a href="">View History</a>-->
-<!--            </div>-->
+            <div class="card-footer">
+                <a href="view.php">View Info</a>
+            </div>
         </div>
 
         <div class="div4">
@@ -55,9 +55,9 @@ include 'actions_payments/view.php';
                 <p>Total Paid: Php <?= number_format($total_paid, 2) ?></p>
                 <p>Balance: Php <?= number_format($balance, 2) ?></p>
             </div>
-<!--            <div class="card-footer">-->
-<!--                <a href="payments.php">View History</a>-->
-<!--            </div>-->
+            <!--            <div class="card-footer">-->
+            <!--                <a href="payments.php">View History</a>-->
+            <!--            </div>-->
         </div>
 
         <div class="div5">
@@ -68,7 +68,7 @@ include 'actions_payments/view.php';
                 <?php
                 if (!empty($payments)) {
                     $recent = $payments[0]; // Most recent payment (already sorted DESC)
-                    echo htmlspecialchars($recent['payment_date']) . " - ₱" . number_format($recent['payment_amount'], 2) . " via " . htmlspecialchars($recent['payment_method']);
+                    echo (new DateTime($recent['payment_date']))->format('M d, Y') . " - ₱" . number_format($recent['payment_amount'], 2) . " via " . htmlspecialchars($recent['payment_method']);
                 } else {
                     echo "No payments made yet.";
                 }
@@ -85,9 +85,9 @@ include 'actions_payments/view.php';
                 <tr>
                     <th>Due Date</th>
                     <th>Amount Due</th>
-                    <th>Payment ID(s)</th>
+                    <th>Payment ID</th>
                     <th>Amount</th>
-                    <th>Date</th>
+                    <th>Date of Payment</th>
                     <th>Status</th>
                     <th>Running Balance</th>
                 </tr>
@@ -99,7 +99,10 @@ include 'actions_payments/view.php';
                 $remaining_payments = $payments;
 
                 while ($current <= $end) {
-                    $due_date_str = $current->format('Y-m') . "-01";
+                    $due_day = $start->format('d'); // get lease start day
+                    $due_date = DateTime::createFromFormat('Y-m-d', $current->format("Y-m") . "-$due_day");
+                    $due_date_str = $due_date->format('M d, Y');
+
                     $amount_due = $monthly_rent;
                     $paid_amount = 0;
                     $paid_amounts = "";
@@ -117,7 +120,7 @@ include 'actions_payments/view.php';
                         $remaining_payments[$key]['payment_amount'] -= $apply;
 
                         $paid_amounts .= "₱" . number_format($apply, 2) . "<br>";
-                        $paid_dates .= $payment['payment_date'] . "<br>";
+                        $paid_dates .= (new DateTime($payment['payment_date']))->format('M d, Y') . "<br>"; // ✅
                         $payment_ids .= "ID " . $payment['payment_id'] . "<br>";
                     }
 
@@ -145,8 +148,8 @@ include 'actions_payments/view.php';
             </table>
         </div>
 
-        </div>
     </div>
+</div>
 </div>
 
 <script src="js/dashboard.js"></script>
