@@ -1,11 +1,13 @@
 <?php
+
+global $conn;
 session_start();
 require_once '../dbconn.php';
 
-$inputId = ''; // Prevent "undefined variable" warning
-$passwordError = '';
 $idError = '';
+$passwordError = '';
 $showErrors = false;
+$inputId = '';
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

@@ -80,9 +80,13 @@ function sendSMS($to, $message) {
     curl_close($ch);
 }
 
-function sendInAppNotification($student_id, $message) {
+function sendInAppNotification($studentId, $message) {
     global $conn;
-    // Example:
-    // $stmt = $conn->prepare("INSERT INTO notifications (student_id, message, seen) VALUES (?, ?, 0)");
-    // $stmt->execute([$studentId, $message]);
+
+    try {
+        $stmt = $conn->prepare("INSERT INTO notifications (student_id, message, seen, sent_at) VALUES (?, ?, 0, NOW())");
+        $stmt->execute([$studentId, $message]);
+    } catch (PDOException $e) {
+        error_log('In-app notification error: ' . $e->getMessage());
+    }
 }
