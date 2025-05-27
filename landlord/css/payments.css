@@ -27,10 +27,6 @@ body, html {
     transition: right 0.3s ease;
 }
 
-.sidebar.open {
-    /* This will only apply in mobile via media query */
-}
-
 /* Logo */
 .sidebar .logo {
     width: 180px;
