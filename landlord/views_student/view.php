@@ -63,70 +63,80 @@ if (!$end instanceof DateTime) {
 
         <!-- Student Details -->
         <div class="content">
-            <h3>Personal Details</h3>
-            <p>Student ID</p>
-            <h2><?= htmlspecialchars($student['student_id']) ?></h2>
 
-            <p>Student Name</p>
-            <h2><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></h2>
+            <div class="card">
+                <h3>Personal Details</h3>
+                <p>Student ID</p>
+                <h2><?= htmlspecialchars($student['student_id']) ?></h2>
 
-            <p>Address</p>
-            <h2><?= htmlspecialchars($student['address']) ?></h2>
+                <p>Student Name</p>
+                <h2><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></h2>
 
-            <p>Contact Number</p>
-            <h2><?= htmlspecialchars($student['contact_number']) ?></h2>
+                <p>Address</p>
+                <h2><?= htmlspecialchars($student['address']) ?></h2>
 
-            <p>Email Address</p>
-            <h2><?= htmlspecialchars($student['email']) ?></h2>
+                <p>Contact Number</p>
+                <h2><?= htmlspecialchars($student['contact_number']) ?></h2>
 
-            <h3>Educational Details</h3>
-            <p>Department</p>
-            <h2><?= htmlspecialchars($student['department']) ?></h2>
+                <p>Email Address</p>
+                <h2><?= htmlspecialchars($student['email']) ?></h2>
 
-            <p>Program</p>
-            <h2><?= htmlspecialchars($student['program']) ?></h2>
+                <h3>Educational Details</h3>
+                <p>Department</p>
+                <h2><?= htmlspecialchars($student['department']) ?></h2>
 
-            <p>Year Level</p>
-            <h2><?= htmlspecialchars($student['year_level']) ?></h2>
+                <p>Program</p>
+                <h2><?= htmlspecialchars($student['program']) ?></h2>
 
-            <h3>Lease Agreement</h3>
-            <p>Lease ID</p>
-            <h2><?= htmlspecialchars($student['lease_id']) ?></h2>
+                <p>Year Level</p>
+                <h2><?= htmlspecialchars($student['year_level']) ?></h2>
+            </div>
 
-            <p>Start Date</p>
-            <h2><?= (new DateTime($student['lease_startDate']))->format('M d, Y') ?></h2>
+            <div class="card-row">
+                <div class="card">
+                    <h3>Lease Agreement</h3>
+                    <p>Lease ID</p>
+                    <h2><?= htmlspecialchars($student['lease_id']) ?></h2>
 
-            <p>End Date</p>
-            <h2><?= (new DateTime($student['lease_endDate']))->format('M d, Y') ?></h2>
+                    <p>Start Date</p>
+                    <h2><?= (new DateTime($student['lease_startDate']))->format('M d, Y') ?></h2>
 
-            <h3>Room & Bed</h3>
-            <p>Room Number</p>
-            <h2><?= htmlspecialchars($student['room_id']) ?></h2>
+                    <p>End Date</p>
+                    <h2><?= (new DateTime($student['lease_endDate']))->format('M d, Y') ?></h2>
 
-            <p>Bed Number</p>
-            <h2><?= htmlspecialchars($student['bed_id']) ?></h2>
+                    <h3>Room & Bed</h3>
+                    <p>Room Number</p>
+                    <h2><?= htmlspecialchars($student['room_id']) ?></h2>
 
-            <h3>Financial Summary</h3>
-            <p>Total Paid</p>
-            <h2>₱<?= number_format($student['total_paid'], 2) ?></h2>
+                    <p>Bed Number</p>
+                    <h2><?= htmlspecialchars($student['bed_id']) ?></h2>
+                </div>
 
-            <p>Balance</p>
-            <h2>₱<?= number_format($student['balance'], 2) ?></h2>
 
-            <h3>Payment History</h3>
-            <?php if (!empty($payments)): ?>
-                <ul class="payment-history">
-                    <?php foreach ($payments as $payment): ?>
-                        <li>
-                            <?= (new DateTime($payment['payment_date']))->format('M d, Y') ?>-
-                            ₱<?= number_format($payment['payment_amount'], 2) ?>
-                            via <?= htmlspecialchars($payment['payment_method']) ?>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            <?php else: ?>
-                <p>No payment records found.</p>
-            <?php endif; ?>
+                <div class="card">
+                    <h3>Financial Summary</h3>
+                    <p>Total Paid</p>
+                    <h2>₱<?= number_format($student['total_paid'], 2) ?></h2>
+
+                    <p>Balance</p>
+                    <h2>₱<?= number_format($student['balance'], 2) ?></h2>
+
+                    <h3>Payment History</h3>
+                    <?php if (!empty($payments)): ?>
+                        <ul class="payment-history">
+                            <?php foreach ($payments as $payment): ?>
+                                <li>
+                                    <?= (new DateTime($payment['payment_date']))->format('M d, Y') ?>-
+                                    ₱<?= number_format($payment['payment_amount'], 2) ?>
+                                    via <?= htmlspecialchars($payment['payment_method']) ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else: ?>
+                        <p>No payment records found.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
 
             <h3>Monthly Rent Status</h3>
             <table>

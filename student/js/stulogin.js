@@ -92,17 +92,17 @@ document.addEventListener('DOMContentLoaded', () => {
         username: username
       })
     })
-    .then(res => res.json())
-    .then(data => {
-      if (data.success) {
-        showStep(2);
-      } else {
-        step1_error.textContent = data.message || 'Error checking username.';
-      }
-    })
-    .catch(() => {
-      step1_error.textContent = 'Network error. Please try again.';
-    });
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showStep(2);
+          } else {
+            step1_error.textContent = data.message || 'Error checking username.';
+          }
+        })
+        .catch(() => {
+          step1_error.textContent = 'Network error. Please try again.';
+        });
   });
 
   // Step 2: Verify email via AJAX
@@ -120,17 +120,17 @@ document.addEventListener('DOMContentLoaded', () => {
         email: email
       })
     })
-    .then(res => res.json())
-    .then(data => {
-      if (data.success) {
-        showStep(3);
-      } else {
-        step2_error.textContent = data.message || 'Email verification failed.';
-      }
-    })
-    .catch(() => {
-      step2_error.textContent = 'Network error. Please try again.';
-    });
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            showStep(3);
+          } else {
+            step2_error.textContent = data.message || 'Email verification failed.';
+          }
+        })
+        .catch(() => {
+          step2_error.textContent = 'Network error. Please try again.';
+        });
   });
 
   // Step 2 back button
@@ -168,22 +168,22 @@ document.addEventListener('DOMContentLoaded', () => {
         confirm_password: confirmPassword
       })
     })
-    .then(res => res.json())
-    .then(data => {
-      if (data.success) {
-        step3_error.textContent = '';
-        step3_success.textContent = data.message || 'Password reset successful!';
-        setTimeout(() => {
-          closeModal();
-        }, 2500);
-      } else {
-        step3_error.textContent = data.message || 'Failed to reset password.';
-        step3_success.textContent = '';
-      }
-    })
-    .catch(() => {
-      step3_error.textContent = 'Network error. Please try again.';
-      step3_success.textContent = '';
-    });
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            step3_error.textContent = '';
+            step3_success.textContent = data.message || 'Password reset successful!';
+            setTimeout(() => {
+              closeModal();
+            }, 2500);
+          } else {
+            step3_error.textContent = data.message || 'Failed to reset password.';
+            step3_success.textContent = '';
+          }
+        })
+        .catch(() => {
+          step3_error.textContent = 'Network error. Please try again.';
+          step3_success.textContent = '';
+        });
   });
 });
