@@ -31,6 +31,26 @@ if ($rows) {
         }
     }
 }
+
+$notifStmt = $conn->query("
+    SELECT s.student_id, CONCAT(s.first_name, ' ', s.last_name) AS student_name, 
+           p.payment_amount, p.payment_date
+    FROM payment p
+    JOIN lease l ON l.lease_id = p.lease_id
+    JOIN students s ON s.student_id = l.student_id
+    WHERE p.payment_method = 'online'
+    ORDER BY p.payment_date DESC
+    LIMIT 5
+");
+$notifications = $notifStmt->fetchAll();
+
+
+
+// Get total payment made
+$totalPaymentStmt = $conn->query("SELECT SUM(payment_amount) AS total_payment FROM payment");
+$totalPayment = $totalPaymentStmt->fetch()['total_payment'];
+$totalPaymentFormatted = number_format($totalPayment, 2);
+
 ?>
 
 
@@ -99,10 +119,9 @@ if ($rows) {
         <div class="div5">
             <div class="card-header">
                 <h4>Payments</h4>
-                <p>As of April 28, 2025</p>
             </div>
             <div class="card-body">
-                <h1>Php 33,500.00</h1>
+                <h1>Php <?= $totalPaymentFormatted ?></h1>
             </div>
             <div class="card-footer">
                 <a href="#">View List</a>
@@ -112,23 +131,17 @@ if ($rows) {
         <div class="div6">
             <h4>Notifications</h4>
 
-            <div class="notification-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
-                <div class="notification-text">
-                    <h5>STU233 - Jelliane</h5>
-                    <p>Tenant Name has paid <strong>Php 950.00</strong> the rent for this month.</p>
+            <?php foreach ($notifications as $notif): ?>
+                <div class="notification-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
+                    <div class="notification-text">
+                        <h5><?= htmlspecialchars($notif['student_id']) ?> - <?= htmlspecialchars($notif['student_name']) ?></h5>
+                        <p><?= htmlspecialchars($notif['student_name']) ?> has paid <strong>Php <?= number_format($notif['payment_amount'], 2) ?></strong> on <?= date('F j, Y', strtotime($notif['payment_date'])) ?>.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="notification-card">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
-                <div class="notification-text">
-                    <h5>STU233 - Jelliane</h5>
-                    <p>Tenant Name has paid <strong>Php 950.00</strong> the rent for this month.</p>
-                </div>
-            </div>
-
+            <?php endforeach; ?>
         </div>
-
+    </div>
     </div>
 </div>
 

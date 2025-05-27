@@ -200,6 +200,18 @@ body, html {
     color: white;
 }
 
+.room-info p {
+    display: flex;
+    justify-content: space-between;
+    max-width: 140px; /* Optional: limits width to keep it neat */
+    margin: 5px 0;
+}
+
+.room-info strong {
+    font-weight: 600;
+}
+
+
 /* === MODAL === */
 .modal {
     display: none;

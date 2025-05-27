@@ -80,9 +80,11 @@ if ($rows) {
                             <i class="fa fa-eye"></i>
                         </button>
                     </h2>
-                    <p>Total Beds: <strong><?= htmlspecialchars($room['room_numOfBeds']) ?></strong></p>
-                    <p>Occupied Beds: <strong><?= htmlspecialchars($room['room_occupiedBeds']) ?></strong></p>
-                    <p>Vacant Beds: <strong><?= htmlspecialchars($room['room_vacantBeds']) ?></strong></p>
+                    <div class="room-info">
+                        <p>Total Beds: <strong><?= htmlspecialchars($room['room_numOfBeds']) ?></strong></p>
+                        <p>Occupied Beds: <strong><?= htmlspecialchars($room['room_occupiedBeds']) ?></strong></p>
+                        <p>Vacant Beds: <strong><?= htmlspecialchars($room['room_vacantBeds']) ?></strong></p>
+                    </div>
                 </div>
             <?php endforeach; ?>
         </div>

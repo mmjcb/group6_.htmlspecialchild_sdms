@@ -2,6 +2,44 @@
 include '../dbconn.php';
 require_once '../student_session.php';
 
+$show_success_modal = false;
+$payment_amount = null;
+$payment_date = null;
+$payment_method = null;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Check CSRF token
+//    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+//        die("Invalid CSRF token");
+//    }
+
+    $payment_amount = floatval($_POST['payment_amount']);
+    if ($payment_amount < 700) {
+        die("Payment amount must be at least ₱700.");
+    }
+
+    $payment_method = $_POST['payment_method'] ?? 'Online';
+
+    // Get lease_id based on logged in student (assuming $studentId is defined in student_session.php)
+    $stmtLease = $conn->prepare("SELECT lease_id FROM lease WHERE student_id = ? LIMIT 1");
+    $stmtLease->execute([$studentId]);
+    $lease = $stmtLease->fetch(PDO::FETCH_ASSOC);
+    if (!$lease) {
+        die("Lease not found for student.");
+    }
+    $leaseId = $lease['lease_id'];
+
+    // Insert payment
+    $stmtInsert = $conn->prepare("
+        INSERT INTO payment (lease_id, payment_amount, payment_date, payment_method)
+        VALUES (?, ?, NOW(), ?)
+    ");
+    $stmtInsert->execute([$leaseId, $payment_amount, $payment_method]);
+
+    $payment_date = date('Y-m-d H:i:s');
+    $show_success_modal = true;
+}
+
 // Fetch payment history for logged-in student only
 try {
     $stmt = $conn->prepare("
@@ -47,6 +85,12 @@ try {
             <h2>Payment History</h2>
         </div>
 
+        <div class="header-bar">
+            <button type="button" onclick="openModal()" class="add-btn">
+                <i class="fa-solid fa-money-check"></i> Make Payment
+            </button>
+        </div>
+
         <table id="paymentHistory">
             <thead>
             <tr>
@@ -60,7 +104,7 @@ try {
             <?php foreach ($payments as $payment): ?>
                 <tr>
                     <td><?= htmlspecialchars($payment['payment_id']) ?></td>
-                    <td><?= date('M d, Y', strtotime($payment['payment_date'])) ?></td>
+                    <td><?= date('M j, Y', strtotime($payment['payment_date'])) ?></td>
                     <td>₱<?= htmlspecialchars(number_format($payment['payment_amount'], 2)) ?></td>
                     <td><?= htmlspecialchars($payment['payment_method']) ?></td>
                 </tr>
@@ -71,6 +115,101 @@ try {
         <div id="results"></div>
     </div>
 </div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>Make Payment</h3>
+        <form method="POST" onsubmit="return validateForm()">
+        <label for="payment_amount">Amount</label>
+            <input
+                    type="text"
+                    name="payment_amount"
+                    id="payment_amount"
+                    oninput="validateAmount(this)"
+                    required
+                    placeholder="Enter amount (700 or above)"
+            >
+            <div id="amount-error" style="color: red; display: none; margin-bottom: 10px;"></div>
+
+            <input type="hidden" name="payment_method" value="Online">
+
+            <button type="submit">Send Payment</button>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close" onclick="closeSuccessModal()">&times;</span>
+        <i class="fa-solid fa-circle-check" style="font-size: 90px; color: #28a745; margin-bottom: 10px;"></i>
+        <h3>Payment Successful!</h3>
+        <p>
+            Your payment of <strong>₱<?= htmlspecialchars($payment_amount ?? '') ?></strong><br>
+            on <strong><?= !empty($payment_date) ? date('M j, Y', strtotime($payment_date)) : '' ?></strong><br>
+            via <strong><?= htmlspecialchars($payment_method ?? '') ?></strong> has been recorded.
+        </p>
+    </div>
+</div>
+
+
+<script>
+    function openModal() {
+        document.getElementById("paymentModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("paymentModal").style.display = "none";
+    }
+
+    function closeSuccessModal() {
+        document.getElementById("successModal").style.display = "none";
+    }
+
+    window.onclick = function (event) {
+        const paymentModal = document.getElementById("paymentModal");
+        const successModal = document.getElementById("successModal");
+        if (event.target === paymentModal) {
+            paymentModal.style.display = "none";
+        }
+        if (event.target === successModal) {
+            successModal.style.display = "none";
+        }
+    };
+
+    <?php if ($show_success_modal): ?>
+    window.onload = function () {
+        document.getElementById("successModal").style.display = "block";
+    };
+    <?php endif; ?>
+
+    function validateAmount(input) {
+        const errorDiv = document.getElementById('amount-error');
+        const value = parseFloat(input.value);
+
+        if (!isNaN(value) && value >= 700) {
+            input.setCustomValidity('');
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+            return true;
+        } else {
+            input.setCustomValidity('Amount must be 700 or above');
+            errorDiv.style.display = 'block';
+            errorDiv.textContent = 'Amount must be 700 or above and can include decimals.';
+            return false;
+        }
+    }
+
+    function validateForm() {
+        const input = document.getElementById('payment_amount');
+        return validateAmount(input);
+    }
+
+
+</script>
+
 
 <script src="js/payments.js"></script>
 </body>

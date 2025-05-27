@@ -1,21 +1,21 @@
 <?php
 // port ni jelliane
+//  $servername = "localhost";
+//  $username = "root";
+//  $password = "";
+//  $dbname = "sdms_database2";
+
+//port ni michelle kag ni frich
 // $servername = "localhost";
 // $username = "root";
 // $password = "";
-// $dbname = "sdms_database2";
-
-//port ni michelle kag ni frich
- $servername = "localhost";
- $username = "root";
- $password = "";
- $dbname = "sdms_database";
+// $dbname = "sdms_database";
 
 //port ni mj
-//$servername = "localhost:3307";
-//$username = "root";
-//$password = "";
-//$dbname = "sdms_database";
+$servername = "localhost:3307";
+$username = "root";
+$password = "";
+$dbname = "sdms_database";
 
 try {
     $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
