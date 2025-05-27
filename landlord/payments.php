@@ -67,7 +67,7 @@ try {
     <link rel="stylesheet" href="css/payments.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script type="module" src="js/payment.js"></script>
+    <script src="js/payment.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -85,12 +85,13 @@ try {
 
     <div class="main-content">
         <div class="div2">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
             <h2>Previous Payments</h2>
             <button class="burger-btn" id="burgerBtn" aria-label="Menu">
                 <i class="fa fa-bars"></i>
             </button>
         </div>
+
+        <div id="overlay" class="overlay hidden"></div>
 
         <div class="header-bar">
             <div class="search-sort-group">
@@ -146,30 +147,31 @@ try {
 
         <table class="payments-table">
             <thead>
-            <tr>
-                <th>Payment ID</th>
-                <th>Student</th>
-                <th>Date</th>
-                <th>Amount</th>
-                <th>Method</th>
-            </tr>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Student</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                </tr>
             </thead>
             <tbody>
-            <?php if (!empty($payments)): ?>
-                <?php foreach ($payments as $payment): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($payment['payment_id']) ?></td>
-                        <td><?= htmlspecialchars($payment['first_name'] . ' ' . $payment['last_name']) ?></td>
-                        <td><?= date('M d, Y', strtotime($payment['payment_date'])) ?></td>
-                        <td>₱<?= number_format($payment['payment_amount'], 2) ?></td>
-                        <td><?= htmlspecialchars(ucfirst($payment['payment_method'])) ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <tr><td colspan="5">No payments recorded yet.</td></tr>
-            <?php endif; ?>
+                <?php if (!empty($payments)): ?>
+                    <?php foreach ($payments as $payment): ?>
+                        <tr>
+                            <td data-label="Payment ID"><?= htmlspecialchars($payment['payment_id']) ?></td>
+                            <td data-label="Student"><?= htmlspecialchars($payment['first_name'] . ' ' . $payment['last_name']) ?></td>
+                            <td data-label="Date"><?= date('M d, Y', strtotime($payment['payment_date'])) ?></td>
+                            <td data-label="Amount">₱<?= number_format($payment['payment_amount'], 2) ?></td>
+                            <td data-label="Method"><?= htmlspecialchars(ucfirst($payment['payment_method'])) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <tr><td colspan="5">No payments recorded yet.</td></tr>
+                <?php endif; ?>
             </tbody>
         </table>
+
     </div>
 </div>
 

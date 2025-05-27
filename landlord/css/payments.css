@@ -1,10 +1,10 @@
-/* ===== Base & Layout ===== */
+/* ===== Reset & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    height: 100%;
     background-color: #f5f7fa;
+    height: 100%;
 }
 
 .layout {
@@ -15,52 +15,57 @@ body, html {
 /* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
-    background-color: #ffffff;
-    color: #000000;
+    background: #fff;
     padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: static; /* desktop default */
+    transition: right 0.3s ease;
 }
 
+.sidebar.open {
+    /* This will only apply in mobile via media query */
+}
+
+/* Logo */
 .sidebar .logo {
     width: 180px;
     margin: 30px 0;
 }
 
+/* Sidebar Nav */
 .sidebar ul {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
     width: 100%;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
-    cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
     font-weight: 500;
-    font-size: 16px;
 }
 
-.sidebar ul li:hover {
-    background-color: #e3e3e3;
+.sidebar ul li:hover a:not(.active) {
+    background: #e3e3e3;
 }
 
 .sidebar ul li a {
     text-decoration: none;
     color: #000;
     display: block;
+    border-radius: 6px;
+    padding: 8px 12px;
 }
 
-/* Optional: highlight active link */
-.sidebar ul li.active,
 .sidebar ul li a.active {
-    background-color: #d3d3d3;
-    font-weight: 700;
+    background: #d3d3d3;
+    font-weight: bold;
 }
 
 /* ===== Main Content ===== */
@@ -71,17 +76,20 @@ body, html {
     flex-direction: column;
     gap: 20px;
     overflow-y: auto;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* ===== Welcome Section (div2) ===== */
+/* ===== Top Row (User + Burger) ===== */
 .div2 {
     display: flex;
     align-items: center;
     gap: 20px;
-    background: #ffffff;
+    background: #fff;
     padding: 20px 30px;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
 }
 
 .div2 img {
@@ -91,12 +99,22 @@ body, html {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* ===== Header Bar with Search, Sort and Add Button ===== */
+/* ===== Burger Button ===== */
+.burger-btn {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+/* ===== Header Bar (Search/Sort/Add) ===== */
 .header-bar {
     display: flex;
     justify-content: space-between;
-    align-items: center; /* Align items vertically centered */
-    flex-wrap: nowrap;   /* Prevent wrapping to keep layout consistent */
+    align-items: center;
+    flex-wrap: nowrap;
     gap: 15px;
 }
 
@@ -104,8 +122,8 @@ body, html {
     display: flex;
     align-items: center;
     gap: 15px;
-    flex-grow: 1;       /* Take up all available space on the left */
-    min-width: 0;       /* Prevent overflow */
+    flex-grow: 1;
+    min-width: 0;
 }
 
 .search-bar input,
@@ -116,15 +134,6 @@ body, html {
     font-size: 14px;
     outline: none;
     min-width: 150px;
-    background-color: #fff;
-    color: #000;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.search-bar input:focus,
-.sort-form select:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
 }
 
 /* ===== Add Payment Button ===== */
@@ -148,20 +157,21 @@ body, html {
 }
 
 /* ===== Payment Modal ===== */
-
 h2 {
     text-align: center;
     margin-bottom: 30px;
 }
+
 .payment-section {
     display: none;
     position: fixed;
     z-index: 1000;
-    left: 0; top: 0;
+    left: 0;
+    top: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0,0,0,0.4);
+    background-color: rgba(0, 0, 0, 0.4);
 }
 
 .modal-content {
@@ -170,15 +180,22 @@ h2 {
     padding: 30px 40px;
     border: 1px solid #888;
     width: 400px;
+    max-width: 90%;
     border-radius: 10px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
     position: relative;
     animation: fadeIn 0.3s ease;
 }
 
 @keyframes fadeIn {
-    from {opacity: 0; transform: scale(0.95);}
-    to {opacity: 1; transform: scale(1);}
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .close {
@@ -250,16 +267,16 @@ h2 {
     background: #fff;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .payments-table th,
 .payments-table td {
     padding: 14px 20px;
     border-bottom: 1px solid #ddd;
-    text-align: left;
     font-size: 14px;
     color: #333;
+    text-align: center;
 }
 
 .payments-table th {
@@ -271,17 +288,146 @@ h2 {
     background-color: #f9f9f9;
 }
 
-/* ===== Scrollbar (optional) ===== */
+/* ===== Scrollbar (WebKit only) ===== */
 .main-content::-webkit-scrollbar {
     width: 8px;
 }
+
 .main-content::-webkit-scrollbar-thumb {
-    background-color: rgba(0,0,0,0.1);
+    background-color: rgba(0, 0, 0, 0.1);
     border-radius: 4px;
 }
 
+/* ===== Overlay ===== */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 998;
+}
 
+.overlay.hidden {
+    display: none;
+}
 
+/* ===== Responsive (Mobile) ===== */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
 
+    .main-content {
+        padding: 15px;
+        margin: 0;
+        width: auto;
+        max-width: none;
+    }
 
+    .burger-btn {
+        display: block;
+        margin-left: auto;
+    }
 
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        width: 250px;
+        height: 100%;
+        background-color: #333;
+        transform: translateX(100%);
+        z-index: 1000;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+        right: 0;
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+    }
+
+    .overlay.hidden {
+        display: none;
+    }
+
+    .header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .search-sort-group {
+        width: 100%;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .search-bar input,
+    .sort-form select,
+    .add-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .add-btn {
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    .payments-table {
+        width: 100%;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .payments-table thead {
+        display: none;
+    }
+
+    .payments-table tr {
+        display: block;
+        margin-bottom: 1.5rem;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        padding: 10px 15px;
+    }
+
+    .payments-table td {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 0;
+        font-size: 14px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+        word-break: break-word;
+    }
+
+    .payments-table td:last-child {
+        border-bottom: none;
+    }
+
+    .payments-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #333;
+        flex: 0 0 40%;
+        max-width: 40%;
+        word-break: break-word;
+        text-align: left;
+    }
+}
