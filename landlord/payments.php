@@ -1,29 +1,61 @@
 <?php
-// Placeholder for database connection
+// Database connection and session
 global $conn;
-include '../dbconn.php'; // Ensure this file connects to your database
+include '../dbconn.php';
 require_once '../landlord_session.php';
 
-// Generate CSRF token if not exists
+// CSRF protection
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// Fetch active leases and students
-$stmt = $conn->prepare("SELECT l.lease_id, s.student_id, s.first_name, s.last_name FROM lease l JOIN students s ON l.student_id = s.student_id WHERE l.status = 'active'");
-$stmt->execute();
-$leases = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// Sort option from URL or default
+$sort = $_GET['sort'] ?? 'name_asc';
 
-$paymentStmt = $conn->prepare("
-    SELECT p.payment_id, p.payment_date, p.payment_amount, p.payment_method,
-           s.first_name, s.last_name
-    FROM payment p
-    JOIN lease l ON p.lease_id = l.lease_id
-    JOIN students s ON l.student_id = s.student_id
-    ORDER BY p.payment_date DESC
-");
-$paymentStmt->execute();
-$payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
+// Valid sorting options
+$validSorts = [
+    'name_asc' => 's.first_name ASC, s.last_name ASC',
+    'name_desc' => 's.first_name DESC, s.last_name DESC',
+    'payment_id_asc' => 'p.payment_id ASC',
+    'payment_id_desc' => 'p.payment_id DESC',
+    'date_newest' => 'p.payment_date DESC',
+    'date_oldest' => 'p.payment_date ASC',
+];
+
+$orderBy = $validSorts[$sort] ?? $validSorts['name_asc'];
+
+try {
+    // Get all payments with sorting
+    $paymentStmt = $conn->prepare("
+        SELECT 
+            p.payment_id, 
+            p.payment_date, 
+            p.payment_amount, 
+            p.payment_method,
+            s.first_name, 
+            s.last_name
+        FROM payment p
+        JOIN lease l ON p.lease_id = l.lease_id
+        JOIN students s ON l.student_id = s.student_id
+        ORDER BY $orderBy
+    ");
+    $paymentStmt->execute();
+    $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // For dropdown
+    $leaseStmt = $conn->prepare("
+        SELECT 
+            l.lease_id, s.student_id, s.first_name, s.last_name 
+        FROM lease l
+        JOIN students s ON l.student_id = s.student_id
+    ");
+    $leaseStmt->execute();
+    $leases = $leaseStmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+    echo "Database error: " . $e->getMessage();
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -35,8 +67,8 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="css/payments.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+    <script type="module" src="js/payment.js"></script>
 </head>
-
 <body>
 <div class="layout">
     <div class="sidebar">
@@ -52,22 +84,36 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <div class="main-content">
-
-        <!-- Previous Payments Table (in div2, optional profile photo) -->
         <div class="div2">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile">
             <h2>Previous Payments</h2>
+            <button class="burger-btn" id="burgerBtn" aria-label="Menu">
+                <i class="fa fa-bars"></i>
+            </button>
         </div>
 
-        <!-- ✅ Separated Payment Form (outside div2) -->
+        <div class="header-bar">
+            <div class="search-sort-group">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search Student..." aria-label="Search student" />
+                </div>
+                 <form class="sort-form" id="sortForm" method="get">
+                    <select id="sortSelect" name="sort" onchange="document.getElementById('sortForm').submit();">
+                        <option disabled selected>Sort by</option>
+                        <option value="name_asc" <?= $sort === 'name_asc' ? 'selected' : '' ?>>Name (A-Z)</option>
+                        <option value="name_desc" <?= $sort === 'name_desc' ? 'selected' : '' ?>>Name (Z-A)</option>
+                        <option value="payment_id_asc" <?= $sort === 'payment_id_asc' ? 'selected' : '' ?>>Payment ID (Low to High)</option>
+                        <option value="payment_id_desc" <?= $sort === 'payment_id_desc' ? 'selected' : '' ?>>Payment ID (High to Low)</option>
+                        <option value="date_newest" <?= $sort === 'date_newest' ? 'selected' : '' ?>>Date (Newest First)</option>
+                        <option value="date_oldest" <?= $sort === 'date_oldest' ? 'selected' : '' ?>>Date (Oldest First)</option>
+                    </select>
+                </form>
+            </div>
+            <button class="add-btn" id="openPaymentModal">Make a Payment</button>
+        </div>
 
-        <button class="add-btn" id="openPaymentModal">
-            Make a Payment
-        </button>
-
-
+        <!-- Payment Modal -->
         <div id="paymentModal" class="payment-section modal">
-
             <div class="modal-content">
                 <span class="close" id="closePaymentModal">&times;</span>
                 <h2>Make a Payment</h2>
@@ -88,14 +134,7 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
                     <label for="payment_date">Payment Date:</label>
                     <input type="date" name="payment_date" required>
 
-                    <!--                        <label for="payment_method">Payment Method:</label>-->
-                    <!--                        <select name="payment_method" required>-->
-                    <!--                            <option value="cash">Cash</option>-->
-                    <!--                            <option value="online">Online</option>-->
-                    <!--                        </select>-->
-
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
-
                     <button type="submit">Submit Payment</button>
                 </form>
             </div>
@@ -116,7 +155,7 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
             </tr>
             </thead>
             <tbody>
-            <?php if (count($payments) > 0): ?>
+            <?php if (!empty($payments)): ?>
                 <?php foreach ($payments as $payment): ?>
                     <tr>
                         <td><?= htmlspecialchars($payment['payment_id']) ?></td>
@@ -127,13 +166,11 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
                     </tr>
                 <?php endforeach; ?>
             <?php else: ?>
-                <tr><td colspan="4">No payments recorded yet.</td></tr>
+                <tr><td colspan="5">No payments recorded yet.</td></tr>
             <?php endif; ?>
             </tbody>
         </table>
     </div>
-</div>
-
 </div>
 
 <script>
@@ -141,20 +178,11 @@ $payments = $paymentStmt->fetchAll(PDO::FETCH_ASSOC);
     const openBtn = document.getElementById("openPaymentModal");
     const closeBtn = document.getElementById("closePaymentModal");
 
-    openBtn.onclick = () => {
-        modal.style.display = "block";
-    };
-
-    closeBtn.onclick = () => {
-        modal.style.display = "none";
-    };
-
-    window.onclick = (event) => {
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
+    openBtn.onclick = () => modal.style.display = "block";
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => {
+        if (e.target === modal) modal.style.display = "none";
     };
 </script>
-
 </body>
 </html>

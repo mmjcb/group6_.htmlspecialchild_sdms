@@ -91,6 +91,42 @@ body, html {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
+/* ===== Header Bar with Search, Sort and Add Button ===== */
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Align items vertically centered */
+    flex-wrap: nowrap;   /* Prevent wrapping to keep layout consistent */
+    gap: 15px;
+}
+
+.search-sort-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-grow: 1;       /* Take up all available space on the left */
+    min-width: 0;       /* Prevent overflow */
+}
+
+.search-bar input,
+.sort-form select {
+    padding: 8px 15px;
+    border: 1px solid #000;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    min-width: 150px;
+    background-color: #fff;
+    color: #000;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-bar input:focus,
+.sort-form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
 /* ===== Add Payment Button ===== */
 .add-btn {
     padding: 10px 20px;
@@ -243,3 +279,9 @@ h2 {
     background-color: rgba(0,0,0,0.1);
     border-radius: 4px;
 }
+
+
+
+
+
+
