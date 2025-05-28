@@ -6,10 +6,10 @@
 //  $dbname = "sdms_database";
 
 //port ni michelle kag ni frich
-// $servername = "localhost";
-// $username = "root";
-// $password = "";
-// $dbname = "sdms_database";
+ $servername = "localhost";
+ $username = "root";
+ $password = "";
+ $dbname = "sdms_database";
 
 //port ni mj
 //$servername = "localhost:3307";
@@ -22,7 +22,7 @@ function connectToDatabase($port = 3306) {
     $host = "localhost";
     $username = "root";
     $password = "";
-    $dbname = "database_sample"; // use the correct DB
+    $dbname = "sdms_database"; // use the correct DB
 
     try {
         $conn = new PDO("mysql:host=$host;port=$port;dbname=$dbname", $username, $password);
