@@ -321,3 +321,106 @@ h2 {
     padding-bottom: 5px;
 }
 
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: left;
+    animation: slideIn 0.3s ease-out;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.button-row button {
+    flex: 1;
+}
+
+.save-btn {
+    font-style: normal;
+    padding: 8px 16px;
+    border: 1px solid #000;
+    color: #000;
+    background: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.save-btn:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.logout-btn {
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #000;
+}
+
+.logout-btn:hover {
+    background-color: #444444;
+    color: #fff;
+    border: 1px solid #000;
+}
+
+.cancel-btn {
+    background: none;
+    border: 1px solid #000;
+    color: #000;
+}
+
+.cancel-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.modal-content .close:hover {
+    color: #000;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    font-size: 20px;
+    text-align: center;
+    color: #000000;
+}
+

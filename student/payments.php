@@ -71,7 +71,7 @@ try {
             <li><a href="dashboard.php">Dashboard</a></li>
             <li><a href="payments.php">Payments</a></li>
             <li><a href="settings.php">Settings</a></li>
-            <li><a href="logout.php">Logout</a></li>
+            <li><a href="#" id="logoutLink">Logout</a></li>
         </ul>
     </div>
 
@@ -150,6 +150,19 @@ try {
     </div>
 </div>
 
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="logout_modal" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close" id="closeLogoutModal">&times;</span>
+        <i class="fa-solid fa-arrow-right-from-bracket" style="font-size: 90px; color: #000; margin-bottom: 30px; margin-top: 40px;"></i>
+        <h2>Logout Confirmation</h2>
+        <p>Are you sure you want to log out?</p>
+        <div class="button-row">
+            <a href="logout.php" class="logout-btn">Logout</a>
+            <button class="cancel-btn" id="cancelLogoutBtn">Cancel</button>
+        </div>
+    </div>
+</div>
 
 <script>
     function openModal() {
@@ -202,6 +215,31 @@ try {
         const input = document.getElementById('payment_amount');
         return validateAmount(input);
     }
+
+    // LOGOUT MODAL
+    const logoutLink = document.getElementById("logoutLink");
+    const logoutModal = document.getElementById("logoutModal");
+    const closeLogoutModal = document.getElementById("closeLogoutModal");
+    const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+
+    logoutLink.addEventListener("click", function (e) {
+        e.preventDefault(); // Prevent immediate navigation
+        logoutModal.style.display = "block";
+    });
+
+    closeLogoutModal.addEventListener("click", function () {
+        logoutModal.style.display = "none";
+    });
+
+    cancelLogoutBtn.addEventListener("click", function () {
+        logoutModal.style.display = "none";
+    });
+
+    window.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+            logoutModal.style.display = "none";
+        }
+    });
 
 
 </script>

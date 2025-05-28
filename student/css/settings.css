@@ -22,6 +22,9 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    position: relative;
 }
 
 .sidebar .logo {
@@ -40,8 +43,6 @@ body, html {
     cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
-    font-weight: 500;
-    font-size: 16px;
 }
 
 .sidebar ul li:hover {
@@ -51,15 +52,18 @@ body, html {
 .sidebar ul li a {
     text-decoration: none;
     color: #000;
+    font-weight: 500;
+    font-size: 16px;
     display: block;
 }
 
-.sidebar ul li.active,
 .sidebar ul li a.active {
     background-color: #d3d3d3;
     font-weight: 700;
+    border-radius: 6px;
 }
 
+/* Main Content */
 .main-content {
     flex: 1;
     padding: 20px 30px;
@@ -84,28 +88,54 @@ body, html {
     margin-right: 15px;arg
 }
 
+.burger-btn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: none;
+}
+
 .settings-card-item {
     background: #ffffff;
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    font-size: 20px;
-}
-
-.settings-card-item i {
-    color: black;
-    font-size: 20px;
-    min-width: 24px;
-    text-align: center;
-    margin-right: 10px;
 }
 
 .settings-card-item a {
     text-decoration: none;
-    color: #333;
+    color: #000;
+    display: block;
+    padding: 12px 16px;
+    margin-bottom: 10px;
     font-weight: 500;
+}
+
+.settings-card-item i {
+    margin-right: 10px;
+}
+
+.settings-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-left: 30px;
+}
+
+.settings-buttons button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
     font-size: 16px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.sidebar-overlay {
+    display: none;
 }
 
 .notification-form {
@@ -144,6 +174,7 @@ body, html {
 
 
 .save-btn {
+    font-style: normal;
     padding: 8px 16px;
     border: 1px solid #000;
     color: #000;
@@ -160,6 +191,46 @@ body, html {
 .save-btn:hover {
     background-color: #007bff;
     color: white;
+}
+
+.logout-btn {
+    font-style: normal;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #000;
+}
+
+.logout-btn:hover {
+    background-color: #444444;
+    color: #fff;
+    border: 1px solid #000;
+}
+
+.cancel-btn {
+    font-style: normal;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    background: none;
+    border: 1px solid #000;
+    color: #000;
+}
+
+.cancel-btn:hover {
+    background-color: #f0f0f0;
 }
 
 .setup-btn {
@@ -182,94 +253,46 @@ body, html {
     color: #000;
 }
 
-.burger-btn {
-    background: none;
-    border: none;
-    font-size: 26px;
-    cursor: pointer;
-    display: none;
-    margin-left: auto;
-    color: #333;
-}
-
-.sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.4);
-    display: none;
-    z-index: 9;
-}
-
-@media (max-width: 768px) {
-    .burger-btn {
-        display: block;
-    }
-
-    .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100%;
-        width: 220px;
-        transform: translateX(100%);
-        z-index: 10;
-    }
-
-    .sidebar.show {
-        transform: translateX(0);
-    }
-
-    .sidebar-overlay.show {
-        display: block;
-    }
-}
-
 /* Modal overlay */
 .modal {
-    display: none; /* Hidden by default */
+    display: none;
     position: fixed;
     z-index: 1000;
     left: 0; top: 0;
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
+    width: 100vw;
+    height: 100vh;
     background-color: rgba(0,0,0,0.5);
-    backdrop-filter: blur(4px);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Modal box */
 .modal-content {
     background-color: #fff;
     margin: 5% auto;
-    padding: 40px 50px; /* more padding */
-    border-radius: 12px;
-    width: 500px; /* wider modal */
-    max-width: 95%;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    padding: 30px 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
     position: relative;
-    font-family: 'Poppins', sans-serif;
-    color: #222;
     text-align: left;
+    animation: slideIn 0.3s ease-out;
 }
 
 .modal-option {
     display: flex;
     justify-content: space-between;
-    text-align: left;S
+    text-align: left;
     padding: 12px 15px;
     border-radius: 6px;
     font-size: 28px;
     margin-top: 50px;
 }
 
-/* Close button */
 .modal-content .close {
     position: absolute;
     top: 14px;
@@ -285,14 +308,12 @@ body, html {
     color: #000;
 }
 
-/* Modal header */
 .modal-content h3 {
     margin-top: 0;
-    margin-bottom: 15px;
-    font-weight: 700;
-    font-size: 1.6rem;
-    color: #111;
+    margin-bottom: 20px;
+    font-size: 20px;
     text-align: center;
+    color: #000000;
 }
 
 /* Modal labels and inputs */
@@ -309,12 +330,15 @@ body, html {
 .modal-content input[type="password"],
 .modal-content input[type="month"],
 .modal-content select {
-    width: 100%;
     padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
     margin-bottom: 15px;
     border-radius: 6px;
-    border: 1.5px solid #ccc;
-    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .modal-content input[type="text"]:focus,
@@ -322,52 +346,27 @@ body, html {
 .modal-content input[type="password"]:focus,
 .modal-content input[type="month"]:focus,
 .modal-content select:focus {
-    outline: none;
-    border-color: #007bff;
-    box-shadow: 0 0 6px rgba(0, 123, 255, 0.5);
+    border-color:rgb(0, 0, 0);
 }
 
-/* Buttons container */
-.modal-content > div:last-child {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-}
-
-/* Cancel button */
-.modal-content button.save-btn:first-child {
-    background-color: #dc3545;
-    color: white;
+.modal button {
+    display: inline-block;
+    padding: 10px;
+    font-size: 15px;
     border: none;
-    padding: 10px 18px;
     border-radius: 6px;
-    font-weight: 600;
+    background-color:rgb(0, 0, 0);
+    color: #fff;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.2s;
 }
 
-.modal-content button.save-btn:first-child:hover {
-    background-color: #b02a37;
+.modal button:hover {
+    background-color:rgb(0, 0, 0);
 }
 
-/* Save button */
-.modal-content button.save-btn:last-child {
-    background-color: #28a745;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: background-color 0.3s ease;
-}
-
-.modal-content button.save-btn:last-child:hover {
-    background-color: #218838;
+.modal button + button {
+    margin-left: 8px;
 }
 
 .modal-content i.fa-circle-check {
@@ -378,11 +377,155 @@ body, html {
     text-align: center;
 }
 
-@media (max-width: 480px) {
-    .modal-content {
-        width: 90%;
-        margin: 15% auto;
-        padding: 25px 20px;
+.hidden {
+    display: none;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.button-row button {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .burger-btn {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 220px;
+        transform: translateX(100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 998;
     }
 }
+
+/*LOGOUT
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 30px 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: left;
+    animation: slideIn 0.3s ease-out;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.button-row button {
+    flex: 1;
+}
+
+.logout-btn {
+    font-style: normal;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #000;
+}
+
+.logout-btn:hover {
+    background-color: #444444;
+    color: #fff;
+    border: 1px solid #000;
+}
+
+.cancel-btn {
+    font-style: normal;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    background: none;
+    border: 1px solid #000;
+    color: #000;
+}
+
+.cancel-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.modal-content .close:hover {
+    color: #000;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+    text-align: center;
+    color: #000000;
+}
+
+*/
 
