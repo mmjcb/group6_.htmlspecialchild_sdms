@@ -1,5 +1,5 @@
 <?php
-//require_once '../student_session.php';
+require_once '../student_session.php';
 include '../dbconn.php';
 include 'actions_payments/view.php';
 

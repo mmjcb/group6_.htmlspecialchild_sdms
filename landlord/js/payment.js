@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
         searchInput.addEventListener("keyup", function () {
             const keyword = this.value.trim();
             const xhr = new XMLHttpRequest();
-            xhr.open("GET", "actions_student/search.php?keyword=" + encodeURIComponent(keyword), true);
+            xhr.open("GET", "actions_payment/search.php?keyword=" + encodeURIComponent(keyword), true);
             xhr.onload = function () {
                 if (xhr.status === 200) {
                     tableBody.innerHTML = xhr.responseText;

@@ -155,7 +155,7 @@ try {
                     <th>Method</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="student-table-body">
                 <?php if (!empty($payments)): ?>
                     <?php foreach ($payments as $payment): ?>
                         <tr>
