@@ -12,14 +12,21 @@ document.getElementById("search-input").addEventListener("keyup", function () {
 });
 
 // Sidebar burger menu toggle
-const burgerBtn = document.getElementById('burgerBtn');
-const sidebar = document.getElementById('sidebar');
-const overlay = document.getElementById('overlay');
+    const burgerBtn = document.querySelector('.burger-btn');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.createElement('div');
+    overlay.classList.add('overlay');
+    document.body.appendChild(overlay);
 
-burgerBtn.addEventListener('click', () => {
-    sidebar.classList.add('open');
-    overlay.classList.remove('hidden');
-});
+    burgerBtn.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+    });
+
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+    });
 
 overlay.addEventListener('click', () => {
     sidebar.classList.remove('open');

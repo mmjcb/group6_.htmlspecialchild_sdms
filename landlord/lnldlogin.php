@@ -60,46 +60,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($row && password_verify($inputPassword, $row['password'])) {
-            $_SESSION['user_id'] = $row['id'];
-            session_regenerate_id(true);
+        if ($row) {
+            if (password_verify($inputPassword, $row['password'])) {
+                $_SESSION['user_id'] = $row['id'];
+                session_regenerate_id(true);
 
-            if (isset($_POST['remember'])) {
-                $token = bin2hex(random_bytes(32));
-                $hashed_token = password_hash($token, PASSWORD_DEFAULT);
-                $expiry = date('Y-m-d H:i:s', time() + 86400 * 30);
+                if (isset($_POST['remember'])) {
+                    $token = bin2hex(random_bytes(32));
+                    $hashed_token = password_hash($token, PASSWORD_DEFAULT);
+                    $expiry = date('Y-m-d H:i:s', time() + 86400 * 30);
 
-                $stmt = $conn->prepare("UPDATE user SET remember_token = :token, remember_expiry = :expiry WHERE id = :user_id");
-                $stmt->bindParam(':token', $hashed_token);
-                $stmt->bindParam(':expiry', $expiry);
-                $stmt->bindParam(':user_id', $row['id']);
-                $stmt->execute();
+                    $stmt = $conn->prepare("UPDATE user SET remember_token = :token, remember_expiry = :expiry WHERE id = :user_id");
+                    $stmt->bindParam(':token', $hashed_token);
+                    $stmt->bindParam(':expiry', $expiry);
+                    $stmt->bindParam(':user_id', $row['id']);
+                    $stmt->execute();
 
-                setcookie('remember_token', $token, [
-                    'expires' => time() + 86400 * 30,
-                    'path' => '/',
-                    'httponly' => true,
-                    'secure' => isset($_SERVER['HTTPS']),
-                    'samesite' => 'Strict'
-                ]);
+                    setcookie('remember_token', $token, [
+                        'expires' => time() + 86400 * 30,
+                        'path' => '/',
+                        'httponly' => true,
+                        'secure' => isset($_SERVER['HTTPS']),
+                        'samesite' => 'Strict'
+                    ]);
+                } else {
+                    $stmt = $conn->prepare("UPDATE user SET remember_token = NULL, remember_expiry = NULL WHERE id = :user_id");
+                    $stmt->bindParam(':user_id', $row['id']);
+                    $stmt->execute();
+
+                    setcookie('remember_token', '', [
+                        'expires' => time() - 3600,
+                        'path' => '/',
+                        'httponly' => true,
+                        'secure' => isset($_SERVER['HTTPS']),
+                        'samesite' => 'Strict'
+                    ]);
+                }
+
+                header("Location: dashboard.php");
+                exit();
             } else {
-                $stmt = $conn->prepare("UPDATE user SET remember_token = NULL, remember_expiry = NULL WHERE id = :user_id");
-                $stmt->bindParam(':user_id', $row['id']);
-                $stmt->execute();
-
-                setcookie('remember_token', '', [
-                    'expires' => time() - 3600,
-                    'path' => '/',
-                    'httponly' => true,
-                    'secure' => isset($_SERVER['HTTPS']),
-                    'samesite' => 'Strict'
-                ]);
+                $passwordError = "Invalid Password.";
+                $showErrors = true;
             }
-
-            header("Location: dashboard.php");
-            exit();
         } else {
-            $passwordError = $row ? "Invalid Password." : "Invalid Landlord ID.";
+            $idError = "Invalid Landlord ID.";
             $showErrors = true;
         }
     }

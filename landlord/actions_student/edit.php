@@ -54,7 +54,7 @@ try {
         ':student_id' => $student_id
     ]);
 
-    header("Location: ../../views/student_inventory.php");
+    header("Location: ../student_inventory.php");
     exit();
 
 } catch (Exception $e) {

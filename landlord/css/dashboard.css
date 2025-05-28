@@ -116,26 +116,26 @@ a {
 
 .card-header h4 {
     font-size: 18px;
-    color: #555;
+    color: #000000;
     margin: 0 0 8px;
 }
 
 .card-header p {
     font-size: 14px;
-    color: #888;
+    color: #000000;
     margin: 0;
 }
 
 .card-body h1 {
     font-size: 36px;
     font-weight: 700;
-    color: #222;
+    color: #000000;
     margin: 10px 0;
 }
 
 .card-footer a {
     font-size: 14px;
-    color: #007bff;
+    color: #1d1d1d;
     text-decoration: none;
     font-weight: 500;
 }
@@ -174,7 +174,7 @@ a {
 .div6 h4 {
     font-size: 20px;
     font-weight: 600;
-    color: #333;
+    color: #000000;
     margin: 0 0 20px;
 }
 
@@ -199,18 +199,39 @@ a {
     margin: 0 0 5px;
     font-size: 16px;
     font-weight: 600;
-    color: #333;
+    color: #000000;
 }
 
 .notification-text p {
     margin: 0;
     font-size: 14px;
-    color: #555;
+    color: #000000;
 }
 
 .notification-text strong {
     color: #000;
 }
+
+.notification-container {
+    max-height: 350px; /* Adjust to fit your layout */
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Optional: Aesthetic scrollbar */
+.notification-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-container::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+.notification-container::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
 
 /* ===== General Headers ===== */
 h4 {
@@ -228,7 +249,7 @@ h4 {
     cursor: pointer;
     display: none; /* show on mobile only */
     margin-left: auto; /* push to the right */
-    color: #333;
+    color: #000000;
 }
 
 /* Sidebar overlay for mobile */

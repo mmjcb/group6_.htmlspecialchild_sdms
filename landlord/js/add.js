@@ -1,3 +1,7 @@
+let currentStep = 1;
+const totalSteps = 2;
+let isStudentIdValid = false; // global flag
+
 function updatePrograms() {
     const dept = document.getElementById('department').value;
     const programSelect = document.getElementById('program');
@@ -74,7 +78,6 @@ function updatePrograms() {
 }
 
 function showStep(step) {
-    const totalSteps = 2;
     for (let i = 1; i <= totalSteps; i++) {
         const stepDiv = document.getElementById('step' + i);
         if (stepDiv) {
@@ -99,6 +102,7 @@ function clearError(inputId) {
 
 function validateStep1() {
     let isValid = true;
+
     const studentId = document.getElementById('student_id').value.trim();
     const studentIdPattern = /^\d{4}M\d{4}$/;
 
@@ -107,6 +111,9 @@ function validateStep1() {
         isValid = false;
     } else if (!studentIdPattern.test(studentId)) {
         setError('student_id', 'Invalid format. Use YYYYMXXXX (e.g., 2023M3481)');
+        isValid = false;
+    } else if (!isStudentIdValid) {
+        setError('student_id', 'Student ID already exists.');
         isValid = false;
     } else {
         clearError('student_id');
@@ -263,16 +270,15 @@ function updateBeds() {
         });
 }
 
-let currentStep = 1;
-const totalSteps = 2;
-
 document.addEventListener('DOMContentLoaded', () => {
     showStep(currentStep);
 
     const deptSelect = document.getElementById('department');
     if (deptSelect && deptSelect.value) {
         updatePrograms();
-        const selectedProgram = "<?= $data['program'] ?? '' ?>";
+
+        // If you are injecting server-side value, make sure it prints safely in JS:
+        const selectedProgram = "<?= addslashes($data['program'] ?? '') ?>";
         if (selectedProgram) {
             const programSelect = document.getElementById('program');
             if (programSelect) programSelect.value = selectedProgram;
@@ -321,4 +327,103 @@ document.addEventListener('DOMContentLoaded', () => {
             overlay.style.display = 'none';
         }
     });
+
+    // Student ID validation logic moved inside DOM ready event:
+    const studentIdInput = document.getElementById('student_id');
+    const idFeedback = document.getElementById('idFeedback');
+
+    if (studentIdInput) {
+        studentIdInput.addEventListener('input', function () {
+            const studentId = this.value.trim();
+            const pattern = /^\d{4}M\d{4}$/;
+
+            isStudentIdValid = false; // reset validity
+
+            if (!studentId) {
+                if (idFeedback) idFeedback.textContent = '';
+                return;
+            }
+
+            if (!pattern.test(studentId)) {
+                if (idFeedback) {
+                    idFeedback.textContent = 'Invalid format. Use YYYYMXXXX (e.g., 2023M3481)';
+                    idFeedback.style.color = 'red';
+                }
+                return;
+            }
+
+            fetch('../actions_student/add.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    action: 'checkStudentId',
+                    student_id: studentId
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.exists) {
+                        if (idFeedback) {
+                            idFeedback.textContent = 'Student ID already exists';
+                            idFeedback.style.color = 'red';
+                        }
+                        isStudentIdValid = false;
+                    } else {
+                        if (idFeedback) {
+                            idFeedback.textContent = 'Student ID is available';
+                            idFeedback.style.color = 'green';
+                        }
+                        isStudentIdValid = true;
+                    }
+                })
+                .catch(() => {
+                    if (idFeedback) {
+                        idFeedback.textContent = 'Error checking Student ID';
+                        idFeedback.style.color = 'red';
+                    }
+                    isStudentIdValid = false;
+                });
+        });
+    }
+
+    // Navigation buttons event listeners
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    if (nextBtn) nextBtn.addEventListener('click', nextStep);
+    if (prevBtn) prevBtn.addEventListener('click', prevStep);
+    
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const burgerBtn = document.getElementById('burger-btn');
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.getElementById('overlay');
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+  }
+
+  burgerBtn.addEventListener('click', () => {
+    if (sidebar.classList.contains('open')) {
+      closeSidebar();
+    } else {
+      openSidebar();
+    }
+  });
+
+  overlay.addEventListener('click', closeSidebar);
+
+  // Optional: close sidebar on window resize above mobile breakpoint
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 767) {
+      closeSidebar();
+    }
+  });
 });

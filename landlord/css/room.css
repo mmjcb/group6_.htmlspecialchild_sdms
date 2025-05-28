@@ -1,10 +1,10 @@
-/* === BASE === */
+/* ===== Reset & Layout ===== */
 body, html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    height: 100%;
     background-color: #f5f7fa;
+    height: 100%;
 }
 
 .layout {
@@ -12,19 +12,17 @@ body, html {
     height: 100vh;
 }
 
-/* === SIDEBAR === */
+/* ===== Sidebar ===== */
 .sidebar {
     width: 220px;
-    background-color: #ffffff;
-    color: #000;
+    background: #fff;
     padding: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 6px 0 18px rgba(0,0,0,0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-top-right-radius: 20px;
-    border-bottom-right-radius: 20px;
-    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
-    transition: right 0.3s ease;
 }
 
 .sidebar .logo {
@@ -33,22 +31,20 @@ body, html {
 }
 
 .sidebar ul {
-    list-style-type: none;
+    list-style: none;
     padding: 0;
     width: 100%;
 }
 
 .sidebar ul li {
     padding: 16px 19px;
-    cursor: pointer;
     border-radius: 6px;
     transition: background 0.3s;
     font-weight: 500;
-    font-size: 16px;
 }
 
 .sidebar ul li:hover {
-    background-color: #e3e3e3;
+    background: #e3e3e3;
 }
 
 .sidebar ul li a {
@@ -57,23 +53,12 @@ body, html {
     display: block;
 }
 
-.sidebar ul li.active,
 .sidebar ul li a.active {
-    background-color: #d3d3d3;
-    font-weight: 700;
+    background: #d3d3d3;
+    font-weight: bold;
 }
 
-/* === BURGER MENU === */
-.burger-btn {
-    display: none;
-    font-size: 24px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    margin-left: auto;
-}
-
-/* === MAIN CONTENT === */
+/* ===== Main Content ===== */
 .main-content {
     flex: 1;
     padding: 20px 30px;
@@ -90,21 +75,23 @@ body, html {
     background: #fff;
     padding: 20px 30px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
 .div2 img {
     width: 55px;
     height: 55px;
     border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
+/* ===== Header Bar with Search, Sort and Add Button ===== */
 .header-bar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+    align-items: center; /* Align items vertically centered */
+    flex-wrap: nowrap;   /* Prevent wrapping to keep layout consistent */
+    gap: 15px;
 }
 
 .search-bar input,
@@ -135,7 +122,15 @@ body, html {
     background-color: #007bff;
     color: white;
 }
-
+/* === BURGER MENU === */
+.burger-btn {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: auto;
+}
 /* === ROOM CARDS === */
 .room-cards {
     display: flex;

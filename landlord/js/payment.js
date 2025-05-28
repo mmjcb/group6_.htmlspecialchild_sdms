@@ -23,14 +23,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const overlay = document.getElementById('overlay');
 
     if (burgerBtn && sidebar && overlay) {
-        burgerBtn.addEventListener('click', () => {
-            sidebar.classList.add('open');
-            overlay.classList.remove('hidden');
+        burgerBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("active");
+            overlay.classList.toggle("active");
         });
 
-        overlay.addEventListener('click', () => {
-            sidebar.classList.remove('open');
-            overlay.classList.add('hidden');
+        overlay.addEventListener("click", () => {
+            sidebar.classList.remove("active");
+            overlay.classList.remove("active");
         });
     }
 });
