@@ -18,10 +18,7 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CTRL+Room</title>
     <link rel="stylesheet" href="css/settings.css" />
-    <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
     <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
 </head>
 <body>
@@ -32,7 +29,8 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
             <li><a href="dashboard.php">Dashboard</a></li>
             <li><a href="payments.php">Payments</a></li>
             <li><a href="settings.php">Settings</a></li>
-            <li><a href="logout.php">Logout</a></li>
+            <li><a href="#" id="logoutLink">Logout</a></li>
+
         </ul>
     </div>
 
@@ -44,6 +42,15 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
         <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
         <div class="div3">
+
+            <!-- Password -->
+            <div class="settings-card-item">
+                <i class="fa-solid fa-shield-halved"></i><strong>Security</strong>
+                <div class="settings-buttons">
+                    <button id="openPasswordModalBtn" class="open-password-modal-btn">Change Password</button>
+                </div>
+            </div>
+
             <!-- Notifications -->
             <div class="settings-card-item">
                 <i class="fa-solid fa-bell"></i><strong>Notifications</strong>
@@ -100,7 +107,7 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
                                 </select>
                             </div>
 
-                            <div id="modalCardFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                            <div id="modalCardFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px; margin-left: 20px;">
                                 <label for="modalCardNumber" style="font-weight: 600;">Card Number</label>
                                 <input type="text" id="modalCardNumber" name="card_number" placeholder="Enter card number" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
 
@@ -111,12 +118,12 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
                                 <input type="password" id="modalCvv" name="cvv" placeholder="CVV" maxlength="4" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
                             </div>
 
-                            <div id="modalPaypalFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                            <div id="modalPaypalFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px; margin-left: 20px;">
                                 <label for="modalPaypalEmail" style="font-weight: 600;">PayPal Email</label>
                                 <input type="email" id="modalPaypalEmail" name="paypal_email" placeholder="Enter your PayPal email" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
                             </div>
 
-                            <div id="modalBankTransferFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                            <div id="modalBankTransferFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px; margin-left: 20px;">
                                 <label for="modalBankName" style="font-weight: 600;">Bank Name</label>
                                 <input type="text" id="modalBankName" name="bank_name" placeholder="Enter bank name" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
 
@@ -124,36 +131,19 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
                                 <input type="text" id="modalAccountNumber" name="account_number" placeholder="Enter account number" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
                             </div>
 
-                            <div id="modalGcashFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px;">
+                            <div id="modalGcashFields" style="display: none; flex-direction: column; gap: 10px; max-width: 300px; margin-left: 20px;">
                                 <label for="modalGcashAccount" style="font-weight: 600;">GCash Account Number</label>
                                 <input type="text" id="modalGcashAccount" name="gcash_account" placeholder="Enter your GCash number" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;" />
                             </div>
 
-                            <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
-                                <button type="button" id="closeSetupBtn" class="save-btn" style="background-color: #dc3545; color: white;">
+                            <div class="button-row" style="font-style: normal; margin-top: 10px">
+                                <button type="submit" class="save-btn">
+                                    Save Account
+                                </button>
+                                <button type="button" id="closeSetupBtn" class="save-btn">
                                     Cancel
                                 </button>
-                                <button type="submit" class="save-btn" style="background-color: #28a745; color: white;">
-                                     Save Account
-                                </button>
-                            </div>
-                        </form>
-                    </div>
 
-                    <!-- Language Settings -->
-                    <div class="settings-card-item">
-                        <i class="fa-solid fa-language"></i><strong> Language Preference</strong>
-                        <form id="languageForm">
-                            <div class="notification-option">
-                                <label for="languageSelect">Choose Language:</label>
-                                <select id="languageSelect" name="language">
-                                    <!-- Will be dynamically populated -->
-                                </select>
-                            </div>
-                            <div class="button-wrapper">
-                                <button class="save-btn" type="submit">
-                                    Save Language
-                                </button>
                             </div>
                         </form>
                     </div>
@@ -165,17 +155,51 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
                         <input type="checkbox" id="autoPay" name="auto_pay" style="width: auto; height: auto;" />
                         <label for="autoPay" style="font-weight: 600; margin: 0;">Enable Auto Payment</label>
                     </div>
+                </form>
+            </div>
 
-                    <div class="button-wrapper" style="margin-right: 0; margin-top: 10px;">
+            <!-- Language Settings -->
+            <div class="settings-card-item">
+                <i class="fa-solid fa-language"></i><strong> Language Preference</strong>
+                <form id="languageForm">
+                    <div class="notification-option">
+                        <label for="languageSelect">Choose Language:</label>
+                        <select id="languageSelect" name="language">
+                            <!-- Will be dynamically populated -->
+                        </select>
+                    </div>
+                    <div class="button-wrapper">
                         <button class="save-btn" type="submit">
-                            Save
+                            Save Language
                         </button>
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
 </div>
+
+<!-- PASSWORD MODAL -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closePasswordModal">&times;</span>
+        <h3>Change Password</h3>
+
+        <input type="password" id="currentPassword" placeholder="Enter current password" required>
+        <input type="password" id="newPassword" placeholder="Enter new password" required>
+        <input type="password" id="confirmPassword" placeholder="Re-enter new password" required>
+
+        <div id="passwordError" style="color: #dc3545; font-size: 14px; margin-top: -10px;"></div>
+        <div id="passwordSuccess" style="color: #28a745; font-size: 14px; margin-top: 5px;"></div>
+
+        <div class="button-row">
+            <button id="changePassword">Change Password</button>
+            <button id="cancelPasswordChange">Cancel</button>
+        </div>
+    </div>
+</div>
+
 
 <!-- Success Modal -->
 <div id="successModal" class="modal" style="display: none;">
@@ -203,7 +227,105 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
     </div>
 </div>
 
+<!-- Payment Success Modal -->
+<div id="paymentSuccessModal" class="modal" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close" onclick="closePaymentSuccessModal()">&times;</span>
+        <i class="fa-solid fa-circle-check" style="font-size: 90px; color: #28a745; margin-bottom: 10px;"></i>
+        <h3>Payment Settings Saved!</h3>
+        <p>Your payment preferences have been successfully updated.</p>
+    </div>
+</div>
+
+<!-- Language Success Modal -->
+<div id="languageSuccessModal" class="modal" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close" onclick="closeLanguageSuccessModal()">&times;</span>
+        <i class="fa-solid fa-circle-check" style="font-size: 90px; color: #28a745; margin-bottom: 10px;"></i>
+        <h3>Language Preference Saved!</h3>
+        <p>Your preferred language has been saved successfully.</p>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="modal" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close" id="closeLogoutModal">&times;</span>
+        <i class="fa-solid fa-arrow-right-from-bracket" style="font-size: 90px; color: #000; margin-bottom: 30px; margin-top: 40px;"></i>
+        <h2>Logout Confirmation</h2>
+        <p>Are you sure you want to log out?</p>
+        <div class="button-row">
+            <a href="logout.php" class="logout-btn">Logout</a>
+            <button class="cancel-btn" id="cancelLogoutBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+
+
 <script>
+    // PASSWORD MODAL
+    const passwordModal = document.getElementById("passwordModal");
+    const openPasswordModalBtn = document.getElementById("openPasswordModalBtn");
+    const closePasswordModalBtn = document.getElementById("closePasswordModal");
+    const cancelPasswordChange = document.getElementById("cancelPasswordChange");
+
+    openPasswordModalBtn.addEventListener("click", () => {
+        passwordModal.style.display = "block";
+    });
+
+    closePasswordModalBtn.addEventListener("click", () => {
+        passwordModal.style.display = "none";
+    });
+
+    cancelPasswordChange.addEventListener("click", () => {
+        passwordModal.style.display = "none";
+    });
+
+    window.addEventListener("click", (event) => {
+        if (event.target === passwordModal) {
+            passwordModal.style.display = "none";
+        }
+    });
+
+    document.getElementById("changePassword").addEventListener("click", () => {
+        const currentPassword = document.getElementById("currentPassword").value;
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const errorDiv = document.getElementById("passwordError");
+        const successDiv = document.getElementById("passwordSuccess");
+
+        errorDiv.textContent = "";
+        successDiv.textContent = "";
+
+        if (newPassword !== confirmPassword) {
+            errorDiv.textContent = "New passwords do not match.";
+            return;
+        }
+
+        fetch("change_password.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `current_password=${encodeURIComponent(currentPassword)}&new_password=${encodeURIComponent(newPassword)}`
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    successDiv.textContent = data.message;
+                    setTimeout(() => {
+                        passwordModal.style.display = "none";
+                    }, 1500);
+                } else {
+                    errorDiv.textContent = data.message;
+                }
+            })
+            .catch(() => {
+                errorDiv.textContent = "An error occurred. Please try again.";
+            });
+    });
+
+
     // NOTIFICATION PREFERENCE
     const burgerBtn = document.getElementById('burger-btn');
     const sidebar = document.querySelector('.sidebar');
@@ -323,15 +445,6 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
         showFieldsForMethod(paymentMethodSelect.value);
     });
 
-    // Also close modal when clicking outside modal content
-    window.addEventListener('click', (event) => {
-        if (event.target === setupAccountModal) {
-            setupAccountModal.style.display = 'none';
-            paymentMethodSelect.value = '';
-            hideAllPaymentFields();
-        }
-    });
-
     //LANGUAGE SETTINGS
     fetch("https://libretranslate.com/languages")
     .then(response => response.json())
@@ -376,7 +489,34 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
         .then(res => res.json())
         .then(data => console.log(data.translatedText));
 
+    // LOGOUT MODAL
+    const logoutLink = document.getElementById("logoutLink");
+    const logoutModal = document.getElementById("logoutModal");
+    const closeLogoutModal = document.getElementById("closeLogoutModal");
+    const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+
+    logoutLink.addEventListener("click", function (e) {
+        e.preventDefault(); // Prevent immediate navigation
+        logoutModal.style.display = "block";
+    });
+
+    closeLogoutModal.addEventListener("click", function () {
+        logoutModal.style.display = "none";
+    });
+
+    cancelLogoutBtn.addEventListener("click", function () {
+        logoutModal.style.display = "none";
+    });
+
+    window.addEventListener("click", function (event) {
+        if (event.target === logoutModal) {
+            logoutModal.style.display = "none";
+        }
+    });
+
 
 </script>
+
+
 </body>
 </html>

@@ -23,8 +23,17 @@ body, html {
     display: flex;
     flex-direction: column;
     align-items: center;
+<<<<<<< HEAD
     transition: right 0.3s ease;
     z-index: 999;
+=======
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    position: relative;
+>>>>>>> 05cd08354f98640d6ff02b8d0e0c24050a6784d8
 }
 
 .sidebar .logo {
