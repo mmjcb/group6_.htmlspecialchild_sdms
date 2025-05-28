@@ -1,7 +1,8 @@
 <?php
 // Database connection and session
 global $conn;
-include '../dbconn.php';
+require_once '../dbconn.php';
+$conn = connectToDatabase(3307);
 require_once '../landlord_session.php';
 
 // CSRF protection

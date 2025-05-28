@@ -1,6 +1,7 @@
 <?php
-//require_once '../student_session.php';
-include '../dbconn.php';
+require_once '../student_session.php';
+require_once '../dbconn.php';
+$conn = connectToDatabase(3306);
 
 $show_success_modal = false;
 

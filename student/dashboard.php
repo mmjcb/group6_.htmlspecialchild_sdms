@@ -1,8 +1,8 @@
 <?php
 require_once '../student_session.php';
-include '../dbconn.php';
+require '../dbconn.php';
+$conn = connectToDatabase(3306);
 include 'actions_payments/view.php';
-
 ?>
 
 <!DOCTYPE html>
@@ -55,9 +55,9 @@ include 'actions_payments/view.php';
                 <p>Total Paid: Php <?= number_format($total_paid, 2) ?></p>
                 <p>Balance: Php <?= number_format($balance, 2) ?></p>
             </div>
-            <!--            <div class="card-footer">-->
-            <!--                <a href="payments.php">View History</a>-->
-            <!--            </div>-->
+                        <div class="card-footer">
+                            <a href="payments.php">View History</a>
+                        </div>
         </div>
 
         <div class="div5">

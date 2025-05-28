@@ -1,5 +1,7 @@
 <?php
-require_once '../dbconn.php'; // $conn is PDO connection
+require_once '../landlord_session.php';
+require_once '../dbconn.php';
+$conn = connectToDatabase(3306);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     header('Content-Type: application/json; charset=utf-8');

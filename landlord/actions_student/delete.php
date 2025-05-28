@@ -1,5 +1,6 @@
 <?php
-include '../../dbconn.php';
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3306);
 
 if (!isset($_POST["id"]) || empty($_POST["id"])) {
     echo "Invalid request. POST data received: ";

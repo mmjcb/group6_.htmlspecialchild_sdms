@@ -1,13 +1,9 @@
 <?php
-include '../../dbconn.php';
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3306);
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Check CSRF token
-//    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-//        echo "<script>alert('Invalid CSRF token.'); window.history.back();</script>";
-//        exit();
-//    }
 
     // Sanitize inputs (same as before)
     $lease_id = filter_input(INPUT_POST, 'lease_id', FILTER_SANITIZE_NUMBER_INT);

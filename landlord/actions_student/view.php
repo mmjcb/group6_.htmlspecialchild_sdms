@@ -1,6 +1,8 @@
 <?php
 global $conn;
-include_once '../../dbconn.php';
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3307);
+
 
 $student_id = $_GET['id'] ?? '';
 

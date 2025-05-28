@@ -1,5 +1,6 @@
 <?php
-include '../../dbconn.php';
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3307);
 
 // Ensure connection uses utf8mb4
 $conn->exec("SET NAMES 'utf8mb4'");

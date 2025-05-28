@@ -1,5 +1,6 @@
 <?php
-include '../dbconn.php';
+require_once '../dbconn.php';
+$conn = connectToDatabase(3306);
 require_once '../student_session.php';
 
 $show_success_modal = false;
@@ -8,11 +9,6 @@ $payment_date = null;
 $payment_method = null;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Check CSRF token
-//    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-//        die("Invalid CSRF token");
-//    }
-
     $payment_amount = floatval($_POST['payment_amount']);
     if ($payment_amount < 700) {
         die("Payment amount must be at least ₱700.");

@@ -1,6 +1,7 @@
 <?php
 global $conn;
-include '../../dbconn.php'; 
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3307);
 
 $room_id = $_GET['room_id'] ?? '';
 if (!$room_id) {

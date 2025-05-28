@@ -1,6 +1,7 @@
 <?php
 require_once '../landlord_session.php';
-include '../dbconn.php';
+require_once '../dbconn.php';
+$conn = connectToDatabase(3307);
 
 // Handle sort options
 $validSorts = ['name_asc', 'name_desc', 'room_asc', 'room_desc', 'lease_asc', 'lease_desc'];

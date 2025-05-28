@@ -1,6 +1,7 @@
 <?php
 
-include_once 'dbconn.php';
+require_once 'dbconn.php';
+$conn = connectToDatabase(3307);
 
 $keyword = $_GET['keyword'];
 

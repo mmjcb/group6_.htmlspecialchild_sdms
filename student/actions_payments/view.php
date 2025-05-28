@@ -1,13 +1,8 @@
 <?php
 
 // Make sure $studentId is set — you can pass it from session or GET/POST
-if (!isset($studentId)) {
-    // Example fallback: get from session
-    session_start();
-    $studentId = $_SESSION['student_id'] ?? null;
-    if (!$studentId) {
-        die("Student ID not found.");
-    }
+if (!isset($conn) || !isset($studentId)) {
+    die("Error: Database connection or student ID not provided.");
 }
 
 // Get student full name

@@ -3,6 +3,7 @@
 global $conn;
 session_start();
 require_once '../dbconn.php';
+$conn = connectToDatabase(3306);
 
 $idError = '';
 $passwordError = '';

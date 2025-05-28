@@ -1,15 +1,15 @@
 <?php
-// port ni jelliane
+//// port ni jelliane
 //  $servername = "localhost";
 //  $username = "root";
 //  $password = "";
-//  $dbname = "sdms_database2";
+//  $dbname = "sdms_database";
 
 //port ni michelle kag ni frich
- $servername = "localhost";
- $username = "root";
- $password = "";
- $dbname = "sdms_database";
+// $servername = "localhost";
+// $username = "root";
+// $password = "";
+// $dbname = "sdms_database";
 
 //port ni mj
 //$servername = "localhost:3307";
@@ -17,12 +17,22 @@
 //$password = "";
 //$dbname = "sdms_database";
 
-try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
-    $GLOBALS['conn'] = $conn;
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-} catch (PDOException $e) {
-    echo "Connection failed: " . $e->getMessage();
+function connectToDatabase($port = 3306) {
+    $host = "localhost";
+    $username = "root";
+    $password = "";
+    $dbname = "database_sample"; // use the correct DB
+
+    try {
+        $conn = new PDO("mysql:host=$host;port=$port;dbname=$dbname", $username, $password);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        return $conn;
+    } catch (PDOException $e) {
+        die("Connection failed: " . $e->getMessage());
+    }
 }
 ?>
+
+
+

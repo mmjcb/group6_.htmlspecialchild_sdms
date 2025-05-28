@@ -2,11 +2,12 @@
 global $conn;
 session_start();
 require_once '../../dbconn.php';
+$conn = connectToDatabase(3307);
 
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     die("Invalid or missing student ID.");
 }
-$id = $_GET['id'];  // This can be alphanumeric
+$id = $_GET['id'];
 
 try {
     // Get student

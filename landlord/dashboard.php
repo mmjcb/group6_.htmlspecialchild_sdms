@@ -1,7 +1,9 @@
 <?php
 global $conn;
-//require_once '../landlord_session.php';
-include '../dbconn.php';
+require_once '../landlord_session.php';
+require_once '../dbconn.php';
+
+$conn = connectToDatabase(3307);
 
 // Count active students
 $countStmt = $conn->query("SELECT COUNT(*) as total FROM students WHERE status = 'active'");
@@ -124,7 +126,7 @@ $totalPaymentFormatted = number_format($totalPayment, 2);
                 <h1>Php <?= $totalPaymentFormatted ?></h1>
             </div>
             <div class="card-footer">
-                <a href="#">View List</a>
+                <a href="payments.php">View List</a>
             </div>
         </div>
 
@@ -136,7 +138,9 @@ $totalPaymentFormatted = number_format($totalPayment, 2);
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="landlord profile" />
                     <div class="notification-text">
                         <h5><?= htmlspecialchars($notif['student_id']) ?> - <?= htmlspecialchars($notif['student_name']) ?></h5>
-                        <p><?= htmlspecialchars($notif['student_name']) ?> has paid <strong>Php <?= number_format($notif['payment_amount'], 2) ?></strong> on <?= date('F j, Y', strtotime($notif['payment_date'])) ?>.</p>
+                        <p><?= htmlspecialchars($notif['student_name']) ?> has paid
+                            <strong>Php <?= number_format($notif['payment_amount'], 2) ?></strong>
+                            on <?= date('F j, Y \a\t g:i A', strtotime($notif['payment_date'])) ?>.</p>
                     </div>
                 </div>
             <?php endforeach; ?>

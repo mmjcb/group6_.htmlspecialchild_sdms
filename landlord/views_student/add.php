@@ -1,5 +1,6 @@
 <?php
-include '../../dbconn.php';
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3307);
 
 // Read POST input
 $action = $_POST['action'] ?? '';

@@ -1,6 +1,7 @@
 <?php
 require_once '../student_session.php';
-include '../dbconn.php';
+require_once '../dbconn.php';
+$conn = connectToDatabase(3307);;
 
 // Get student details
 $stmt = $conn->prepare("SELECT * FROM students WHERE student_id = :studentId");

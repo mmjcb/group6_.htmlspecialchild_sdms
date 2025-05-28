@@ -1,6 +1,7 @@
 <?php
 session_start();
-include '../../dbconn.php';
+require_once '../../dbconn.php';
+$conn = connectToDatabase(3306);
 
 if (!$conn) {
     die("Database connection not established.");
