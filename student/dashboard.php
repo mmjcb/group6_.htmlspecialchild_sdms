@@ -40,8 +40,8 @@ include 'actions_payments/view.php';
                     <h4>Assigned Room and Bed</h4>
                 </div>
                 <div class="card-body">
-                    <h2>Room: <?= htmlspecialchars($roomNumber) ?></h>
-                    <h2>Bed: <?= htmlspecialchars($bedNumber) ?></h2>
+                    <p>Room: <?= htmlspecialchars($roomNumber) ?></p>
+                    <p>Bed: <?= htmlspecialchars($bedNumber) ?></p>
                 </div>
                 <div class="card-footer">
                     <a href="view.php">View Info</a>
@@ -53,8 +53,8 @@ include 'actions_payments/view.php';
                     <h4>Financial Summary</h4>
                 </div>
                 <div class="card-body">
-                    <h2>Total Paid: Php <?= number_format($total_paid, 2) ?></h2>
-                    <h2>Balance: Php <?= number_format($balance, 2) ?></h2>
+                    <p>Total Paid: Php <?= number_format($total_paid, 2) ?></p>
+                    <p>Balance: Php <?= number_format($balance, 2) ?></h>
                 </div>
                 <div class="card-footer">
                     <a href="payments.php">View History</a>
@@ -66,14 +66,14 @@ include 'actions_payments/view.php';
                     <h4>Recent Payments</h4>
                 </div>
                 <div class="card-body">
-                    <h2><?php
+                    <p><?php
                     if (!empty($payments)) {
                         $recent = $payments[0];
                         echo (new DateTime($recent['payment_date']))->format('M d, Y') ." <br>" . " - ₱" . number_format($recent['payment_amount'], 2) . " via " . htmlspecialchars($recent['payment_method']);
                     } else {
                         echo "No payments made yet.";
                     }
-                    ?></h2>
+                    ?></p>
                     
                 </div>
                 <div class="card-footer">
@@ -153,7 +153,6 @@ include 'actions_payments/view.php';
         </div>
     </div>
 
-<<<<<<< HEAD
     <!-- Logout Confirmation Modal -->
     <div id="logoutModal" class="modal" style="display: none;">
         <div class="modal-content" style="text-align: center;">
@@ -167,14 +166,6 @@ include 'actions_payments/view.php';
             </div>
         </div>
     </div>
-=======
-<script src="js/dashboard.js"></script>
-<script>
-    const logoutLink = document.getElementById("logoutLink");
-    const logoutModal = document.getElementById("logoutModal");
-    const closeLogoutModal = document.getElementById("closeLogoutModal");
-    const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
->>>>>>> 099b8ed419c7cacde6aa6fe0f9b0bc73bad6dfbe
 
     <script src="js/dashboard.js"></script>
     <script>
