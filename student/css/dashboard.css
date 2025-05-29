@@ -10,6 +10,7 @@ body, html {
     display: flex;
     height: 100vh;
     gap: 0px;
+    overflow: hidden;
 }
 
 .sidebar {
@@ -23,7 +24,7 @@ body, html {
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
     box-shadow: 6px 0 18px rgba(0, 0, 0, 0.1);
-    position: relative; /* Enables z-index to apply */
+    position: relative;
     z-index: 10;
 }
 
@@ -71,6 +72,7 @@ body, html {
     gap: 15px;
     padding: 20px;
     background-color: #f5f7fa;
+    overflow-y: auto;
 }
 
 .div2 {
@@ -91,7 +93,6 @@ body, html {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* Links */
 a {
     text-decoration: none;
     color: black;
@@ -126,15 +127,15 @@ a {
     margin: 0;
 }
 
-.card-body h1 {
-    font-size: 36px;
-    font-weight: 700;
+.card-body {
+    font-size: 16px;
+    font-weight: 600;
     color: #222;
-    margin: 10px 0;
+    margin: 8px 0;
 }
 
 .card-footer a {
-    font-size: 14px;
+    font-size: 13px;
     color: #007bff;
     text-decoration: none;
     font-weight: 500;
@@ -211,14 +212,10 @@ a {
 .notification-text strong {
     color: #000;
 }
-
-/* ===== General Headers ===== */
 h4 {
     margin-bottom: 20px;
     margin-top: 0;
 }
-
-
 
 /* Burger Button */
 .burger-btn {
@@ -248,54 +245,15 @@ h4 {
     transition: transform 0.3s ease;
 }
 
-@media (max-width: 768px) {
-    .burger-btn {
-        display: block;
-    }
 
-    .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100%;
-        width: 220px;
-        transform: translateX(100%);
-        z-index: 10;
-    }
-
-    .sidebar.show {
-        transform: translateX(0);
-    }
-
-    .sidebar-overlay.show {
-        display: block;
-    }
-
-    .main-content {
-        grid-template-columns: 1fr; /* single column layout */
-        grid-template-rows: auto;
-    }
-
-    .div2, .div3, .div4, .div5, .div6 {
-        grid-column: 1 / -1 !important;
-        grid-row: auto !important;
-    }
-}
-
-/* TABLE STYLES */
 table {
     width: 100%;
     border-collapse: collapse;
     background: #fff;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
-
 th, td {
     padding: 14px 20px;
     border-bottom: 1px solid #ddd;
@@ -303,12 +261,10 @@ th, td {
     font-size: 14px;
     color: #333;
 }
-
 th {
     background: #f0f0f0;
     font-weight: bold;
 }
-
 tr:hover {
     background: #f9f9f9;
 }
@@ -422,5 +378,51 @@ h2 {
     font-size: 20px;
     text-align: center;
     color: #000000;
+}
+
+@media (max-width: 768px) {
+    .burger-btn {
+        display: block;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 220px;
+        transform: translateX(100%);
+        z-index: 10;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr; /* single column layout */
+        grid-template-rows: auto;
+    }
+
+    .div2, .div3, .div4, .div5, .div6 {
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+    }
+
+    .card-row {
+        flex-direction: column; /* Stack cards vertically on small screens */
+    }
+    .div3, .div4, .div5 {
+        max-width: 100%; /* Allow cards to take full width */
+    }
+
 }
 

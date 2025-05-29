@@ -52,31 +52,31 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
             </div>
 
             <!-- Notifications -->
-            <div class="settings-card-item">
-                <i class="fa-solid fa-bell"></i><strong>Notifications</strong>
-                <form id="notificationForm" method="POST" action="save_notifications.php">
-                    <div class="notification-option">
-                        <label for="email">Email Notifications</label>
-                        <input type="checkbox" id="email" name="email" />
-                    </div>
-
-                    <div class="notification-option">
-                        <label for="sms">SMS Notifications</label>
-                        <input type="checkbox" id="sms" name="sms" />
-                    </div>
-
-                    <div class="notification-option">
-                        <label for="app">In-App Notifications</label>
-                        <input type="checkbox" id="inapp" name="app" />
-                    </div>
-
-                    <div class="button-wrapper">
-                        <button class="save-btn" type="submit">
-                            Save Preferences
-                        </button>
-                    </div>
-                </form>
-            </div>
+<!--            <div class="settings-card-item">-->
+<!--                <i class="fa-solid fa-bell"></i><strong>Notifications</strong>-->
+<!--                <form id="notificationForm" method="POST" action="save_notifications.php">-->
+<!--                    <div class="notification-option">-->
+<!--                        <label for="email">Email Notifications</label>-->
+<!--                        <input type="checkbox" id="email" name="email" />-->
+<!--                    </div>-->
+<!---->
+<!--                    <div class="notification-option">-->
+<!--                        <label for="sms">SMS Notifications</label>-->
+<!--                        <input type="checkbox" id="sms" name="sms" />-->
+<!--                    </div>-->
+<!---->
+<!--                    <div class="notification-option">-->
+<!--                        <label for="app">In-App Notifications</label>-->
+<!--                        <input type="checkbox" id="inapp" name="app" />-->
+<!--                    </div>-->
+<!---->
+<!--                    <div class="button-wrapper">-->
+<!--                        <button class="save-btn" type="submit">-->
+<!--                            Save Preferences-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </form>-->
+<!--            </div>-->
 
             <!-- Payment Settings -->
             <div class="settings-card-item">

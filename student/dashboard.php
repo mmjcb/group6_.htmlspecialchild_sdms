@@ -170,7 +170,6 @@ include 'actions_payments/view.php';
 
 <script src="js/dashboard.js"></script>
 <script>
-    // LOGOUT MODAL
     const logoutLink = document.getElementById("logoutLink");
     const logoutModal = document.getElementById("logoutModal");
     const closeLogoutModal = document.getElementById("closeLogoutModal");
