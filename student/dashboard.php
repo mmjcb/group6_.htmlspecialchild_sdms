@@ -153,6 +153,7 @@ include 'actions_payments/view.php';
         </div>
     </div>
 
+<<<<<<< HEAD
     <!-- Logout Confirmation Modal -->
     <div id="logoutModal" class="modal" style="display: none;">
         <div class="modal-content" style="text-align: center;">
@@ -166,6 +167,14 @@ include 'actions_payments/view.php';
             </div>
         </div>
     </div>
+=======
+<script src="js/dashboard.js"></script>
+<script>
+    const logoutLink = document.getElementById("logoutLink");
+    const logoutModal = document.getElementById("logoutModal");
+    const closeLogoutModal = document.getElementById("closeLogoutModal");
+    const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+>>>>>>> 099b8ed419c7cacde6aa6fe0f9b0bc73bad6dfbe
 
     <script src="js/dashboard.js"></script>
     <script>
