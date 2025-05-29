@@ -37,9 +37,12 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
     <div class="main-content">
         <div class="div2">
             <h2><i class="fa-solid fa-gear"></i> Settings</h2>
+            <button class="burger-btn" id="burgerBtn" aria-label="Menu">
+                <i class="fa fa-bars"></i>
+            </button>
         </div>
 
-        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+        <div id="sidebarOverlay" class="overlay hidden"></div>
 
         <div class="div3">
 
@@ -326,22 +329,19 @@ if (basename($_SERVER['PHP_SELF']) === 'settings.php' && isset($_GET['notif_succ
     });
 
 
-    // NOTIFICATION PREFERENCE
-    const burgerBtn = document.getElementById('burger-btn');
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.getElementById('sidebar-overlay');
+    const burgerBtn = document.getElementById("burgerBtn");
+    const sidebar = document.querySelector(".sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
 
-    if (burgerBtn) {
-        burgerBtn.addEventListener('click', () => {
-            sidebar.classList.add('show');
-            overlay.classList.add('show');
-        });
+    burgerBtn.addEventListener("click", () => {
+        sidebar.classList.add("active");
+        sidebarOverlay.classList.add("active");
+    });
 
-        overlay.addEventListener('click', () => {
-            sidebar.classList.remove('show');
-            overlay.classList.remove('show');
-        });
-    }
+    sidebarOverlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        sidebarOverlay.classList.remove("active");
+    });
 
     function closeSuccessModal() {
         document.getElementById("successModal").style.display = "none";

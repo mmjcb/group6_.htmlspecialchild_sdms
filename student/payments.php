@@ -79,7 +79,12 @@ try {
         <div class="div2">
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxz7qJ9pU6Xj2EJKaRDVz-9Bd0xh2LnMklGw&s" alt="student profile" />
             <h2>Payment History</h2>
+            <button class="burger-btn" id="burgerBtn" aria-label="Menu">
+                <i class="fa fa-bars"></i>
+            </button>
         </div>
+
+        <div id="overlay" class="overlay hidden"></div>
 
         <div class="header-bar">
             <button type="button" onclick="openModal()" class="add-btn">
@@ -89,22 +94,22 @@ try {
 
         <table id="paymentHistory">
             <thead>
-            <tr>
-                <th>Payment ID</th>
-                <th>Date of Payment</th>
-                <th>Payment Amount</th>
-                <th>Payment Method</th>
-            </tr>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Date of Payment</th>
+                    <th>Payment Amount</th>
+                    <th>Payment Method</th>
+                </tr>
             </thead>
             <tbody>
-            <?php foreach ($payments as $payment): ?>
-                <tr>
-                    <td><?= htmlspecialchars($payment['payment_id']) ?></td>
-                    <td><?= date('M j, Y', strtotime($payment['payment_date'])) ?></td>
-                    <td>₱<?= htmlspecialchars(number_format($payment['payment_amount'], 2)) ?></td>
-                    <td><?= htmlspecialchars($payment['payment_method']) ?></td>
-                </tr>
-            <?php endforeach; ?>
+                <?php foreach ($payments as $payment): ?>
+                    <tr>
+                        <td data-label="Payment ID"><?= htmlspecialchars($payment['payment_id']) ?></td>
+                        <td data-label="Date of Payment"><?= date('M j, Y', strtotime($payment['payment_date'])) ?></td>
+                        <td data-label="Payment Amount">₱<?= htmlspecialchars(number_format($payment['payment_amount'], 2)) ?></td>
+                        <td data-label="Payment Method"><?= htmlspecialchars($payment['payment_method']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
 

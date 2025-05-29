@@ -85,15 +85,16 @@ body, html {
 
 .div2 i {
     font-size: 1.5rem;
-    margin-right: 15px;arg
+    margin-right: 15px;
 }
 
 .burger-btn {
+    display: none;
     font-size: 24px;
     background: none;
     border: none;
     cursor: pointer;
-    display: none;
+    margin-left: auto;
 }
 
 .settings-card-item {
@@ -399,27 +400,58 @@ body, html {
         display: block;
     }
 
+    .burger-btn {
+        display: block;
+        margin-left: auto;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
     .sidebar {
         position: fixed;
         top: 0;
         right: 0;
-        height: 100%;
+        height: 100vh;
         width: 220px;
+        border-radius: 0;
+        box-shadow: -6px 0 18px rgba(0, 0, 0, 0.1);
+        background: #fff;
         transform: translateX(100%);
+        z-index: 10001;
+        order: 1; /* after main content */
     }
 
+    /* When sidebar active, slide in */
     .sidebar.active {
         transform: translateX(0);
     }
 
-    .sidebar-overlay.active {
+    /* Main content padding smaller on mobile */
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    /* Show burger button */
+    #burgerBtn {
         display: block;
+    }
+
+    /* Overlay styles */
+    #sidebarOverlay {
         position: fixed;
-        top: 0; left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.4);
-        z-index: 998;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0,0,0,0.3);
+        z-index: 10000;
+        display: none;
+    }
+
+    #sidebarOverlay.active {
+        display: block;
     }
 }
 

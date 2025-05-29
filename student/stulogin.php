@@ -267,8 +267,10 @@ setcookie('remember_token_student', '', [
             <p>Please enter your email address (for verification):</p>
             <input type="email" id="fp_email" placeholder="Email address" />
             <p class="error-message" id="step2_error"></p>
-            <button id="step2_back">Back</button>
-            <button id="step2_next">Verify Email</button>
+            <div class="button-row">
+                <button id="step2_back">Back</button>
+                <button id="step2_next">Verify Email</button>
+            </div>
         </div>
 
         <div id="step3" class="step hidden">
@@ -277,8 +279,10 @@ setcookie('remember_token_student', '', [
             <input type="password" id="fp_confirm_password" placeholder="Confirm password" />
             <p class="error-message" id="step3_error"></p>
             <p class="success-message" id="step3_success"></p>
-            <button id="step3_back">Back</button>
-            <button id="step3_reset">Reset Password</button>
+            <div class="button-row">
+                <button id="step3_back">Back</button>
+                <button id="step3_reset">Reset Password</button>
+            </div>
         </div>
     </div>
 </div>
