@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CTRL+Room DormBot</title>
+  <link rel="stylesheet" href="chatbot.css" />
+  <link rel="icon" href="favicon.png" type="image/x-icon" />
+  <script src="chatbot.js" defer></script>
+  <script src="https://unpkg.com/phosphor-icons"></script>
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <img src="/images/ctrlroom l.png" alt="logo" class="logo" />
+      <ul>
+        <li><a href="../student/dashboard.php">Dashboard</a></li>
+        <li><a href="../student/payments.php">Payments</a></li>
+        <li><a href="../student/settings.php">Settings</a></li>
+        <li><a href="../chatbot.html">DormBot</a></li>
+        <li><a href="../student/logout.php" id="logoutLink">Logout</a></li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <div class="div2">
+        <img src="ctrlroom chatbot.png" alt="DormBot Logo" class="logo" />
+        <button id="burger-btn" class="burger-btn">&#9776;</button>
+      </div>
+
+      <div id="overlay" class="sidebar-overlay"></div>
+
+      <!-- Chatbot container -->
+      <div class="chat-container">
+        <div class="chat-box" id="chat-box">
+          <div class="bot-message">Hi! I'm DormBot🤖. Ask me anything about the CTRL+Room.😊</div>
+        </div>
+        <form onsubmit="sendMessage(); return false;">
+          <div class="input-area">
+            <input type="text" id="user-input" placeholder="Ask me anything..." autocomplete="off" />
+            <button type="submit">
+              <i class="ph ph-paper-plane-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

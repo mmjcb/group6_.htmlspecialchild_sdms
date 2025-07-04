@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputId = trim($_POST['id']);
         $inputPassword = trim($_POST['password']);
 
-        $stmt = $conn->prepare("SELECT * FROM user WHERE BINARY username = :username AND user_type = 'landlord'");
+        $stmt = $conn->prepare("SELECT * FROM user WHERE BINARY username = :username");
         $stmt->bindParam(':username', $inputId, PDO::PARAM_STR);
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);

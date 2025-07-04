@@ -19,10 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $conn->prepare("INSERT INTO payment (lease_id, payment_date, payment_amount) VALUES (?, ?, ?)");
             $stmt->execute([$lease_id, $payment_date, $payment_amount]);
 
-            // Mark due as paid
-            $updateDue = $conn->prepare("UPDATE monthly_due SET status = 'paid' WHERE lease_id = ? AND due_date <= ? AND status = 'unpaid'");
-            $updateDue->execute([$lease_id, $payment_date]);
-
             $conn->commit();
 
             header("Location: ../payments.php?success=1");
